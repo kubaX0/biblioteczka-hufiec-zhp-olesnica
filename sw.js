@@ -1,4 +1,4 @@
-const CACHE_NAME = "biblioteczka-zhp-v1";
+const CACHE_NAME = "biblioteczka-zhp-v2";
 const ASSETS = [
   "./",
   "./index.html",
@@ -36,30 +36,16 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Dla katalogu JSON: najpierw sieć, przy braku internetu cache
-  if (url.pathname.endsWith("/data/books.json") || url.pathname.endsWith("data/books.json")) {
-    event.respondWith(
-      fetch(event.request)
-        .then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-          return response;
-        })
-        .catch(() => caches.match(event.request))
-    );
-    return;
-  }
-
+  // HTML, CSS, JS, manifest i JSON: najpierw sieć, przy braku internetu cache
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request).then((response) => {
+    fetch(event.request, { cache: "no-store" })
+      .then((response) => {
         if (response.ok) {
           const copy = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
         }
         return response;
-      });
-    })
+      })
+      .catch(() => caches.match(event.request))
   );
 });
