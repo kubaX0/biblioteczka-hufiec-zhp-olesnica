@@ -1,0 +1,231 @@
+
+[
+  {
+    "id": 1,
+    "title": "100 pomysłów na bieg harcerski",
+    "author": "Grzegorz Całek",
+    "methodology": "harcerska",
+    "category": "Gry i zabawy",
+    "quantity": 1
+  },
+  {
+    "id": 2,
+    "title": "45 pomysłów na nabór",
+    "author": "Praca zbiorowa",
+    "methodology": "harcerska",
+    "category": "Nabór i promocja",
+    "quantity": 3
+  },
+  {
+    "id": 3,
+    "title": "ABC pracy z historią w drużynie harcerskiej",
+    "author": "Piotr Płaczek",
+    "methodology": "harcerska",
+    "category": "Historia harcerstwa",
+    "quantity": 3
+  },
+  {
+    "id": 4,
+    "title": "Braterstwo. Propozycje dla gromad i drużyn",
+    "author": "Paweł Chmielewski, Elżbieta Czapara, Piotr Pieniak, Aleksandra Wodzyńska, Emilia Kulczyk-Prus",
+    "methodology": "harcerska",
+    "category": "Wychowanie i rozwój",
+    "quantity": 2
+  },
+  {
+    "id": 5,
+    "title": "Chcę wiedzieć więcej, niż wiem, umieć więcej, niż umiem",
+    "author": "",
+    "methodology": "harcerska",
+    "category": "Metodyka i praca z drużyną",
+    "quantity": 3
+  },
+  {
+    "id": 6,
+    "title": "Ekonomia jest kobietą. Propozycja programowa dotycząca wychowania ekonomicznego",
+    "author": "Praca zbiorowa",
+    "methodology": "harcerska",
+    "category": "Ekonomia i przedsiębiorczość",
+    "quantity": 6
+  },
+  {
+    "id": 7,
+    "title": "Gry i zabawy",
+    "author": "",
+    "methodology": "harcerska",
+    "category": "Gry i zabawy",
+    "quantity": 1
+  },
+  {
+    "id": 8,
+    "title": "Gry i zabawy harcerskie",
+    "author": "",
+    "methodology": "harcerska",
+    "category": "Gry i zabawy",
+    "quantity": 1
+  },
+  {
+    "id": 9,
+    "title": "Gry i zabawy na koloniach i zimowiskach",
+    "author": "Stanisław Borowiecki, Maria Klimowa",
+    "methodology": "harcerska",
+    "category": "Gry i zabawy",
+    "quantity": 1
+  },
+  {
+    "id": 10,
+    "title": "Gry i zabawy w harcerskiej izbie",
+    "author": "Agnieszka Janiec",
+    "methodology": "harcerska",
+    "category": "Gry i zabawy",
+    "quantity": 2
+  },
+  {
+    "id": 11,
+    "title": "Gry z elementami terenoznawstwa",
+    "author": "",
+    "methodology": "harcerska",
+    "category": "Terenoznawstwo",
+    "quantity": 2
+  },
+  {
+    "id": 12,
+    "title": "Abecadło indiańskiego zwiadowcy",
+    "author": "Charles A. Eastman (Ohiyesa)",
+    "methodology": "wędrownicza",
+    "category": "Techniki puszczańskie",
+    "quantity": 1
+  },
+  {
+    "id": 13,
+    "title": "Andrzej Małkowski",
+    "author": "Aleksander Kamiński",
+    "methodology": "wędrownicza",
+    "category": "Biografie",
+    "quantity": 1
+  },
+  {
+    "id": 14,
+    "title": "Archiwalia. Andrzej i Olga Małkowscy",
+    "author": "",
+    "methodology": "wędrownicza",
+    "category": "Historia harcerstwa",
+    "quantity": 2
+  },
+  {
+    "id": 15,
+    "title": "Baza obozowa",
+    "author": "",
+    "methodology": "wędrownicza",
+    "categories": [
+        "Obozy i biwaki",
+        "Gotowanie",
+        "Techniki puszczańskie"
+    ],
+    "quantity": 1
+  },
+  {
+    "id": 16,
+    "title": "Biwakowa kuchnia",
+    "author": "",
+    "methodology": "wędrownicza",
+    "category": "Obozy i biwaki",
+    "quantity": 2
+  },
+  {
+    "id": 17,
+    "title": "Druga księga jaszczurki",
+    "author": "",
+    "methodology": "wędrownicza",
+    "category": "Techniki harcerskie",
+    "quantity": 1
+  },
+  {
+    "id": 18,
+    "title": "Dziewczęta przewodniczki",
+    "author": "",
+    "methodology": "wędrownicza",
+    "category": "Historia harcerstwa",
+    "quantity": 1
+  },
+  {
+    "id": 19,
+    "title": "Harcerscy spadochroniarze",
+    "author": "",
+    "methodology": "wędrownicza",
+    "category": "Historia harcerstwa",
+    "quantity": 2
+  },
+  {
+    "id": 20,
+    "title": "Harcerki o swojej służbie",
+    "author": "",
+    "methodology": "wędrownicza",
+    "category": "Służba",
+    "quantity": 2
+  },
+  {
+    "id": 21,
+    "title": "Harcerstwo w obronie Warszawy 1939",
+    "author": "",
+    "methodology": "wędrownicza",
+    "category": "Historia harcerstwa",
+    "quantity": 1
+  },
+  {
+    "id": 22,
+    "title": "Harcerstwo w Polsce Ludowej",
+    "author": "",
+    "methodology": "wędrownicza",
+    "category": "Historia harcerstwa",
+    "quantity": 2
+  },
+  {
+    "id": 23,
+    "title": "Harcerzem być",
+    "author": "",
+    "methodology": "wędrownicza",
+    "category": "Poradniki harcerskie",
+    "quantity": 2
+  },
+  {
+    "id": 24,
+    "title": "Harcerze wierni do ostatka",
+    "author": "Józef Kret",
+    "methodology": "wędrownicza",
+    "category": "Historia harcerstwa",
+    "quantity": 1
+  },
+  {
+    "id": 25,
+    "title": "Harcerska służba Całym życiem na przykładzie druhny hm. Wandy Tomaszewskiej",
+    "author": "",
+    "methodology": "wędrownicza",
+    "category": "Biografie",
+    "quantity": 4
+  },
+  {
+    "id": 26,
+    "title": "Informator harcerski",
+    "author": "",
+    "methodology": "wędrownicza",
+    "category": "Poradniki harcerskie",
+    "quantity": 1
+  },
+  {
+    "id": 27,
+    "title": "InO mi się nie zgub...",
+    "author": "",
+    "methodology": "wędrownicza",
+    "category": "Terenoznawstwo",
+    "quantity": 1
+  },
+  {
+    "id": 28,
+    "title": "Kamienie na szaniec",
+    "author": "Aleksander Kamiński",
+    "methodology": "wędrownicza",
+    "category": "Literatura i historia",
+    "quantity": 1
+  }
+]
