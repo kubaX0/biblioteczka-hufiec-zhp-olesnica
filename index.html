@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -6,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <meta name="description" content="Cyfrowy katalog biblioteczki harcerskiej Hufca ZHP Oleśnica.">
-    <meta name="theme-color" content="#003399">
+    <meta name="theme-color" content="#002777">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="img/logo.png">
 
     <title>Biblioteczka Hufca ZHP Oleśnica</title>
 
@@ -19,20 +20,22 @@
 
         <!-- NAGŁÓWEK -->
         <header class="header">
-            <div class="header-content">
+            <div class="header-inner">
+                <div class="header-content">
 
-                <div class="header-logo">
-                    <img src="img/logo.png" alt="Logo Hufca ZHP Oleśnica">
+                    <div class="header-logo">
+                        <img src="img/logo.png" alt="Logo Hufca ZHP Oleśnica">
+                    </div>
+
+                    <div class="header-text">
+                        <p class="header-eyebrow">HUFIEC ZHP OLEŚNICA • KATALOG ZBIORÓW</p>
+                        <h1>Biblioteczka harcerska</h1>
+                        <p class="header-description">
+                            Czytelnia i spis publikacji metodycznych, historycznych oraz obozowych
+                        </p>
+                    </div>
+
                 </div>
-
-                <div class="header-text">
-                    <p class="header-subtitle">HUFIEC ZHP OLEŚNICA</p>
-                    <h1>Biblioteczka harcerska</h1>
-                    <p class="header-description">
-                        Cyfrowy katalog zbiorów hufca
-                    </p>
-                </div>
-
             </div>
         </header>
 
@@ -44,7 +47,7 @@
             <section class="search-section">
                 <div class="section-heading">
                     <h2>Znajdź książkę</h2>
-                    <p>Wyszukaj interesującą Cię pozycję w naszej biblioteczce.</p>
+                    <p>Wyszukaj interesującą Cię pozycję po tytule lub autorze.</p>
                 </div>
 
                 <div class="search-container">
@@ -155,6 +158,18 @@
                     <!-- Książki generowane przez JavaScript -->
                 </div>
 
+                <div id="pagination-controls" class="pagination-controls" hidden>
+                    <p id="pagination-info" class="pagination-info"></p>
+                    <div class="pagination-buttons">
+                        <button type="button" id="load-more-books" class="load-more-button">
+                            Rozwiń więcej
+                        </button>
+                        <button type="button" id="show-all-books" class="show-all-button">
+                            Pokaż wszystkie
+                        </button>
+                    </div>
+                </div>
+
                 <div id="no-results" class="no-results" hidden>
                     <h3>Nie znaleziono książek</h3>
                     <p>
@@ -170,32 +185,34 @@
 
         <!-- STOPKA -->
         <footer class="footer">
-    <div class="footer-content">
+            <div class="footer-content">
 
-        <div class="footer-identifiers">
-            <img
-                src="img/identyfikator_biale.png"
-                alt="Identyfikatory autorów biblioteczki"
-            >
-        </div>
+                <div class="footer-identifiers">
+                    <img
+                        src="img/identyfikator_biale.png"
+                        alt="Identyfikatory autorów biblioteczki"
+                    >
+                </div>
 
-        <div class="footer-heading">
-            <p>Hufiec ZHP Oleśnica</p>
-            <span>Biblioteczka harcerska</span>
-        </div>
+                <div class="footer-heading">
+                    <p>Hufiec ZHP Oleśnica</p>
+                    <span>Biblioteczka harcerska</span>
+                </div>
 
-        <div class="footer-creators">
-            <p class="footer-creators-heading">Opracowane przez:</p>
-            <p class="footer-names">
-                HO Hanna Wach<br>
-                HR Jakub Jonas
-            </p>
-        </div>
+                <div class="footer-creators">
+                    <p class="footer-creators-heading">Opracowane przez:</p>
+                    <p class="footer-names">
+                        HO Hanna Wach<br>
+                        HR Jakub Jonas
+                    </p>
+                </div>
 
-    </div>
+            </div>
 
-    
-</footer>
+            <div class="footer-bottom">
+                Cyfrowy katalog zbiorów • ZHP
+            </div>
+        </footer>
 
     </div>
 
@@ -203,6 +220,13 @@
     <!-- SKRYPTY -->
     <script src="js/catalog.js"></script>
     <script src="js/app.js"></script>
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("./sw.js").catch(() => {});
+            });
+        }
+    </script>
 
 </body>
 </html>
