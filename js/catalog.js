@@ -5,36 +5,57 @@
 let books = [];
 
 const methodologyNames = {
-    zuchowa: "Metodyka zuchowa",
-    harcerska: "Metodyka harcerska",
-    starszoharcerska: "Metodyka starszoharcerska",
-    wędrownicza: "Metodyka wędrownicza (i instruktorska)",
-    wedrownicza: "Metodyka wędrownicza (i instruktorska)",
-    instruktorska: "Metodyka wędrownicza (i instruktorska)",
+    "kadra-zuchowa": "Kadra zuchowa",
+    "kadra-harcerska": "Kadra harcerska",
+    "kadra-starszoharcerska": "Kadra starszoharcerska",
+    "harcerze-starsi": "Harcerze starsi",
+    "kadra-wedrownicza": "Kadra wędrownicza",
+    "wedrownicy": "Wędrownicy (i instruktorzy)",
     "inne-harcerskie": "Inne książki harcerskie",
-    nieharcerskie: "Książki nieharcerskie"
+    "nieharcerskie": "Książki nieharcerskie"
 };
 
 const methodologyOrder = [
-    "zuchowa",
-    "harcerska",
-    "starszoharcerska",
-    "wędrownicza",
+    "kadra-zuchowa",
+    "kadra-harcerska",
+    "kadra-starszoharcerska",
+    "harcerze-starsi",
+    "kadra-wedrownicza",
+    "wedrownicy",
     "inne-harcerskie",
     "nieharcerskie"
 ];
 
-// Normalizuje metodykę instruktorską do wędrowniczej.
-function normalizeMethodology(methodology) {
-    if (methodology === "instruktorska" || methodology === "wedrownicza") {
-        return "wędrownicza";
+function getBookMethodologies(book) {
+    let methodologies = [];
+
+    if (Array.isArray(book.methodologies)) {
+        methodologies = book.methodologies;
+    } else if (book.methodology) {
+        methodologies = [book.methodology];
     }
 
-    return methodology;
+    return methodologies
+        .filter(Boolean)
+        .map(normalizeMethodology)
+        .filter((methodology, index, array) =>
+            array.indexOf(methodology) === index
+        );
 }
 
-// Zwraca wszystkie kategorie książki.
-// Obsługuje zarówno nowy format "categories", jak i stary "category".
+function normalizeMethodology(methodology) {
+    const aliases = {
+        "zuchowa": "kadra-zuchowa",
+        "harcerska": "kadra-harcerska",
+        "starszoharcerska": "kadra-starszoharcerska",
+        "wędrownicza": "kadra-wedrownicza",
+        "wedrownicza": "kadra-wedrownicza",
+        "instruktorska": "wedrownicy"
+    };
+
+    return aliases[methodology] || methodology;
+}
+
 function getBookCategories(book) {
     if (Array.isArray(book.categories)) {
         return book.categories.filter(Boolean);
@@ -59,7 +80,11 @@ async function loadBooks() {
     }
 }
 
-function filterBooks(searchText = "", selectedMethodologies = [], selectedCategories = []) {
+function filterBooks(
+    searchText = "",
+    selectedMethodologies = [],
+    selectedCategories = []
+) {
     const search = searchText.toLowerCase().trim();
 
     return books.filter(book => {
@@ -69,20 +94,32 @@ function filterBooks(searchText = "", selectedMethodologies = [], selectedCatego
         const matchesSearch =
             title.includes(search) || author.includes(search);
 
-        const bookMethodology = normalizeMethodology(book.methodology);
+        const bookMethodologies = getBookMethodologies(book);
 
         const matchesMethodology =
             selectedMethodologies.length === 0 ||
-            selectedMethodologies.includes(bookMethodology);
+            bookMethodologies.some(methodology =>
+                selectedMethodologies.includes(methodology)
+            );
 
         const bookCategories = getBookCategories(book);
 
         const matchesCategory =
             selectedCategories.length === 0 ||
-            bookCategories.some(category => selectedCategories.includes(category));
+            bookCategories.some(category =>
+                selectedCategories.includes(category)
+            );
 
         return matchesSearch && matchesMethodology && matchesCategory;
     });
+}
+
+function getMethodologyRank(book) {
+    const ranks = getBookMethodologies(book)
+        .map(m => methodologyOrder.indexOf(m))
+        .filter(idx => idx !== -1);
+
+    return ranks.length > 0 ? Math.min(...ranks) : methodologyOrder.length;
 }
 
 function sortBooks(bookList, sortOption = "title-asc") {
@@ -90,11 +127,15 @@ function sortBooks(bookList, sortOption = "title-asc") {
 
     switch (sortOption) {
         case "title-asc":
-            sortedBooks.sort((a, b) => a.title.localeCompare(b.title, "pl"));
+            sortedBooks.sort((a, b) =>
+                (a.title || "").localeCompare(b.title || "", "pl")
+            );
             break;
 
         case "title-desc":
-            sortedBooks.sort((a, b) => b.title.localeCompare(a.title, "pl"));
+            sortedBooks.sort((a, b) =>
+                (b.title || "").localeCompare(a.title || "", "pl")
+            );
             break;
 
         case "author-asc":
@@ -111,9 +152,8 @@ function sortBooks(bookList, sortOption = "title-asc") {
 
         case "methodology":
             sortedBooks.sort((a, b) =>
-                methodologyOrder.indexOf(normalizeMethodology(a.methodology)) -
-                methodologyOrder.indexOf(normalizeMethodology(b.methodology)) ||
-                a.title.localeCompare(b.title, "pl")
+                getMethodologyRank(a) - getMethodologyRank(b) ||
+                (a.title || "").localeCompare(b.title || "", "pl")
             );
             break;
     }
@@ -134,7 +174,9 @@ function getCategories() {
         });
     });
 
-    return [...categories].sort((a, b) => a.localeCompare(b, "pl"));
+    return [...categories].sort((a, b) =>
+        a.localeCompare(b, "pl")
+    );
 }
 
 function getTotalCopies(bookList = books) {
@@ -149,5 +191,6 @@ function getTotalTitles(bookList = books) {
 }
 
 function getMethodologyName(methodology) {
-    return methodologyNames[normalizeMethodology(methodology)] || methodology;
+    const normalized = normalizeMethodology(methodology);
+    return methodologyNames[normalized] || methodology;
 }
