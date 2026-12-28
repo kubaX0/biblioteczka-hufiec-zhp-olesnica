@@ -1,896 +1,4005 @@
 [
-    {
-        "title": "100 pomysłów na bieg harcerski",
-        "author": "Grzegorz Całek",
-        "methodology": "harcerska",
-        "categories": [
-            "Gry i zabawy",
-            "Biegi harcerskie",
-            "Terenoznawstwo"
-        ],
-        "quantity": 1
-    },
-    {
-        "title": "45 pomysłów na nabór",
-        "author": "Praca zbiorowa",
-        "methodology": "harcerska",
-        "categories": [
-            "Nabór i promocja",
-            "Metodyka i praca z drużyną"
-        ],
-        "quantity": 3
-    },
-    {
-        "title": "ABC pracy z historią w drużynie harcerskiej",
-        "author": "Piotr Płaczek",
-        "methodology": "harcerska",
-        "categories": [
-            "Historia harcerstwa",
-            "Metodyka i praca z drużyną"
-        ],
-        "quantity": 3
-    },
-    {
-        "title": "Braterstwo. Propozycje dla gromad i drużyn",
-        "author": "Paweł Chmielewski, Elżbieta Czapara, Piotr Pieniak, Aleksandra Wodzyńska, Emilia Kulczyk-Prus",
-        "methodology": "harcerska",
-        "categories": [
-            "Wychowanie i rozwój",
-            "Relacje i integracja",
-            "Metodyka i praca z drużyną"
-        ],
-        "quantity": 2
-    },
-    {
-        "title": "Chcę wiedzieć więcej, niż wiem, umieć więcej, niż umiem",
-        "author": "Gracja Bober, Agnieszka Ciesiołkiewicz, Justyna Cybowska, Mieczysław Kaleciak, Dominika Kaszubowska, Katarzyna Kędzierska, Wiesław Laskowski, Krzysztof Maryniuk, Marceli Ratajczak, Aleksandra Rynkiewicz, Malwina Siwczak, Joanna Skowron, Karol Walkiewicz, Teresa Zawadzka, Tomasz Zgliński",
-        "methodology": "harcerska",
-        "categories": [
-            "Wiedza i nauka",
-            "Rozwój i samodoskonalenie",
-            "Metodyka i praca z drużyną"
-        ],
-        "quantity": 3
-    },
-    {
-        "title": "Ekonomia jest kobietą. Propozycja programowa dotycząca wychowania ekonomicznego",
-        "author": "Praca zbiorowa",
-        "methodology": "harcerska",
-        "categories": [
-            "Ekonomia i przedsiębiorczość",
-            "Wychowanie i rozwój"
-        ],
-        "quantity": 6
-    },
-    {
-        "title": "Gry i zabawy",
-        "author": "",
-        "methodology": "harcerska",
-        "categories": [
-            "Gry i zabawy"
-        ],
-        "quantity": 1
-    },
-    {
-        "title": "Gry i zabawy harcerskie",
-        "author": "",
-        "methodology": "harcerska",
-        "categories": [
-            "Gry i zabawy"
-        ],
-        "quantity": 1
-    },
-    {
-        "title": "Gry i zabawy na koloniach i zimowiskach",
-        "author": "Stanisław Borowiecki, Maria Klimowa",
-        "methodology": "harcerska",
-        "categories": [
-            "Gry i zabawy",
-            "Obozy i biwaki"
-        ],
-        "quantity": 1
-    },
-    {
-        "title": "Gry i zabawy w harcerskiej izbie",
-        "author": "Agnieszka Janiec (wybór i redakcja)",
-        "methodology": "harcerska",
-        "categories": [
-            "Gry i zabawy",
-            "Praca z drużyną"
-        ],
-        "quantity": 2
-    },
-    {
-        "title": "Gry z elementami terenoznawstwa",
-        "author": "Alina Walasik (opracowanie)",
-        "methodology": "harcerska",
-        "categories": [
-            "Gry i zabawy",
-            "Terenoznawstwo"
-        ],
-        "quantity": 2
-    },
-    {
-        "title": "Harce z mapą",
-        "author": "Bogdan Sołtysiak",
-        "methodology": "harcerska",
-        "categories": [
-            "Terenoznawstwo",
-            "Techniki harcerskie",
-            "Obozy i biwaki"
-        ],
-        "quantity": 3
-    },
-    {
-        "title": "Harcerskie biegi",
-        "author": "Wojciech Śliwerski",
-        "methodology": "harcerska",
-        "categories": [
-            "Biegi harcerskie",
-            "Gry i zabawy",
-            "Terenoznawstwo"
-        ],
-        "quantity": 2
-    },
-    {
-        "title": "Harcerski poradnik ekologiczny",
-        "author": "Tomasz Romanowski",
-        "methodology": "harcerska",
-        "categories": [
-            "Ekologia i przyroda",
-            "Poradniki harcerskie"
-        ],
-        "quantity": 1
-    },
-    {
-        "title": "Harcerski poradnik medyczny",
-        "author": "Sylwia Jurszo, Karolina Kurkowska",
-        "methodology": "harcerska",
-        "categories": [
-            "Pierwsza pomoc",
-            "Zdrowie i bezpieczeństwo"
-        ],
-        "quantity": 1
-    },
-    {
-        "title": "Harcerki i harcerze. Zarys metodyki",
-        "author": "Anna Głowacka, Lucyna Grabowska, Aleksandra Karnia, Ewa Prędka, Anita Regucka-Kwaśnik",
-        "methodology": "harcerska",
-        "categories": [
-            "Metodyka i praca z drużyną",
-            "Wychowanie i rozwój"
-        ],
-        "quantity": 1
-    },
-    {
-        "title": "Jak prowadzić drużynę harcerską?",
-        "author": "Władysław Szczygieł",
-        "methodology": "harcerska",
-        "categories": [
-            "Metodyka i praca z drużyną",
-            "Organizacja drużyny",
-            "Poradniki harcerskie"
-        ],
-        "quantity": 1
-    },
-    {
-        "title": "Każdy inny, wszyscy równi",
-        "author": "Anna Omiecińska",
-        "methodology": "harcerska",
-        "categories": [
-            "Wychowanie i rozwój",
-            "Tolerancja i różnorodność",
-            "Edukacja globalna"
-        ],
-        "quantity": 13
-    },
-    {
-        "title": "Kierunek Azja",
-        "author": "Łukasz Kochowski, Anna Książek, Emilia Kulczyk-Prus, Magdalena Noszczyk, Zbigniew Popowski, Małgorzata Szwed",
-        "methodology": "harcerska",
-        "categories": [
-            "Edukacja globalna",
-            "Kultura i świat",
-            "Wiedza o świecie"
-        ],
-        "quantity": 5
-    },
-    {
-        "title": "Kieszonkowa encyklopedia zastępowego",
-        "author": "",
-        "methodology": "harcerska",
-        "categories": [
-            "Praca zastępu",
-            "Metodyka i praca z drużyną",
-            "Poradniki harcerskie"
-        ],
-        "quantity": 1
-    },
-    {
-        "title": "Krzyż harcerski. Podstawowe informacje",
-        "author": "",
-        "methodology": "harcerska",
-        "categories": [
-            "Symbolika i tradycje harcerskie",
-            "Historia harcerstwa"
-        ],
-        "quantity": 2
-    },
-    {
-        "title": "Narzędziownik drużynowego",
-        "author": "",
-        "methodology": "harcerska",
-        "categories": [
-            "Metodyka i praca z drużyną",
-            "Organizacja drużyny",
-            "Poradniki harcerskie"
-        ],
-        "quantity": 1
-    },
-    {
-        "title": "Nie śpij na apelu. Gimnastyka prawie jak...",
-        "author": "",
-        "methodology": "harcerska",
-        "categories": [
-            "Rozwój fizyczny i sport",
-            "Zdrowie"
-        ],
-        "quantity": 1
-    },
-    {
-        "title": "Od samorządności do demokracji",
-        "author": "",
-        "methodology": "harcerska",
-        "categories": [
-            "Samorządność",
-            "Wychowanie i rozwój",
-            "Metodyka i praca z drużyną"
-        ],
-        "quantity": 1
-    },
-    {
-        "title": "Obóz harcerski i jego urządzenia",
-        "author": "Janusz Strużyna, Stanisław Szadkowski",
-        "methodology": "harcerska",
-        "categories": [
-            "Obozy i biwaki",
-            "Techniki harcerskie",
-            "Kwatermistrzostwo"
-        ],
-        "quantity": 1
-    },
-    {
-        "title": "Pionierka i zdobnictwo obozowe",
-        "author": "Eugeniusz Chrzanowski",
-        "methodology": "harcerska",
-        "categories": [
-            "Obozy i biwaki",
-            "Techniki harcerskie",
-            "Zdobnictwo i rękodzieło"
-        ],
-        "quantity": 2
-    },
-    {
-        "title": "Pląseczek. Pląsy zuchowe i harcerskie",
-        "author": "",
-        "methodology": "harcerska",
-        "categories": [
-            "Gry i zabawy",
-            "Pląsy i piosenki"
-        ],
-        "quantity": 1
-    },
-    {
-        "title": "Podręcznik survivalu",
-        "author": "",
-        "methodology": "harcerska",
-        "categories": [
-            "Techniki harcerskie",
-            "Terenoznawstwo",
-            "Obozy i biwaki"
-        ],
-        "quantity": 1
-    },
-    {
-        "title": "Przewodnik dla przewodnika. Poradnik drużynowego drużyny harcerskiej",
-        "author": "Kamila Bokacka, Ewa Prędka, Jerzy Rzędowski",
-        "methodology": "harcerska",
-        "categories": [
-            "Metodyka i praca z drużyną",
-            "Organizacja drużyny",
-            "Poradniki harcerskie"
-        ],
-        "quantity": 2
-    },
-    {
-        "title": "Rok Regionów",
-        "author": "",
-        "methodology": "harcerska",
-        "categories": [
-            "Mała ojczyzna i regionalizm",
-            "Historia i tradycja",
-            "Przyroda i ekologia"
-        ],
-        "quantity": 5
-    },
-    {
-        "title": "Rzeka",
-        "author": "Ewa Grodecka",
-        "methodology": "harcerska",
-        "categories": [
-            "Przyroda i ekologia",
-            "Woda i środowisko",
-            "Wiedza o świecie"
-        ],
-        "quantity": 1
-    },
-    {
-        "title": "Sport w drużynie, szczepie i zastępie",
-        "author": "Tadeusz Maszczak, Andrzej Szatyński",
-        "methodology": "harcerska",
-        "categories": [
-            "Rozwój fizyczny i sport",
-            "Praca z drużyną",
-            "Gry i zabawy"
-        ],
-        "quantity": 1
-    },
-    {
-        "title": "Teka drużynowego. Harcerskie ideały Stefana Mirowskiego",
-        "author": "",
-        "methodology": "harcerska",
-        "categories": [
-            "Ideały harcerskie",
-            "Historia harcerstwa",
-            "Metodyka i praca z drużyną"
-        ],
-        "quantity": 7
-    },
-    {
-        "title": "Teraz Afryka. Od źródeł skautingu do kontynentu przyszłości",
-        "author": "",
-        "methodology": "harcerska",
-        "categories": [
-            "Edukacja globalna",
-            "Kultura i świat",
-            "Historia skautingu"
-        ],
-        "quantity": 1
-    },
-    {
-        "title": "Uczestnicząc w grze. Poradnik drużynowego drużyny harcerskiej",
-        "author": "Grzegorz Całek, Mateusz Cebula, Paweł Chmielewski, Jakub Cichocki, Ewa Czarkowska, Jakub Jerzy Czarkowski, Ewa Daniłowska, Andrzej Grabowski, Agata Grzywacz, Jolanta Łaba, Marcin Maryl, Beata Matyjaszczyk, Maciej Młynarczyk, Tomasz M. Nowak, Joanna Nurek, Alicja Olesiejuk, Sylwia Pokorska, Anna Poraj, Czesław Przybytek, Aleksander Senk, Anna Wittenberg, Aleksandra Wojewoda, Aleksandra Wołoszyn",
-        "methodology": "harcerska",
-        "categories": [
-            "Metodyka i praca z drużyną",
-            "Organizacja drużyny",
-            "Poradniki harcerskie"
-        ],
-        "quantity": 8
-    },
-    {
-        "title": "W zdrowym ciele zdrowy druh",
-        "author": "Marcin Berner i inni",
-        "methodology": "harcerska",
-        "categories": [
-            "Zdrowie",
-            "Rozwój fizyczny i sport",
-            "Wychowanie i rozwój"
-        ],
-        "quantity": 8
-    },
-    {
-        "title": "Wędrówka do sukcesu",
-        "author": "Robert Baden-Powell",
-        "methodology": "harcerska",
-        "categories": [
-            "Wędrownictwo",
-            "Wychowanie i rozwój",
-            "Ideały skautowe"
-        ],
-        "quantity": 1
-    },
-    {
-        "title": "Woda jest życiem",
-        "author": "Wydział Programowy GK ZHP",
-        "methodology": "harcerska",
-        "categories": [
-            "Ekologia i przyroda",
-            "Woda i środowisko",
-            "Służba"
-        ],
-        "quantity": 3
-    },
-    {
-        "title": "Wzory obozowych urządzeń i elementów dekoracyjnych",
-        "author": "",
-        "methodology": "harcerska",
-        "categories": [
-            "Obozy i biwaki",
-            "Techniki harcerskie",
-            "Zdobnictwo i rękodzieło"
-        ],
-        "quantity": 1
-    },
-    {
-        "title": "Z notatnikiem i busolą",
-        "author": "",
-        "methodology": "harcerska",
-        "categories": [
-            "Terenoznawstwo",
-            "Techniki harcerskie",
-            "Wędrówki"
-        ],
-        "quantity": 1
-    },
-    {
-        "title": "Z perspektywy. Harcerski punkt widzenia",
-        "author": "",
-        "methodology": "harcerska",
-        "categories": [
-            "Wychowanie i rozwój",
-            "Refleksja i wartości",
-            "Metodyka i praca z drużyną"
-        ],
-        "quantity": 11
-    },
-    {
-        "title": "Abecadło indiańskiego zwiadowcy",
-        "author": "Charles A. Eastman (Ohiyesa)",
-        "methodology": "wędrownicza",
-        "categories": [
-            "Techniki puszczańskie",
-            "Przyroda i ekologia"
-        ],
-        "quantity": 1
-    },
-    {
-        "title": "Andrzej Małkowski",
-        "author": "Aleksander Kamiński",
-        "methodology": "wędrownicza",
-        "categories": [
-            "Biografie",
-            "Historia harcerstwa"
-        ],
-        "quantity": 1
-    },
-    {
-        "title": "Archiwalia. Andrzej i Olga Małkowscy",
-        "author": "",
-        "methodology": "wędrownicza",
-        "categories": [
-            "Historia harcerstwa",
-            "Biografie"
-        ],
-        "quantity": 2
-    },
-    {
-        "title": "Baza obozowa",
-        "author": "",
-        "methodology": "wędrownicza",
-        "categories": [
-            "Obozy i biwaki",
-            "Organizacja obozu"
-        ],
-        "quantity": 1
-    },
-    {
-        "title": "Biwakowa kuchnia",
-        "author": "",
-        "methodology": "wędrownicza",
-        "categories": [
-            "Obozy i biwaki",
-            "Gotowanie",
-            "Techniki puszczańskie"
-        ],
-        "quantity": 2
-    },
-    {
-        "title": "Druga księga jaszczurki",
-        "author": "",
-        "methodology": "wędrownicza",
-        "categories": [
-            "Techniki harcerskie",
-            "Techniki puszczańskie"
-        ],
-        "quantity": 1
-    },
-    {
-        "title": "Dziewczęta przewodniczki",
-        "author": "",
-        "methodology": "wędrownicza",
-        "categories": [
-            "Historia harcerstwa",
-            "Historia skautingu"
-        ],
-        "quantity": 1
-    },
-    {
-        "title": "Harcerscy spadochroniarze",
-        "author": "",
-        "methodology": "wędrownicza",
-        "categories": [
-            "Historia harcerstwa",
-            "Biografie"
-        ],
-        "quantity": 2
-    },
-    {
-        "title": "Harcerki o swojej służbie",
-        "author": "",
-        "methodology": "wędrownicza",
-        "categories": [
-            "Służba",
-            "Historia harcerstwa"
-        ],
-        "quantity": 2
-    },
-    {
-        "title": "Harcerstwo w obronie Warszawy 1939",
-        "author": "",
-        "methodology": "wędrownicza",
-        "categories": [
-            "Historia harcerstwa",
-            "Historia Polski"
-        ],
-        "quantity": 1
-    },
-    {
-        "title": "Harcerstwo w Polsce Ludowej",
-        "author": "",
-        "methodology": "wędrownicza",
-        "categories": [
-            "Historia harcerstwa",
-            "Historia Polski"
-        ],
-        "quantity": 2
-    },
-    {
-        "title": "Harcerzem być",
-        "author": "",
-        "methodology": "wędrownicza",
-        "categories": [
-            "Poradniki harcerskie",
-            "Metodyka i praca z drużyną"
-        ],
-        "quantity": 2
-    },
-    {
-        "title": "Harcerze wierni do ostatka",
-        "author": "Józef Kret",
-        "methodology": "wędrownicza",
-        "categories": [
-            "Historia harcerstwa",
-            "Biografie"
-        ],
-        "quantity": 1
-    },
-    {
-        "title": "Harcerska służba Całym życiem na przykładzie druhny hm. Wandy Tomaszewskiej",
-        "author": "",
-        "methodology": "wędrownicza",
-        "categories": [
-            "Biografie",
-            "Służba",
-            "Historia harcerstwa"
-        ],
-        "quantity": 4
-    },
-    {
-        "title": "Informator harcerski",
-        "author": "",
-        "methodology": "wędrownicza",
-        "categories": [
-            "Poradniki harcerskie",
-            "Metodyka i praca z drużyną"
-        ],
-        "quantity": 1
-    },
-    {
-        "title": "InO mi się nie zgub...",
-        "author": "",
-        "methodology": "wędrownicza",
-        "categories": [
-            "Terenoznawstwo",
-            "Biegi na orientację"
-        ],
-        "quantity": 1
-    },
-    {
-        "title": "Kamienie na szaniec",
-        "author": "Aleksander Kamiński",
-        "methodology": "wędrownicza",
-        "categories": [
-            "Literatura i historia",
-            "Historia Polski"
-        ],
-        "quantity": 1
-    },
-    {
-        "title": "Kurs na słońce - przewodnik dla wędrowników",
-        "author": "Tomasz Maracewicz",
-        "methodology": "wędrownicza",
-        "categories": [
-            "Wędrownictwo",
-            "Metodyka i praca z drużyną",
-            "Rozwój i samodoskonalenie"
-        ],
-        "quantity": 1
-    },
-    {
-        "title": "MURY. Harcerska konspiracyjna drużyna w Ravensbrück",
-        "author": "Józefa Kantor (materiały do gawęd), Andrzej Szefer (redakcja naukowa)",
-        "methodology": "wędrownicza",
-        "categories": [
-            "Historia harcerstwa",
-            "II wojna światowa",
-            "Harcerki i harcerze w czasie wojny"
-        ],
-        "quantity": 1
-    },
-    {
-        "title": "Nasz krąg",
-        "author": "",
-        "methodology": "wędrownicza",
-        "categories": [
-            "Wędrownictwo",
-            "Praca z kręgiem",
-            "Metodyka i praca z drużyną"
-        ],
-        "quantity": 1
-    },
-    {
-        "title": "Obóz harcerski",
-        "author": "Stanisław Sedlaczek",
-        "methodology": "wędrownicza",
-        "categories": [
-            "Obozy i biwaki",
-            "Metodyka i praca z drużyną",
-            "Historia harcerstwa"
-        ],
-        "quantity": 1
-    },
-    {
-        "title": "Obóz harcerski i jego urządzenia",
-        "author": "",
-        "methodology": "wędrownicza",
-        "categories": [
-            "Obozy i biwaki",
-            "Techniki harcerskie",
-            "Kwatermistrzostwo"
-        ],
-        "quantity": 1
-    },
-    {
-        "title": "Opowiadania z życia skauta naczelnego",
-        "author": "Robert Baden-Powell",
-        "methodology": "wędrownicza",
-        "categories": [
-            "Historia skautingu",
-            "Biografie",
-            "Ideały skautowe"
-        ],
-        "quantity": 1
-    },
-    {
-        "title": "O szczepie im. Krzysztofa Kamila Baczyńskiego przy SP nr 4 w Oleśnicy. Ze wspomnień i dokumentów",
-        "author": "",
-        "methodology": "wędrownicza",
-        "categories": [
-            "Historia harcerstwa",
-            "Historia lokalna",
-            "Oleśnica i region"
-        ],
-        "quantity": 10
-    },
-    {
-        "title": "Pełnić służbę... Z pamiętników i wspomnień harcerek Warszawy 1939–1945",
-        "author": "Anna Zawadzka, Zofia Zawadzka (redakcja)",
-        "methodology": "wędrownicza",
-        "categories": [
-            "Historia harcerstwa",
-            "II wojna światowa",
-            "Harcerki i harcerze w czasie wojny"
-        ],
-        "quantity": 1
-    },
-    {
-        "title": "Plamy na lilijce",
-        "author": "",
-        "methodology": "wędrownicza",
-        "categories": [
-            "Historia harcerstwa",
-            "Refleksja i wartości",
-            "Ideały harcerskie"
-        ],
-        "quantity": 1
-    },
-    {
-        "title": "Podręcznik ekologicznego obozowania",
-        "author": "Krzysztof Kowalczyk",
-        "methodology": "wędrownicza",
-        "categories": [
-            "Obozy i biwaki",
-            "Ekologia i przyroda",
-            "Techniki puszczańskie"
-        ],
-        "quantity": 3
-    },
-    {
-        "title": "Podręcznik survivalu",
-        "author": "",
-        "methodology": "wędrownicza",
-        "categories": [
-            "Techniki harcerskie",
-            "Techniki puszczańskie",
-            "Obozy i biwaki"
-        ],
-        "quantity": 1
-    },
-    {
-        "title": "Ponad granicami",
-        "author": "",
-        "methodology": "wędrownicza",
-        "categories": [
-            "Edukacja globalna",
-            "Współpraca międzynarodowa",
-            "Wychowanie i rozwój"
-        ],
-        "quantity": 3
-    },
-    {
-        "title": "Poradnik dla opiekunów prób na stopnie oraz osób planujących otwarcie próby na stopień w oparciu o ideę stopnia przewodnika",
-        "author": "",
-        "methodology": "wędrownicza",
-        "categories": [
-            "Stopnie harcerskie",
-            "Metodyka i praca z drużyną",
-            "Rozwój i samodoskonalenie"
-        ],
-        "quantity": 31
-    },
-    {
-        "title": "Poradnik harcerski",
-        "author": "",
-        "methodology": "wędrownicza",
-        "categories": [
-            "Poradniki harcerskie",
-            "Techniki harcerskie",
-            "Historia harcerstwa",
-            "Symbolika i tradycje harcerskie"
-        ],
-        "quantity": 6
-    },
-    {
-        "title": "Poradnik pierwszej pomocy i ratownictwa. Harcerska Szkoła Ratownictwa. Uczymy ratować życie",
-        "author": "Harcerska Szkoła Ratownictwa (opracowanie)",
-        "methodology": "wędrownicza",
-        "categories": [
-            "Pierwsza pomoc",
-            "Ratownictwo",
-            "Zdrowie i bezpieczeństwo"
-        ],
-        "quantity": 2
-    },
-    {
-        "title": "Robert Baden-Powell",
-        "author": "",
-        "methodology": "wędrownicza",
-        "categories": [
-            "Biografie",
-            "Historia skautingu",
-            "Historia harcerstwa"
-        ],
-        "quantity": 1
-    },
-    {
-        "title": "Rozwój idei puszczańskiej w skautingu",
-        "author": "Tadeusz Wyrwalski",
-        "methodology": "wędrownicza",
-        "categories": [
-            "Techniki puszczańskie",
-            "Historia skautingu",
-            "Przyroda i ekologia"
-        ],
-        "quantity": 1
-    },
-    {
-        "title": "Sam wiosłuj w swojej łodzi",
-        "author": "Robert Baden-Powell",
-        "methodology": "wędrownicza",
-        "categories": [
-            "Ideały skautowe",
-            "Wychowanie i rozwój",
-            "Rozwój i samodoskonalenie"
-        ],
-        "quantity": 2
-    },
-    {
-        "title": "Styl życia",
-        "author": "",
-        "methodology": "wędrownicza",
-        "categories": [
-            "Wędrownictwo",
-            "Wychowanie i rozwój",
-            "Refleksja i wartości"
-        ],
-        "quantity": 2
-    },
-    {
-        "title": "Szare Szeregi 1939–2009",
-        "author": "",
-        "methodology": "wędrownicza",
-        "categories": [
-            "Historia harcerstwa",
-            "II wojna światowa",
-            "Szare Szeregi"
-        ],
-        "quantity": 6
-    },
-    {
-        "title": "Tropem Zastępu Żurawi",
-        "author": "",
-        "methodology": "wędrownicza",
-        "categories": [
-            "Praca zastępu",
-            "Metodyka i praca z drużyną",
-            "Techniki harcerskie"
-        ],
-        "quantity": 1
-    },
-    {
-        "title": "W językach mówimy stu",
-        "author": "Jerzy Majka",
-        "methodology": "wędrownicza",
-        "categories": [
-            "Edukacja globalna",
-            "Kultura i świat",
-            "Wiedza o świecie"
-        ],
-        "quantity": 1
-    },
-    {
-        "title": "Wyrwani z szeregów",
-        "author": "Zygmunt Zonik",
-        "methodology": "wędrownicza",
-        "categories": [
-            "Historia harcerstwa",
-            "II wojna światowa",
-            "Szare Szeregi"
-        ],
-        "quantity": 1
-    },
-    {
-        "title": "Wzory obozowych urządzeń i elementów dekoracyjnych",
-        "author": "",
-        "methodology": "wędrownicza",
-        "categories": [
-            "Obozy i biwaki",
-            "Techniki harcerskie",
-            "Zdobnictwo i rękodzieło"
-        ],
-        "quantity": 1
-    },
-    {
-        "title": "Z harcerzami na Zawiszy Czarnym",
-        "author": "Mariusz Zaruski",
-        "methodology": "wędrownicza",
-        "categories": [
-            "Żeglarstwo",
-            "Historia harcerstwa",
-            "Wyprawy i wędrówki"
-        ],
-        "quantity": 1
-    },
-    {
-        "title": "Zwój kory brzozowej",
-        "author": "Ernest Thompson Seton",
-        "methodology": "wędrownicza",
-        "categories": [
-            "Techniki puszczańskie",
-            "Przyroda i ekologia",
-            "Wiedza i nauka"
-        ],
-        "quantity": 1
-    }
+  {
+    "title": "100 pomysłów na bieg harcerski",
+    "author": "",
+    "methodologies": [
+      "kadra-harcerska",
+      "kadra-starszoharcerska"
+    ],
+    "categories": [
+      "Gry, zabawy i pląsy",
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "45 pomysłów na nabór",
+    "author": "",
+    "methodologies": [
+      "kadra-harcerska",
+      "kadra-zuchowa"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 3
+  },
+  {
+    "title": "ABC pracy z historią w drużynie harcerskiej",
+    "author": "",
+    "methodologies": [
+      "kadra-harcerska"
+    ],
+    "categories": [
+      "Historia i tradycja",
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 3
+  },
+  {
+    "title": "Braterstwo. Propozycje dla gromad i drużyn",
+    "author": "Emilia Kulczyk-Prus i współautorzy",
+    "methodologies": [
+      "kadra-harcerska",
+      "kadra-starszoharcerska",
+      "kadra-zuchowa"
+    ],
+    "categories": [
+      "Wychowanie i rozwój",
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Chcę wiedzieć więcej, niż wiem, umieć więcej, niż umiem",
+    "author": "",
+    "methodologies": [
+      "kadra-harcerska",
+      "kadra-starszoharcerska",
+      "kadra-zuchowa",
+      "kadra-wedrownicza"
+    ],
+    "categories": [
+      "Wychowanie i rozwój",
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 3
+  },
+  {
+    "title": "Ekonomia jest kobietą. Propozycja programowa dotycząca wychowania ekonomicznego",
+    "author": "",
+    "methodologies": [
+      "kadra-harcerska",
+      "kadra-starszoharcerska",
+      "kadra-zuchowa",
+      "kadra-wedrownicza"
+    ],
+    "categories": [
+      "Wychowanie i rozwój",
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 6
+  },
+  {
+    "title": "Gry i zabawy",
+    "author": "",
+    "methodologies": [
+      "kadra-harcerska",
+      "kadra-zuchowa"
+    ],
+    "categories": [
+      "Gry, zabawy i pląsy"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Gry i zabawy harcerskie",
+    "author": "",
+    "methodologies": [
+      "kadra-harcerska"
+    ],
+    "categories": [
+      "Gry, zabawy i pląsy"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Gry i zabawy na koloniach i zimowiskach",
+    "author": "",
+    "methodologies": [
+      "kadra-harcerska",
+      "kadra-zuchowa"
+    ],
+    "categories": [
+      "Gry, zabawy i pląsy"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Gry i zabawy w harcerskiej izbie",
+    "author": "",
+    "methodologies": [
+      "kadra-harcerska",
+      "kadra-zuchowa"
+    ],
+    "categories": [
+      "Gry, zabawy i pląsy"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Gry z elementami terenoznawstwa",
+    "author": "",
+    "methodologies": [
+      "kadra-harcerska",
+      "kadra-starszoharcerska"
+    ],
+    "categories": [
+      "Gry, zabawy i pląsy",
+      "Terenoznawstwo i turystyka"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Harce z mapą",
+    "author": "",
+    "methodologies": [
+      "kadra-harcerska",
+      "kadra-starszoharcerska"
+    ],
+    "categories": [
+      "Terenoznawstwo i turystyka",
+      "Gry, zabawy i pląsy"
+    ],
+    "quantity": 3
+  },
+  {
+    "title": "Harcerskie biegi",
+    "author": "",
+    "methodologies": [
+      "kadra-harcerska",
+      "kadra-starszoharcerska"
+    ],
+    "categories": [
+      "Gry, zabawy i pląsy",
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Harcerski poradnik ekologiczny",
+    "author": "",
+    "methodologies": [
+      "kadra-harcerska",
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Ekologia i przyroda",
+      "Techniki i obozownictwo"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Harcerski poradnik medyczny",
+    "author": "",
+    "methodologies": [
+      "kadra-harcerska",
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Samarytanka"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Harcerki i harcerze. Zarys metodyki",
+    "author": "",
+    "methodologies": [
+      "kadra-harcerska"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Jak prowadzić drużynę harcerską?",
+    "author": "",
+    "methodologies": [
+      "kadra-harcerska"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Każdy inny, wszyscy równi",
+    "author": "",
+    "methodologies": [
+      "kadra-harcerska",
+      "kadra-starszoharcerska",
+      "kadra-zuchowa",
+      "kadra-wedrownicza"
+    ],
+    "categories": [
+      "Wychowanie i rozwój"
+    ],
+    "quantity": 13
+  },
+  {
+    "title": "Kierunek Azja",
+    "author": "",
+    "methodologies": [
+      "kadra-harcerska",
+      "kadra-starszoharcerska",
+      "kadra-zuchowa",
+      "kadra-wedrownicza"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną",
+      "Wychowanie i rozwój"
+    ],
+    "quantity": 5
+  },
+  {
+    "title": "Kieszonkowa encyklopedia zastępowego",
+    "author": "",
+    "methodologies": [
+      "kadra-harcerska",
+      "kadra-starszoharcerska"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Krzyż harcerski. Podstawowe informacje",
+    "author": "",
+    "methodologies": [
+      "kadra-harcerska",
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Narzędziownik drużynowego",
+    "author": "",
+    "methodologies": [
+      "kadra-harcerska"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Nie śpij na apelu. Gimnastyka prawie jak...",
+    "author": "",
+    "methodologies": [
+      "kadra-harcerska",
+      "kadra-zuchowa"
+    ],
+    "categories": [
+      "Gry, zabawy i pląsy"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Od samorządności do demokracji",
+    "author": "",
+    "methodologies": [
+      "kadra-harcerska",
+      "kadra-starszoharcerska",
+      "kadra-zuchowa",
+      "kadra-wedrownicza"
+    ],
+    "categories": [
+      "Wychowanie i rozwój"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Obóz harcerski i jego urządzenia",
+    "author": "",
+    "methodologies": [
+      "kadra-harcerska",
+      "wedrownicy",
+      "kadra-starszoharcerska",
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Techniki i obozownictwo"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Pionierka i zdobnictwo obozowe",
+    "author": "",
+    "methodologies": [
+      "kadra-harcerska",
+      "kadra-starszoharcerska",
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Techniki i obozownictwo"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Pląseczek. Pląsy zuchowe i harcerskie",
+    "author": "",
+    "methodologies": [
+      "kadra-harcerska",
+      "kadra-zuchowa"
+    ],
+    "categories": [
+      "Gry, zabawy i pląsy"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Podręcznik survivalu",
+    "author": "",
+    "methodologies": [
+      "kadra-harcerska",
+      "wedrownicy",
+      "kadra-starszoharcerska",
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Techniki i obozownictwo"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Przewodnik dla przewodnika. Poradnik drużynowego drużyny harcerskiej",
+    "author": "",
+    "methodologies": [
+      "kadra-harcerska"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Rok Regionów",
+    "author": "",
+    "methodologies": [
+      "kadra-harcerska",
+      "kadra-starszoharcerska",
+      "kadra-zuchowa",
+      "kadra-wedrownicza"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną",
+      "Historia i tradycja"
+    ],
+    "quantity": 5
+  },
+  {
+    "title": "Rzeka",
+    "author": "Ewa Grodecka",
+    "methodologies": [
+      "kadra-harcerska",
+      "kadra-starszoharcerska"
+    ],
+    "categories": [
+      "Historia i tradycja",
+      "Wychowanie i rozwój"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Sport w drużynie, szczepie i zastępie",
+    "author": "",
+    "methodologies": [
+      "kadra-harcerska",
+      "kadra-starszoharcerska"
+    ],
+    "categories": [
+      "Gry, zabawy i pląsy",
+      "Wychowanie i rozwój"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Teka drużynowego. Harcerskie ideały Stefana Mirowskiego",
+    "author": "",
+    "methodologies": [
+      "kadra-harcerska",
+      "kadra-starszoharcerska",
+      "kadra-wedrownicza"
+    ],
+    "categories": [
+      "Historia i tradycja",
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 7
+  },
+  {
+    "title": "Teraz Afryka. Od źródeł skautingu do kontynentu przyszłości",
+    "author": "",
+    "methodologies": [
+      "kadra-harcerska",
+      "kadra-starszoharcerska",
+      "kadra-zuchowa",
+      "kadra-wedrownicza"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną",
+      "Wychowanie i rozwój"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Uczestnicząc w grze. Poradnik drużynowego drużyny harcerskiej",
+    "author": "",
+    "methodologies": [
+      "kadra-harcerska"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 8
+  },
+  {
+    "title": "W zdrowym ciele zdrowy druh",
+    "author": "",
+    "methodologies": [
+      "kadra-harcerska",
+      "kadra-starszoharcerska",
+      "kadra-zuchowa",
+      "kadra-wedrownicza"
+    ],
+    "categories": [
+      "Samarytanka",
+      "Wychowanie i rozwój"
+    ],
+    "quantity": 8
+  },
+  {
+    "title": "Wędrówka do sukcesu",
+    "author": "",
+    "methodologies": [
+      "kadra-harcerska",
+      "kadra-starszoharcerska",
+      "kadra-wedrownicza"
+    ],
+    "categories": [
+      "Wychowanie i rozwój"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Woda jest życiem",
+    "author": "",
+    "methodologies": [
+      "kadra-harcerska",
+      "kadra-starszoharcerska",
+      "kadra-zuchowa",
+      "kadra-wedrownicza"
+    ],
+    "categories": [
+      "Ekologia i przyroda",
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 3
+  },
+  {
+    "title": "Wzory obozowych urządzeń i elementów dekoracyjnych",
+    "author": "",
+    "methodologies": [
+      "kadra-harcerska",
+      "wedrownicy"
+    ],
+    "categories": [
+      "Techniki i obozownictwo"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Z notatnikiem i busolą",
+    "author": "",
+    "methodologies": [
+      "kadra-harcerska",
+      "kadra-starszoharcerska"
+    ],
+    "categories": [
+      "Terenoznawstwo i turystyka"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Z perspektywy. Harcerski punkt widzenia",
+    "author": "",
+    "methodologies": [
+      "kadra-harcerska",
+      "kadra-starszoharcerska",
+      "kadra-zuchowa",
+      "kadra-wedrownicza"
+    ],
+    "categories": [
+      "Wychowanie i rozwój",
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 11
+  },
+  {
+    "title": "Abecadło indiańskiego zwiadowcy",
+    "author": "Ernest Thompson Seton",
+    "methodologies": [
+      "wedrownicy",
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Techniki i obozownictwo",
+      "Ekologia i przyroda"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Andrzej Małkowski",
+    "author": "",
+    "methodologies": [
+      "wedrownicy",
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Archiwalia. Andrzej i Olga Małkowscy",
+    "author": "",
+    "methodologies": [
+      "wedrownicy",
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Baza obozowa",
+    "author": "",
+    "methodologies": [
+      "wedrownicy"
+    ],
+    "categories": [
+      "Techniki i obozownictwo"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Biwakowa kuchnia",
+    "author": "",
+    "methodologies": [
+      "wedrownicy",
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Techniki i obozownictwo"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Druga księga jaszczurki",
+    "author": "Józef Grzesiak",
+    "methodologies": [
+      "wedrownicy"
+    ],
+    "categories": [
+      "Historia i tradycja",
+      "Wychowanie i rozwój"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Dziewczęta przewodniczki",
+    "author": "",
+    "methodologies": [
+      "wedrownicy"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Harcerscy spadochroniarze",
+    "author": "",
+    "methodologies": [
+      "wedrownicy",
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Harcerki o swojej służbie",
+    "author": "",
+    "methodologies": [
+      "wedrownicy"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Harcerstwo w obronie Warszawy 1939",
+    "author": "",
+    "methodologies": [
+      "wedrownicy",
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Harcerstwo w Polsce Ludowej",
+    "author": "",
+    "methodologies": [
+      "wedrownicy",
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Harcerzem być",
+    "author": "",
+    "methodologies": [
+      "wedrownicy",
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Wychowanie i rozwój"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Harcerze wierni do ostatka",
+    "author": "",
+    "methodologies": [
+      "wedrownicy",
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Harcerska służba Całym życiem na przykładzie druhny hm. Wandy Tomaszewskiej",
+    "author": "",
+    "methodologies": [
+      "wedrownicy"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 4
+  },
+  {
+    "title": "Informator harcerski",
+    "author": "",
+    "methodologies": [
+      "wedrownicy",
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "InO mi się nie zgub...",
+    "author": "",
+    "methodologies": [
+      "wedrownicy",
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Terenoznawstwo i turystyka"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Kamienie na szaniec",
+    "author": "Aleksander Kamiński",
+    "methodologies": [
+      "wedrownicy",
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Historia i tradycja",
+      "Literatura i rozrywka"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Kurs na słońce - przewodnik dla wędrowników",
+    "author": "",
+    "methodologies": [
+      "wedrownicy",
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną",
+      "Wychowanie i rozwój"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "MURY. Harcerska konspiracyjna drużyna w Ravensbrück",
+    "author": "",
+    "methodologies": [
+      "wedrownicy"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Nasz krąg",
+    "author": "",
+    "methodologies": [
+      "wedrownicy",
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Obóz harcerski",
+    "author": "",
+    "methodologies": [
+      "wedrownicy",
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Techniki i obozownictwo"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Opowiadania z życia skauta naczelnego",
+    "author": "",
+    "methodologies": [
+      "wedrownicy",
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "O szczepie im. Krzysztofa Kamila Baczyńskiego przy SP nr 4 w Oleśnicy. Ze wspomnień i dokumentów",
+    "author": "",
+    "methodologies": [
+      "wedrownicy",
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 10
+  },
+  {
+    "title": "PEŁNIĆ SŁUŻBĘ... Z pamiętników i wspomnień harcerek Warszawy 1939-1945",
+    "author": "",
+    "methodologies": [
+      "wedrownicy"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Plamy na lilijce",
+    "author": "",
+    "methodologies": [
+      "wedrownicy"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Podręcznik ekologicznego obozowania",
+    "author": "",
+    "methodologies": [
+      "wedrownicy",
+      "kadra-wedrownicza"
+    ],
+    "categories": [
+      "Ekologia i przyroda",
+      "Techniki i obozownictwo"
+    ],
+    "quantity": 3
+  },
+  {
+    "title": "Ponad granicami",
+    "author": "",
+    "methodologies": [
+      "wedrownicy",
+      "kadra-starszoharcerska",
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Wychowanie i rozwój",
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 3
+  },
+  {
+    "title": "Poradnik dla opiekunów prób na stopnie oraz osób planujących otwarcie próby na stopień w oparciu o ideę stopnia przewodnika",
+    "author": "",
+    "methodologies": [
+      "wedrownicy"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 31
+  },
+  {
+    "title": "Poradnik harcerski",
+    "author": "",
+    "methodologies": [
+      "wedrownicy",
+      "kadra-starszoharcerska",
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Techniki i obozownictwo",
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 6
+  },
+  {
+    "title": "Poradnik pierwszej pomocy i ratownictwa. Harcerska Szkoła Ratownictwa. Uczymy ratować życie",
+    "author": "",
+    "methodologies": [
+      "wedrownicy",
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Samarytanka"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Robert Baden-Powell",
+    "author": "",
+    "methodologies": [
+      "wedrownicy",
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Rozwój idei puszczańskiej w skautingu",
+    "author": "",
+    "methodologies": [
+      "wedrownicy",
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Historia i tradycja",
+      "Ekologia i przyroda"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Sam wiosłuj w swojej łodzi",
+    "author": "Robert Baden-Powell",
+    "methodologies": [
+      "wedrownicy"
+    ],
+    "categories": [
+      "Wychowanie i rozwój"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Styl życia",
+    "author": "",
+    "methodologies": [
+      "wedrownicy",
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Wychowanie i rozwój"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Szare Szeregi 1939-2009",
+    "author": "",
+    "methodologies": [
+      "wedrownicy",
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 6
+  },
+  {
+    "title": "Tropem Zastępu Żurawi",
+    "author": "",
+    "methodologies": [
+      "wedrownicy",
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Historia i tradycja",
+      "Literatura i rozrywka"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "W językach mówimy stu",
+    "author": "",
+    "methodologies": [
+      "wedrownicy",
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Wychowanie i rozwój"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Wyrwani z szeregów",
+    "author": "",
+    "methodologies": [
+      "wedrownicy"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Z harcerzami na Zawiszy Czarnym",
+    "author": "",
+    "methodologies": [
+      "wedrownicy",
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Historia i tradycja",
+      "Terenoznawstwo i turystyka"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Zwój kory brzozowej",
+    "author": "Ernest Thompson Seton",
+    "methodologies": [
+      "wedrownicy",
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Techniki i obozownictwo",
+      "Ekologia i przyroda"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "2 do 100 Wasz Ruch",
+    "author": "",
+    "methodologies": [
+      "kadra-starszoharcerska"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Czas na partnerstwo. Przewodnik drużynowego",
+    "author": "",
+    "methodologies": [
+      "kadra-starszoharcerska"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Jak pracują harcerze starsi?",
+    "author": "",
+    "methodologies": [
+      "kadra-starszoharcerska"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Program harcerstwa starszego",
+    "author": "",
+    "methodologies": [
+      "kadra-starszoharcerska"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Starszoharcerskie znaki służb",
+    "author": "",
+    "methodologies": [
+      "kadra-starszoharcerska"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną",
+      "Dokumenty i organizacja"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "W kręgu zastępu starszoharcerskiego",
+    "author": "",
+    "methodologies": [
+      "kadra-starszoharcerska",
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "W poszukiwaniu przygody. Poradnik drużynowego drużyny starszoharcerskiej",
+    "author": "",
+    "methodologies": [
+      "kadra-starszoharcerska"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 4
+  },
+  {
+    "title": "Zbiór instrukcji i regulaminów. Harcerze starsi",
+    "author": "",
+    "methodologies": [
+      "kadra-starszoharcerska"
+    ],
+    "categories": [
+      "Dokumenty i organizacja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Zielona drużyna. Poradnik dla drużynowego drużyn starszoharcerskich i wędrowniczych",
+    "author": "",
+    "methodologies": [
+      "kadra-starszoharcerska",
+      "kadra-wedrownicza"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną",
+      "Ekologia i przyroda"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "100 lat Ruchu Zuchowego",
+    "author": "",
+    "methodologies": [
+      "kadra-zuchowa"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Antek cwaniak",
+    "author": "Aleksander Kamiński",
+    "methodologies": [
+      "kadra-zuchowa"
+    ],
+    "categories": [
+      "Historia i tradycja",
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Antek i jego zuchy",
+    "author": "",
+    "methodologies": [
+      "kadra-zuchowa"
+    ],
+    "categories": [
+      "Historia i tradycja",
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Czas na partnerstwo",
+    "author": "",
+    "methodologies": [
+      "kadra-zuchowa"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Eskimos. Materiały do zbiórek",
+    "author": "",
+    "methodologies": [
+      "kadra-zuchowa"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną",
+      "Gry, zabawy i pląsy"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Kalendarium drużynowego zuchów",
+    "author": "",
+    "methodologies": [
+      "kadra-zuchowa"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Krąg Rady",
+    "author": "Aleksander Kamiński",
+    "methodologies": [
+      "kadra-zuchowa"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Książka pracy kolonii zuchowej",
+    "author": "",
+    "methodologies": [
+      "kadra-zuchowa"
+    ],
+    "categories": [
+      "Dokumenty i organizacja",
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Książka wodza zuchów",
+    "author": "Aleksander Kamiński",
+    "methodologies": [
+      "kadra-zuchowa"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Leśne wędrówki Kuby i Kleksa",
+    "author": "",
+    "methodologies": [
+      "kadra-zuchowa"
+    ],
+    "categories": [
+      "Gry, zabawy i pląsy",
+      "Ekologia i przyroda"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Majsterka zuchowa",
+    "author": "",
+    "methodologies": [
+      "kadra-zuchowa"
+    ],
+    "categories": [
+      "Gry, zabawy i pląsy",
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Musztra zuchowa",
+    "author": "",
+    "methodologies": [
+      "kadra-zuchowa"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Przygody Kuby i Kleksa w drodze do szkoły",
+    "author": "",
+    "methodologies": [
+      "kadra-zuchowa"
+    ],
+    "categories": [
+      "Wychowanie i rozwój",
+      "Samarytanka"
+    ],
+    "quantity": 11
+  },
+  {
+    "title": "Przygody przedsiębiorczego Dżeka",
+    "author": "",
+    "methodologies": [
+      "kadra-zuchowa"
+    ],
+    "categories": [
+      "Wychowanie i rozwój"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Robinson",
+    "author": "",
+    "methodologies": [
+      "kadra-zuchowa"
+    ],
+    "categories": [
+      "Gry, zabawy i pląsy",
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Świat barwny zucha",
+    "author": "",
+    "methodologies": [
+      "kadra-zuchowa"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 3
+  },
+  {
+    "title": "Światozmieniacze. Cel: dobro",
+    "author": "",
+    "methodologies": [
+      "kadra-zuchowa"
+    ],
+    "categories": [
+      "Wychowanie i rozwój",
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 9
+  },
+  {
+    "title": "Trzy młodości ruchu zuchowego",
+    "author": "",
+    "methodologies": [
+      "kadra-zuchowa"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "W krainie zabawy. Poradnik drużynowego gromady zuchowej",
+    "author": "",
+    "methodologies": [
+      "kadra-zuchowa"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Wiosna. Gry i zabawy",
+    "author": "",
+    "methodologies": [
+      "kadra-zuchowa"
+    ],
+    "categories": [
+      "Gry, zabawy i pląsy"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Wprowadzenie do pedagogiki zabawy",
+    "author": "",
+    "methodologies": [
+      "kadra-zuchowa"
+    ],
+    "categories": [
+      "Gry, zabawy i pląsy",
+      "Wychowanie i rozwój"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Zima. Gry i zabawy zuchowe",
+    "author": "",
+    "methodologies": [
+      "kadra-zuchowa"
+    ],
+    "categories": [
+      "Gry, zabawy i pląsy"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Zuch Maciuś Pierwszy",
+    "author": "",
+    "methodologies": [
+      "kadra-zuchowa"
+    ],
+    "categories": [
+      "Gry, zabawy i pląsy",
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 3
+  },
+  {
+    "title": "Zuchmistrz nr 11, 19. Jesień",
+    "author": "",
+    "methodologies": [
+      "kadra-zuchowa"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Zuchmistrz nr 10, 18, 22, 26. Lato",
+    "author": "",
+    "methodologies": [
+      "kadra-zuchowa"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Zuchmistrz nr 8, 13, 17, 25. Wiosna",
+    "author": "",
+    "methodologies": [
+      "kadra-zuchowa"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Zuchmistrz nr 8, 12, 16. Zima",
+    "author": "",
+    "methodologies": [
+      "kadra-zuchowa"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Zuchmistrz. Wydanie specjalne: 600-lecie bitwy pod Grunwaldem",
+    "author": "",
+    "methodologies": [
+      "kadra-zuchowa"
+    ],
+    "categories": [
+      "Historia i tradycja",
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Zucholek",
+    "author": "",
+    "methodologies": [
+      "kadra-zuchowa"
+    ],
+    "categories": [
+      "Gry, zabawy i pląsy"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Zuchowa majsterka do sprawności",
+    "author": "",
+    "methodologies": [
+      "kadra-zuchowa"
+    ],
+    "categories": [
+      "Gry, zabawy i pląsy",
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Zuchowe ABC. Najmniejszy poradnik napisany przez największy zespół",
+    "author": "",
+    "methodologies": [
+      "kadra-zuchowa"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Zuchowe obrzędy",
+    "author": "",
+    "methodologies": [
+      "kadra-zuchowa"
+    ],
+    "categories": [
+      "Historia i tradycja",
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Zuchowe rebusy",
+    "author": "",
+    "methodologies": [
+      "kadra-zuchowa"
+    ],
+    "categories": [
+      "Gry, zabawy i pląsy"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Zuchowe nutki",
+    "author": "",
+    "methodologies": [
+      "kadra-zuchowa"
+    ],
+    "categories": [
+      "Śpiewniki i kultura"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Zuchowe wieści – Lato",
+    "author": "",
+    "methodologies": [
+      "kadra-zuchowa"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Zuchowe wieści – Zima",
+    "author": "",
+    "methodologies": [
+      "kadra-zuchowa"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Zuchy bawią się… w Polskę",
+    "author": "",
+    "methodologies": [
+      "kadra-zuchowa"
+    ],
+    "categories": [
+      "Historia i tradycja",
+      "Gry, zabawy i pląsy"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Zuchy śpiewają",
+    "author": "",
+    "methodologies": [
+      "kadra-zuchowa"
+    ],
+    "categories": [
+      "Śpiewniki i kultura"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Co każdy zastępowy powinien wiedzieć?",
+    "author": "",
+    "methodologies": [
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Gotowanie na polanie",
+    "author": "",
+    "methodologies": [
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Techniki i obozownictwo"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Harcerska Kuchnia",
+    "author": "",
+    "methodologies": [
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Techniki i obozownictwo"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Jak być zastępowym?",
+    "author": "",
+    "methodologies": [
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Jak prowadzić zastęp harcerski?",
+    "author": "",
+    "methodologies": [
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Jesień. Zastęp – zbiórka",
+    "author": "",
+    "methodologies": [
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Lato. Zastęp – zbiórka",
+    "author": "",
+    "methodologies": [
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Poradniczek",
+    "author": "",
+    "methodologies": [
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Techniki i obozownictwo"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Szkice polowe harcerza",
+    "author": "",
+    "methodologies": [
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Techniki i obozownictwo",
+      "Terenoznawstwo i turystyka"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Troje oczu sowy",
+    "author": "",
+    "methodologies": [
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Literatura i rozrywka"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Vademecum zastępowego",
+    "author": "",
+    "methodologies": [
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Vademecum zastępowego Chytrego Kota",
+    "author": "",
+    "methodologies": [
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Wycieczki harcerskie",
+    "author": "",
+    "methodologies": [
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Terenoznawstwo i turystyka"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Wytwory z drewna i kory",
+    "author": "",
+    "methodologies": [
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Techniki i obozownictwo"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Zawsze z Tobą. Twój Poradnik harcerski",
+    "author": "",
+    "methodologies": [
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Techniki i obozownictwo",
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Zima. Zastęp – zbiórka",
+    "author": "",
+    "methodologies": [
+      "harcerze-starsi"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Jestem… myślę… działam…",
+    "author": "",
+    "methodologies": [
+      "kadra-wedrownicza"
+    ],
+    "categories": [
+      "Wychowanie i rozwój",
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Najtrudniejszy pierwszy rok",
+    "author": "",
+    "methodologies": [
+      "kadra-wedrownicza"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 3
+  },
+  {
+    "title": "Wędrowniczym szlakiem. Poradnik pracy z młodzieżą",
+    "author": "",
+    "methodologies": [
+      "kadra-wedrownicza"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Znaki służb",
+    "author": "",
+    "methodologies": [
+      "kadra-wedrownicza"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną",
+      "Dokumenty i organizacja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "100 lat z piosenką harcerską i zuchową",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Śpiewniki i kultura",
+      "Historia i tradycja"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "25 lat tradycji i osiągnięć Instruktorskiego Kręgu Pokoleń - Romanosy",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "80 lat harcerstwa na Dolnym Śląsku",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 6
+  },
+  {
+    "title": "ABC imprez na orientację",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Terenoznawstwo i turystyka"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Ale to był rok…",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Bazy obozowe Związku Harcerstwa Polskiego",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Techniki i obozownictwo",
+      "Dokumenty i organizacja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Betlejemskie Światło Pokoju 2010 - Ku przyszłości",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Wychowanie i rozwój",
+      "Historia i tradycja"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Bieszczadzkie śpiewanie",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Śpiewniki i kultura"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Biuletyn Instytutu Pamięci Narodowej",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Biuletyn programowo-metodyczny",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Biuletyn wydziału harcerskiego",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Dokumenty i organizacja"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Byłem komendantem hufca",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Changemakers, aiming for the good",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Wychowanie i rozwój"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Dawno, dawno temu, kiedy wszystko się zaczęło",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 6
+  },
+  {
+    "title": "Do przodu",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Drużynowy – instruktor. Zbiór drobnych praktyk dla komend hufców",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Dokumenty i organizacja",
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Energia życia",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Wychowanie i rozwój"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Fraszki",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Literatura i rozrywka"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Fundamentalne zasady",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Dokumenty i organizacja",
+      "Wychowanie i rozwój"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Gościniec przyjaźni",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Śpiewniki i kultura"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Gra o mistrzostwo harcmistrzów",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Gra w kulturę",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Śpiewniki i kultura",
+      "Wychowanie i rozwój"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Harcerskie drużyny jeździeckie",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Harcerskie drużyny wodne",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 3
+  },
+  {
+    "title": "Harcerskie kręgi seniorów",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Historia i tradycja",
+      "Dokumenty i organizacja"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Harcerskie specjalności",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Harcerski piknik",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Gry, zabawy i pląsy"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Harcerstwo",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Harcerstwo Materiały 1982–1984",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Historia i tradycja",
+      "Dokumenty i organizacja"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Instrukcja finansowa obozu",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Dokumenty i organizacja"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Instrukcja o działalności finansowej, gospodarczej i sprzętowej w drużynie ZHP",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Dokumenty i organizacja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Instrukcja o gospodarowaniu środkami rzeczowymi",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Dokumenty i organizacja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Instrukcja organizacyjna Harcerskiej Akcji Letniej i Zimowej",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Dokumenty i organizacja"
+    ],
+    "quantity": 5
+  },
+  {
+    "title": "Instruktor wolontariusz",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Wychowanie i rozwój",
+      "Dokumenty i organizacja"
+    ],
+    "quantity": 13
+  },
+  {
+    "title": "Jestem OK. Nie palę!",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Samarytanka",
+      "Wychowanie i rozwój"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Jak zdobywać stopnie instruktorskie?",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną",
+      "Dokumenty i organizacja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Jesienne obrzędy. Propozycje",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Historia i tradycja",
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Już rozpaliło się ognisko",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Śpiewniki i kultura"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Kadra numer",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Dokumenty i organizacja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Kalendarz harcerski 1993/94",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Dokumenty i organizacja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Kształcenie – dokumenty i regulaminy",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Dokumenty i organizacja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Kształcenie kadry w ZHP",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Dokumenty i organizacja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Kształcenie metodą harcerską",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 4
+  },
+  {
+    "title": "Książka finansowa drużyny – szczepu",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Dokumenty i organizacja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Książka inwentarzowa – drużyny, szczepu",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Dokumenty i organizacja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Książka pracy drużyny",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Dokumenty i organizacja"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Legenda dolnośląskiego harcerstwa",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Leksykon harcerstwa",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Mam szczerą wolę",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Wychowanie i rozwój"
+    ],
+    "quantity": 9
+  },
+  {
+    "title": "Materiały historyczne Stowarzyszenia Szarych Szeregów 1939–2009",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Moje prawa i wolności",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Wychowanie i rozwój"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Modlitewnik harcerski",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Wychowanie i rozwój"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Na równoważni",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Wychowanie i rozwój"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Nasze Bieszczady",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Terenoznawstwo i turystyka"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Nasze ogniska",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Śpiewniki i kultura",
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Nasz bohater. Zdobywanie imienia w drużynie harcerskiej",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną",
+      "Historia i tradycja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Najważniejsze dokumenty. Spis dokumentów ZHP przydatnych na poziomie gromad, drużyn i szczepów",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Dokumenty i organizacja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Nieobozowa Akcja Letnia – Wakacje na Maksa",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną",
+      "Dokumenty i organizacja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Obozowe harcowanie",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Gry, zabawy i pląsy",
+      "Techniki i obozownictwo"
+    ],
+    "quantity": 3
+  },
+  {
+    "title": "Odważmy się być wolnymi!",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie",
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Wychowanie i rozwój"
+    ],
+    "quantity": 3
+  },
+  {
+    "title": "Ognik",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Śpiewniki i kultura"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Ogólnopolski Klub Amatorów i Dokumentalistów Opracowań Historii Harcerstwa Gniezno 2000",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Oni odeszli na wieczną wartę",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Paleta możliwości",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Pamięci Polskiego Państwa Podziemnego",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Piotr Pomian. Szef Głównej Kwatery Szarych Szeregów",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Plecak obozowy",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Techniki i obozownictwo"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Po drugiej stronie lustra",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Wychowanie i rozwój"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Po zjazdowo",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Dokumenty i organizacja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Poradnik bezpieczeństwa w ZHP",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Samarytanka",
+      "Dokumenty i organizacja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Poradnik dla organizatorów akcji antynikotynowych",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Samarytanka",
+      "Wychowanie i rozwój"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Poradnik organizatorów obozów harcerskich",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Dokumenty i organizacja",
+      "Techniki i obozownictwo"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Poradnik poczt harcerskich",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Poradnik wychowawcy kolonijnego",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Wychowanie i rozwój",
+      "Dokumenty i organizacja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Pośpiewajmy. Teksty piosenek na XXXI Zjazd ZHP",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Śpiewniki i kultura"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Praca z kadrą drużyny",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 5
+  },
+  {
+    "title": "Przeciw szarości",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Wychowanie i rozwój"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Przed zjazdem programowym ZHP",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Dokumenty i organizacja"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Przygoda z harcerskimi specjalnościami",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 5
+  },
+  {
+    "title": "Programy Związku Harcerstwa Polskiego",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Dokumenty i organizacja"
+    ],
+    "quantity": 3
+  },
+  {
+    "title": "Poznaj moje serce",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Wychowanie i rozwój"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Pozyskiwanie dorosłych do pracy wolontariackiej w ZHP",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Dokumenty i organizacja"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Ptasi ród w ptasim świecie",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Ekologia i przyroda"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Płonie ognisko harcerskich serc i wieją wichry",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Śpiewniki i kultura"
+    ],
+    "quantity": 15
+  },
+  {
+    "title": "Regulamin odznak i oznak zuchowych, harcerskich i instruktorskich Związku Harcerstwa Polskiego",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Dokumenty i organizacja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Rówieśnicy",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Wychowanie i rozwój"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Sekrety dobrej drużyny",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Słownik biograficzny instruktorów harcerskich Dolnego Śląska w latach 1945–1990",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Spadochronowa opowieść",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 13
+  },
+  {
+    "title": "Spod znaku - ISKRY",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Sprawności harcerskie",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Dokumenty i organizacja",
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Sprawozdanie Naczelnika i Głównej Kwatery Związku Harcerstwa Polskiego za okres od grudnia 2005 r. do września 2007 r.",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Dokumenty i organizacja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Sprawozdanie Naczelnika i Głównej Kwatery Związku Harcerstwa Polskiego za okres od września 2007 r. do grudnia 2009 r.",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Dokumenty i organizacja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Sprawozdania Przewodniczącego ZHP, Rady Naczelnej ZHP, Centralnej Komisji Rewizyjnej ZHP, Naczelnego Sądu Harcerskiego ZHP za okres od grudnia 2005 r. do września 2007 r.",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Dokumenty i organizacja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Standardy szkoleń instruktorskich",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Dokumenty i organizacja"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Statut ZHP",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Dokumenty i organizacja"
+    ],
+    "quantity": 13
+  },
+  {
+    "title": "Statut ZHP. Przed zmianami przyjętymi przez XXXVII Zjazd Nadzwyczajny ZHP",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Dokumenty i organizacja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Stemple pocztowe o tematyce harcerskiej",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Stop bierności. Wyzwolić energię",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Wychowanie i rozwój"
+    ],
+    "quantity": 5
+  },
+  {
+    "title": "Strategia rozwoju ZHP na lata 2012–2017",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Dokumenty i organizacja"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Strategia ZHP",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Dokumenty i organizacja"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Ślubuję Bogu i Ojczyźnie",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Wychowanie i rozwój",
+      "Historia i tradycja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Śpiewamy dla niepodległej – 11 listopada 2014",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Śpiewniki i kultura"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Śpiewamy dla niepodległej – 11 listopada 2015",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Śpiewniki i kultura"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Śpiewamy dla niepodległej – 11 listopada 2017",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Śpiewniki i kultura"
+    ],
+    "quantity": 8
+  },
+  {
+    "title": "Śpiewnik dla Ciebie",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Śpiewniki i kultura"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Śpiewnik - Ekologiczna Wioska Dziecięca w Borach Tucholskich",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Śpiewniki i kultura"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Śpiewniczek - Trzy Piórka",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Śpiewniki i kultura"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Światło dla Ciebie",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Wychowanie i rozwój"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Światło, które prowadzi",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Wychowanie i rozwój"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Światowa Organizacja Ruchu Skautowego (WOSM)",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Dokumenty i organizacja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Światowa Skautowa Unia Parlamentarna",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Dokumenty i organizacja"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Tajemnice Władców Wichrów",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Literatura i rozrywka"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Tańce integracyjne w pracy z grupą",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Gry, zabawy i pląsy"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Tradycje i osiągnięcia Instruktorskiego Kręgu Pokoleń - Romanosy",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Tradycyjne wartości, nowoczesny program",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Wychowanie i rozwój",
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Traktat o rzeczach codziennych",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Wychowanie i rozwój"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Tropami Polan",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Historia i tradycja",
+      "Terenoznawstwo i turystyka"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "W kręgu przyjaźni",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Wychowanie i rozwój"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Wakacje u przyjaciół",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Gry, zabawy i pląsy"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Wakacyjne ABC, czyli jak zorganizować placówkę wypoczynku letniego",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Dokumenty i organizacja"
+    ],
+    "quantity": 9
+  },
+  {
+    "title": "Wasz Ruch",
+    "author": "",
+    "methodologies": [
+      "inne-harcerskie"
+    ],
+    "categories": [
+      "Metodyka i praca z drużyną"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "AB imprez na orientację",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Terenoznawstwo i turystyka"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Akademia Pana Kleksa",
+    "author": "Jan Brzechwa",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Literatura i rozrywka"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Arktyczne prerie",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Ekologia i przyroda"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Biebrza. Na tropie piękna",
+    "author": "National Geographic Polska",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Ekologia i przyroda"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Błędne łąki",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Literatura i rozrywka"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Bociany – transkontynentalni wędrowcy",
+    "author": "National Geographic Polska",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Ekologia i przyroda"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Buffy the Vampire Slayer",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Literatura i rozrywka"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Cienie tożsamości",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Literatura i rozrywka"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Co trzeba zrobić w sprawie, którą popiera 84% Polaków",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Poradniki i edukacja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Czy wiecie, jak to się plecie",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Poradniki i edukacja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Dobroszyce – miasto Juliusza",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Gagik Parsamian",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Literatura i rozrywka"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Grywalizacja. Zrób to sam! Przykłady",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Poradniki i edukacja",
+      "Gry, zabawy i pląsy"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Harry Potter i Komnata Tajemnic",
+    "author": "J.K. Rowling",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Literatura i rozrywka"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Imię róży",
+    "author": "Umberto Eco",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Literatura i rozrywka"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Jak odkrywać i rozwijać uzdolnienia przyrodnicze uczniów w szkole podstawowej, gimnazjum i szkole ponadgimnazjalnej",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Poradniki i edukacja",
+      "Ekologia i przyroda"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Jak pomagać uczniom rozwijać uzdolnienia informatyczne?",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Poradniki i edukacja"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Jak pracować z uczniem zdolnym? Poradnik dla nauczycieli historii",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Poradniki i edukacja",
+      "Historia i tradycja"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Jak zainteresować uczniów astronomią w szkole podstawowej, gimnazjum i szkole ponadgimnazjalnej?",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Poradniki i edukacja"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Każde dziecko to potrafi. Sto pomysłów na sztukę",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Poradniki i edukacja",
+      "Śpiewniki i kultura"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Każdy uczeń wie, co zrobić z ZSEE",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Ekologia i przyroda",
+      "Poradniki i edukacja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Koń trojański",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Literatura i rozrywka"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Kultura szlachecka w Polsce",
+    "author": "Janusz Tazbir",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Kwiecień. Miesiąc Pamięci Narodowej we Wrocławiu",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Krzyżacy. Człowiek lodu. Rajskie ptaki",
+    "author": "National Geographic Polska",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Historia i tradycja",
+      "Ekologia i przyroda"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Lista przebojów",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Śpiewniki i kultura"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Lord Jim",
+    "author": "Joseph Conrad",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Literatura i rozrywka"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Majka z Siwego Brzegu",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Literatura i rozrywka"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Mniejszości narodowe w Polsce w XX wieku",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Myśliciel z Jastrzębiej Polany",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Literatura i rozrywka"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Napoje na różne okazje",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Poradniki i edukacja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Nie trać czasu",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Poradniki i edukacja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Nowe problemy starego Świata",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Od andrzejek do dożynek",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Opowieści z Narnii: Koń i jego chłopiec",
+    "author": "C.S. Lewis",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Literatura i rozrywka"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Opowieści z Narnii: Książę Kaspian",
+    "author": "C.S. Lewis",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Literatura i rozrywka"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Opowieści z Narnii: Ostatnia bitwa",
+    "author": "C.S. Lewis",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Literatura i rozrywka"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Opowieści z Narnii: Podróż Wędrowca do Świtu",
+    "author": "C.S. Lewis",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Literatura i rozrywka"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Opowieści z Narnii: Siostrzeniec czarodzieja",
+    "author": "C.S. Lewis",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Literatura i rozrywka"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Opowieści z Narnii: Srebrne krzesło",
+    "author": "C.S. Lewis",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Literatura i rozrywka"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Pakistan. Zmagania o duszę kraju",
+    "author": "National Geographic Polska",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Podręcznik zarządzania projektami społecznymi",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Poradniki i edukacja",
+      "Dokumenty i organizacja"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Pol i Polka poznają Polskę",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Terenoznawstwo i turystyka",
+      "Poradniki i edukacja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Polska 25 lat wolności",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Polskie lotnictwo wojskowe 1918–2011",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Popiół i diament",
+    "author": "Jerzy Andrzejewski",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Literatura i rozrywka",
+      "Historia i tradycja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Poradnik bezpiecznego wypoczynku",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Samarytanka",
+      "Poradniki i edukacja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Powstanie Warszawskie",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Praca z uczniem uzdolnionym geograficznie. Poradnik dla nauczycieli",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Poradniki i edukacja",
+      "Terenoznawstwo i turystyka"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Praca z uczniem zdolnym na lekcjach języka polskiego i zajęciach pozalekcyjnych",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Poradniki i edukacja"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Praca z uczniem zdolnym na zajęciach z wiedzy o społeczeństwie. Poradnik dla nauczycieli",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Poradniki i edukacja"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Przygody spadochroniarzy",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Literatura i rozrywka"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Rodzina a przemoc",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Wychowanie i rozwój",
+      "Poradniki i edukacja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Rodzina i dom. Dziecko z wadą postawy",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Samarytanka",
+      "Poradniki i edukacja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Roztańczone nutki",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Śpiewniki i kultura"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Rysie. Jak ocalić największe dzikie koty Europy?",
+    "author": "National Geographic Polska",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Ekologia i przyroda"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Sklepy cynamonowe",
+    "author": "Bruno Schulz",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Literatura i rozrywka"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Słowiańskie mity i opowieści w komiksie",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Historia i tradycja",
+      "Literatura i rozrywka"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Stare dobre zabawy",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Gry, zabawy i pląsy"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Stowarzyszenia. Wzory pism",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Dokumenty i organizacja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Stop prawa",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Poradniki i edukacja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Świat od podszewki. Nowe problemy starego świata",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Tajemne Stowarzyszenie Magów",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Literatura i rozrywka"
+    ],
+    "quantity": 2
+  },
+  {
+    "title": "Traktat o rzeczach codziennych: Demokracja",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Wychowanie i rozwój"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Trening kreatywności. Jak pobudzić twórcze myślenie?",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Poradniki i edukacja",
+      "Wychowanie i rozwój"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Twoja strategia na Euro",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Poradniki i edukacja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Wakacyjne piosenki. 100 popularnych piosenek z zapisem nutowym i harmonizacją",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Śpiewniki i kultura"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Warto żyć",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Wychowanie i rozwój"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Wezwano mnie z dalekiego kraju",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Literatura i rozrywka"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Wesołe zawody",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Gry, zabawy i pląsy"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Wszystkie stworzenia małe i duże…",
+    "author": "James Herriot",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Literatura i rozrywka"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Wyleczyć serce",
+    "author": "National Geographic Polska",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Samarytanka"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Wypoczynek dzieci i młodzieży na obozach i koloniach",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Dokumenty i organizacja",
+      "Poradniki i edukacja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Wzajemnie potrzebni",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Wychowanie i rozwój"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Z biegiem Kwisy",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Terenoznawstwo i turystyka"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Zamek w Oleśnicy",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Historia i tradycja"
+    ],
+    "quantity": 1
+  },
+  {
+    "title": "Zbiór aktów prawnych WE w zakresie funduszy strukturalnych i Funduszu Spójności na lata 2007–2013",
+    "author": "",
+    "methodologies": [
+      "nieharcerskie"
+    ],
+    "categories": [
+      "Dokumenty i organizacja"
+    ],
+    "quantity": 1
+  }
 ]
