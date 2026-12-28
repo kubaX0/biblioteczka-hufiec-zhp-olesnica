@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Cyfrowy katalog biblioteczki harcerskiej Hufca ZHP Oleśnica.">
+    <meta name="theme-color" content="#003399">
+
+    <title>Biblioteczka Hufca ZHP Oleśnica</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- NAGŁÓWEK -->
+        <header class="header">
+            <div class="header-content">
+
+                <div class="header-logo">
+                    <img src="img/logo.png" alt="Logo Hufca ZHP Oleśnica">
+                </div>
+
+                <div class="header-text">
+                    <p class="header-subtitle">HUFIEC ZHP OLEŚNICA</p>
+                    <h1>Biblioteczka harcerska</h1>
+                    <p class="header-description">
+                        Cyfrowy katalog zbiorów hufca
+                    </p>
+                </div>
+
+            </div>
+        </header>
+
+
+        <!-- GŁÓWNA TREŚĆ -->
+        <main class="main-content">
+
+            <!-- WYSZUKIWARKA -->
+            <section class="search-section">
+                <div class="section-heading">
+                    <h2>Znajdź książkę</h2>
+                    <p>Wyszukaj interesującą Cię pozycję w naszej biblioteczce.</p>
+                </div>
+
+                <div class="search-container">
+                    <label for="search-input" class="visually-hidden">
+                        Wyszukaj książkę po tytule lub autorze
+                    </label>
+
+                    <input
+                        type="search"
+                        id="search-input"
+                        placeholder="Wpisz tytuł lub autora..."
+                        autocomplete="off"
+                    >
+
+                    <button
+                        type="button"
+                        id="clear-search"
+                        aria-label="Wyczyść wyszukiwanie"
+                    >
+                        &times;
+                    </button>
+                </div>
+            </section>
+
+
+            <!-- FILTROWANIE -->
+            <section class="filters-section">
+
+                <div class="section-heading">
+                    <h2>Filtruj katalog</h2>
+                    <p>Możesz zaznaczyć kilka opcji jednocześnie.</p>
+                </div>
+
+                <div class="filters-container">
+
+                    <!-- METODYKI -->
+                    <div class="filter-group">
+                        <label>Metodyka</label>
+
+                        <details class="multi-filter" id="methodology-filter">
+                            <summary>Wszystkie metodyki</summary>
+                            <div class="multi-filter-options" id="methodology-options">
+                                <!-- Opcje generowane przez JavaScript -->
+                            </div>
+                        </details>
+                    </div>
+
+
+                    <!-- KATEGORIE -->
+                    <div class="filter-group">
+                        <label>Kategoria</label>
+
+                        <details class="multi-filter" id="category-filter">
+                            <summary>Wszystkie kategorie</summary>
+                            <div class="multi-filter-options" id="category-options">
+                                <!-- Opcje generowane przez JavaScript -->
+                            </div>
+                        </details>
+                    </div>
+
+
+                    <!-- SORTOWANIE -->
+                    <div class="filter-group">
+                        <label for="sort-filter">Sortowanie</label>
+
+                        <select id="sort-filter">
+                            <option value="title-asc">Tytuł A–Z</option>
+                            <option value="title-desc">Tytuł Z–A</option>
+                            <option value="author-asc">Autor A–Z</option>
+                            <option value="author-desc">Autor Z–A</option>
+                            <option value="methodology">Według metodyki</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="filter-actions">
+                    <p id="active-filters-count">Nie wybrano dodatkowych filtrów</p>
+
+                    <button
+                        type="button"
+                        id="reset-filters"
+                        class="reset-button"
+                    >
+                        Wyczyść filtry
+                    </button>
+                </div>
+
+            </section>
+
+
+            <!-- WYNIKI -->
+            <section class="results-section">
+
+                <div class="results-header">
+                    <h2>Katalog książek</h2>
+
+                    <p id="results-count" aria-live="polite">
+                        Ładowanie katalogu...
+                    </p>
+                </div>
+
+                <div
+                    id="books-container"
+                    class="books-container"
+                    aria-live="polite"
+                >
+                    <!-- Książki generowane przez JavaScript -->
+                </div>
+
+                <div id="no-results" class="no-results" hidden>
+                    <h3>Nie znaleziono książek</h3>
+                    <p>
+                        Spróbuj zmienić wyszukiwaną frazę
+                        lub wybrane filtry.
+                    </p>
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- STOPKA -->
+        <footer class="footer">
+    <div class="footer-content">
+
+        <div class="footer-identifiers">
+            <img
+                src="img/identyfikator_biale.png"
+                alt="Identyfikatory autorów biblioteczki"
+            >
+        </div>
+
+        <div class="footer-heading">
+            <p>Hufiec ZHP Oleśnica</p>
+            <span>Biblioteczka harcerska</span>
+        </div>
+
+        <div class="footer-creators">
+            <p class="footer-creators-heading">Opracowane przez:</p>
+            <p class="footer-names">
+                HO Hanna Wach<br>
+                HR Jakub Jonas
+            </p>
+        </div>
+
+    </div>
+
+    
+</footer>
+
+    </div>
+
+
+    <!-- SKRYPTY -->
+    <script src="js/catalog.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
