@@ -1,0 +1,1019 @@
+
+/* =========================================
+   1. ZMIENNE I USTAWIENIA GLOBALNE
+========================================= */
+
+:root {
+    --primary: #003399;
+    --primary-light: #e8efff;
+    --primary-hover: #002777;
+
+    --white: #ffffff;
+    --black: #000000;
+
+    --gray: #bdc6cf;
+    --gray-light: #f4f6f9;
+    --gray-dark: #64748b;
+
+    --border: #e2e8f0;
+
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    --shadow-hover: 0 9px 24px rgba(0, 0, 0, 0.10);
+
+    --radius: 12px;
+}
+
+
+/* =========================================
+   2. RESET I PODSTAWOWE STYLE
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--gray-light);
+    color: var(--black);
+    line-height: 1.6;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+
+/* =========================================
+   3. GŁÓWNY KONTENER
+========================================= */
+
+.app-container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* =========================================
+   4. NAGŁÓWEK
+========================================= */
+
+.header {
+    background: linear-gradient(120deg, #002777, #003399 65%, #1748a5);
+    color: var(--white);
+    padding: 30px 20px;
+    box-shadow: var(--shadow);
+}
+
+.header-content {
+    max-width: 1100px;
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.header-logo {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-logo img {
+    display: block;
+    width: 82px;
+    height: 82px;
+    object-fit: contain;
+    filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.12));
+}
+
+.header-subtitle {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    opacity: 0.8;
+    margin-bottom: 4px;
+}
+
+.header-text h1 {
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.header-description {
+    font-size: 14px;
+    opacity: 0.85;
+    margin-top: 6px;
+}
+
+
+/* =========================================
+   5. GŁÓWNA TREŚĆ
+========================================= */
+
+.main-content {
+    width: 100%;
+    max-width: 1100px;
+
+    margin: 0 auto;
+    padding: 35px 20px;
+
+    flex: 1;
+}
+
+section {
+    margin-bottom: 35px;
+}
+
+.section-heading {
+    margin-bottom: 16px;
+}
+
+.section-heading h2 {
+    font-size: 20px;
+    margin-bottom: 4px;
+}
+
+.section-heading p {
+    color: var(--gray-dark);
+    font-size: 14px;
+}
+
+
+/* =========================================
+   6. WYSZUKIWARKA
+========================================= */
+
+.search-container {
+    position: relative;
+    width: 100%;
+}
+
+.search-container input {
+    width: 100%;
+    height: 56px;
+
+    padding: 0 55px 0 18px;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    background-color: var(--white);
+
+    font-size: 16px;
+    outline: none;
+
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-container input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(0, 51, 153, 0.12);
+}
+
+.search-container input::placeholder {
+    color: #94a3b8;
+}
+
+#clear-search {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 34px;
+    height: 34px;
+
+    border: none;
+    border-radius: 8px;
+
+    background-color: transparent;
+    color: var(--gray-dark);
+
+    font-size: 24px;
+
+    transition: background-color 0.2s, color 0.2s;
+}
+
+#clear-search:hover {
+    background-color: var(--gray-light);
+    color: var(--primary);
+}
+
+
+/* =========================================
+   7. FILTROWANIE
+========================================= */
+
+.filters-section {
+    background-color: var(--white);
+    padding: 24px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.filters-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.filter-group > label {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+/* Rozwijane filtry wielokrotnego wyboru */
+
+.multi-filter {
+    position: relative;
+    width: 100%;
+}
+
+.multi-filter summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    min-height: 44px;
+
+    padding: 9px 12px;
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    background-color: var(--white);
+
+    color: var(--black);
+    font-size: 13px;
+
+    cursor: pointer;
+    list-style: none;
+
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.multi-filter summary::-webkit-details-marker {
+    display: none;
+}
+
+.multi-filter summary::after {
+    content: "⌄";
+    color: var(--gray-dark);
+    font-size: 17px;
+    margin-left: 8px;
+}
+
+.multi-filter[open] summary {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(0, 51, 153, 0.08);
+}
+
+.multi-filter[open] summary::after {
+    content: "⌃";
+}
+
+.multi-filter-options {
+    position: absolute;
+    z-index: 20;
+
+    top: calc(100% + 6px);
+    left: 0;
+
+    width: 100%;
+    max-height: 260px;
+    overflow-y: auto;
+
+    padding: 7px;
+
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.13);
+
+    animation: dropdown-in 0.15s ease-out;
+}
+
+@keyframes dropdown-in {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.filter-option {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 9px 8px;
+
+    border-radius: 7px;
+
+    font-size: 13px;
+    font-weight: 400;
+
+    cursor: pointer;
+
+    transition: background-color 0.15s;
+}
+
+.filter-option:hover {
+    background-color: var(--gray-light);
+}
+
+.filter-option input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--primary);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.filter-option span {
+    line-height: 1.35;
+}
+
+
+/* Sortowanie */
+
+.filter-group select {
+    width: 100%;
+    min-height: 44px;
+
+    padding: 0 12px;
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    background-color: var(--white);
+    color: var(--black);
+
+    cursor: pointer;
+    outline: none;
+    font-size: 13px;
+
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.filter-group select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(0, 51, 153, 0.1);
+}
+
+.filter-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-top: 18px;
+}
+
+#active-filters-count {
+    color: var(--gray-dark);
+    font-size: 12px;
+}
+
+.reset-button {
+    padding: 9px 16px;
+
+    border: 1px solid var(--primary);
+    border-radius: 8px;
+
+    background-color: transparent;
+    color: var(--primary);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    transition: 0.2s;
+}
+
+.reset-button:hover {
+    background-color: var(--primary-light);
+    transform: translateY(-1px);
+}
+
+
+/* =========================================
+   8. LISTA KSIĄŻEK
+========================================= */
+
+.results-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.results-header h2 {
+    font-size: 21px;
+}
+
+#results-count {
+    color: var(--gray-dark);
+    font-size: 13px;
+}
+
+.books-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+
+/* =========================================
+   9. KARTY KSIĄŻEK
+========================================= */
+
+.book-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding: 20px;
+
+    background-color: var(--white);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+
+    animation: card-in 0.25s ease-out both;
+}
+
+.book-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+    border-color: #cbd5e1;
+}
+
+@keyframes card-in {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.book-title {
+    font-size: 16px;
+    line-height: 1.4;
+    font-weight: 700;
+}
+
+.book-author {
+    font-size: 13px;
+    color: var(--gray-dark);
+}
+
+.book-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: auto;
+}
+
+.book-tag {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 5px 10px;
+
+    border-radius: 6px;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+/* Kolorowa etykieta metodyki */
+
+.methodology-tag {
+    background: linear-gradient(
+        120deg,
+        var(--tag-color, #64748b),
+        var(--tag-color-dark, #475569)
+    );
+
+    color: var(--white);
+    border: none;
+}
+
+
+/* Etykieta kategorii */
+
+.category-tag {
+    background-color: var(--gray-light);
+    color: #475569;
+    border: 1px solid var(--border);
+}
+
+.book-location {
+    font-size: 12px;
+    color: var(--gray-dark);
+    margin-top: 4px;
+}
+
+
+/* =========================================
+   10. BRAK WYNIKÓW
+========================================= */
+
+.no-results {
+    padding: 45px 20px;
+
+    text-align: center;
+
+    background-color: var(--white);
+    border: 1px dashed var(--gray);
+    border-radius: var(--radius);
+}
+
+.no-results h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.no-results p {
+    font-size: 14px;
+    color: var(--gray-dark);
+}
+
+
+/* =========================================
+   11. STOPKA
+========================================= */
+
+.footer {
+    padding: 28px 20px 18px;
+
+    background: linear-gradient(120deg, #002777, #003399);
+    color: var(--white);
+
+    text-align: center;
+}
+
+.footer-content {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.footer-heading p {
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.footer-heading span {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.footer-creators {
+    margin-top: 22px;
+}
+
+.footer-creators-heading {
+    font-size: 12px;
+    font-weight: 700;
+    opacity: 0.85;
+    margin-bottom: 12px;
+}
+
+.footer-identifiers {
+    display: block;
+    width: min(100%, 300px);
+    max-height: 95px;
+    object-fit: contain;
+    margin: 0 auto 10px;
+}
+
+.footer-names {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.footer-names span {
+    opacity: 0.7;
+    padding: 0 5px;
+}
+
+.footer-bottom {
+    margin-top: 22px;
+    padding-top: 14px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+
+    font-size: 11px;
+    opacity: 0.65;
+}
+
+
+/* =========================================
+   12. RESPONSYWNOŚĆ - TABLETY
+========================================= */
+
+@media (max-width: 768px) {
+
+    .main-content {
+        padding: 28px 16px;
+    }
+
+    .header {
+        padding: 25px 18px;
+    }
+
+    .header-text h1 {
+        font-size: 25px;
+    }
+
+    .filters-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .books-container {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* =========================================
+   13. RESPONSYWNOŚĆ - TELEFONY
+========================================= */
+
+@media (max-width: 480px) {
+
+    .header-content {
+        gap: 14px;
+    }
+
+    .header-logo img {
+        width: 60px;
+        height: 60px;
+    }
+
+    .header-text h1 {
+        font-size: 21px;
+    }
+
+    .header-subtitle {
+        font-size: 10px;
+    }
+
+    .header-description {
+        font-size: 12px;
+    }
+
+    .filters-section {
+        padding: 18px;
+    }
+
+    .filters-container {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .results-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .book-card {
+        padding: 16px;
+    }
+
+    .filter-actions {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .footer-identifiers {
+        max-height: 75px;
+    }
+
+}
+
+
+/* =========================================
+   14. OGRANICZENIE ANIMACJI
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ==========================================
+   NOWY HEADER
+========================================== */
+
+.header {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            circle at 85% 15%,
+            rgba(255, 255, 255, 0.13),
+            transparent 35%
+        ),
+        linear-gradient(125deg, #001f70 0%, #003399 55%, #0755bd 100%);
+    color: #ffffff;
+    padding: 45px 30px;
+}
+
+.header::after {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    right: -90px;
+    bottom: -180px;
+    border: 35px solid rgba(255, 255, 255, 0.07);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.header-content {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+}
+
+.header-logo {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-logo img {
+    display: block;
+    width: 145px;
+    height: 145px;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.18));
+}
+
+.header-text {
+    text-align: left;
+}
+
+.header-subtitle {
+    margin: 0 0 9px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    opacity: 0.8;
+}
+
+.header-text h1 {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.15;
+    font-weight: 800;
+}
+
+.header-description {
+    margin: 12px 0 0;
+    font-size: 1.05rem;
+    opacity: 0.85;
+}
+
+
+/* ==========================================
+   NOWA STOPKA
+========================================== */
+
+.footer {
+    background: #001f70;
+    color: #ffffff;
+    padding: 35px 30px 18px;
+}
+
+.footer-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    gap: 25px;
+}
+
+.footer-identifiers {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.footer-identifiers img {
+    display: block;
+    max-width: 190px;
+    width: 100%;
+    max-height: 95px;
+    object-fit: contain;
+    object-position: left center;
+}
+
+.footer-heading {
+    text-align: center;
+}
+
+.footer-heading p {
+    margin: 0 0 5px;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.footer-heading span {
+    font-size: 0.9rem;
+    opacity: 0.75;
+}
+
+.footer-creators {
+    text-align: right;
+}
+
+.footer-creators-heading {
+    margin: 0 0 8px;
+    font-size: 0.85rem;
+    opacity: 0.75;
+}
+
+.footer-names {
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.footer-bottom {
+    max-width: 1100px;
+    margin: 25px auto 0;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    text-align: center;
+    font-size: 0.8rem;
+    opacity: 0.65;
+}
+
+
+/* ==========================================
+   RESPONSYWNOŚĆ
+========================================== */
+
+@media (max-width: 768px) {
+    .header {
+        padding: 35px 20px;
+    }
+
+    .header-content {
+        gap: 22px;
+    }
+
+    .header-logo img {
+        width: 115px;
+        height: 115px;
+    }
+
+    .header-subtitle {
+        font-size: 0.72rem;
+        letter-spacing: 2px;
+    }
+
+    .header-description {
+        font-size: 0.9rem;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+        row-gap: 25px;
+    }
+
+    .footer-identifiers {
+        justify-content: center;
+    }
+
+    .footer-identifiers img {
+        max-width: 150px;
+        object-position: center;
+    }
+
+    .footer-heading {
+        text-align: center;
+    }
+
+    .footer-creators {
+        grid-column: 1 / -1;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 18px;
+    }
+
+    .header-logo img {
+        width: 125px;
+        height: 125px;
+    }
+
+    .header-text {
+        text-align: center;
+    }
+
+    .header-text h1 {
+        font-size: 2rem;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .footer-identifiers {
+        justify-content: center;
+    }
+
+    .footer-heading,
+    .footer-creators {
+        text-align: center;
+    }
+
+    .footer-creators {
+        grid-column: auto;
+    }
+}
