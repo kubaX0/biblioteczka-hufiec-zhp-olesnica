@@ -1,6 +1,6 @@
 // ==========================================
 // BIBLIOTECZKA HUFCA ZHP OLEŚNICA
-// GŁÓWNY PLIK APLIKACJI
+// GŁÓWNY PLIK APLIKACJI + SUPABASE
 // ==========================================
 
 const BOOKS_PAGE_SIZE = 24;
@@ -8,8 +8,14 @@ const FAVORITES_STORAGE_KEY = "biblioteczka_zhp_favorites_v1";
 
 let visibleLimit = BOOKS_PAGE_SIZE;
 let favoritesOnly = false;
+let myLoansOnly = false;
 let favoriteKeys = loadFavorites();
 let deferredInstallPrompt = null;
+
+let currentUser = null;
+let activeLoansByBookId = new Map();
+let isRegisterMode = false;
+let busyBookId = null;
 
 const searchInput = document.getElementById("search-input");
 const clearSearchButton = document.getElementById("clear-search");
@@ -26,7 +32,22 @@ const resetFiltersButton = document.getElementById("reset-filters");
 const activeFiltersCount = document.getElementById("active-filters-count");
 const favoritesOnlyButton = document.getElementById("favorites-only-button");
 const clearFavoritesButton = document.getElementById("clear-favorites-button");
+const myLoansButton = document.getElementById("my-loans-button");
 const copyLinkButton = document.getElementById("copy-link-button");
+
+const authStatus = document.getElementById("auth-status");
+const openAuthButton = document.getElementById("open-auth-button");
+const logoutButton = document.getElementById("logout-button");
+const authDialog = document.getElementById("auth-dialog");
+const authForm = document.getElementById("auth-form");
+const authDialogTitle = document.getElementById("auth-dialog-title");
+const authDialogHint = document.getElementById("auth-dialog-hint");
+const authEmailInput = document.getElementById("auth-email");
+const authPasswordInput = document.getElementById("auth-password");
+const authError = document.getElementById("auth-error");
+const authSubmit = document.getElementById("auth-submit");
+const toggleAuthModeButton = document.getElementById("toggle-auth-mode");
+const closeAuthDialogButton = document.getElementById("close-auth-dialog");
 
 const resultsCount = document.getElementById("results-count");
 const booksContainer = document.getElementById("books-container");
@@ -86,6 +107,123 @@ function updateFavoritesButton() {
     favoritesOnlyButton.textContent = `Wybrane (${count})`;
     favoritesOnlyButton.setAttribute("aria-pressed", String(favoritesOnly));
     clearFavoritesButton.hidden = count === 0;
+}
+
+function updateAuthUI() {
+    if (currentUser) {
+        authStatus.textContent = `Zalogowano: ${currentUser.email}`;
+        openAuthButton.hidden = true;
+        logoutButton.hidden = false;
+        myLoansButton.hidden = false;
+        myLoansButton.textContent = `Moje wypożyczenia (${activeLoansByBookId.size})`;
+        myLoansButton.setAttribute("aria-pressed", String(myLoansOnly));
+    } else {
+        authStatus.textContent = "Gość (tylko przeglądanie)";
+        openAuthButton.hidden = false;
+        logoutButton.hidden = true;
+        myLoansButton.hidden = true;
+        myLoansOnly = false;
+    }
+}
+
+function setAuthMode(register) {
+    isRegisterMode = register;
+    authError.hidden = true;
+    authError.textContent = "";
+
+    if (register) {
+        authDialogTitle.textContent = "Rejestracja";
+        authDialogHint.textContent = "Załóż konto, aby wypożyczać książki z biblioteczki hufca.";
+        authSubmit.textContent = "Utwórz konto";
+        toggleAuthModeButton.textContent = "Mam już konto — zaloguj";
+        authPasswordInput.setAttribute("autocomplete", "new-password");
+    } else {
+        authDialogTitle.textContent = "Logowanie";
+        authDialogHint.textContent = "Zaloguj się, aby wypożyczać i oddawać książki.";
+        authSubmit.textContent = "Zaloguj się";
+        toggleAuthModeButton.textContent = "Nie mam konta — zarejestruj";
+        authPasswordInput.setAttribute("autocomplete", "current-password");
+    }
+}
+
+async function loadActiveLoans() {
+    activeLoansByBookId.clear();
+    if (!currentUser) {
+        updateAuthUI();
+        return;
+    }
+
+    const sb = getSupabase();
+    if (!sb) {
+        updateAuthUI();
+        return;
+    }
+
+    const { data, error } = await sb
+        .from("loans")
+        .select("id, book_id, borrowed_at")
+        .eq("user_id", currentUser.id)
+        .is("returned_at", null);
+
+    if (!error && Array.isArray(data)) {
+        data.forEach(loan => activeLoansByBookId.set(loan.book_id, loan.id));
+    }
+
+    updateAuthUI();
+}
+
+async function borrowBook(bookId) {
+    const sb = getSupabase();
+    if (!sb || !currentUser || busyBookId !== null) return;
+
+    busyBookId = bookId;
+    updateCatalog();
+
+    const { error } = await sb
+        .from("loans")
+        .insert({
+            book_id: bookId,
+            user_id: currentUser.id
+        });
+
+    busyBookId = null;
+
+    if (error) {
+        alert("Nie udało się wypożyczyć książki. Sprawdź, czy są jeszcze wolne egzemplarze.");
+        return;
+    }
+
+    await loadBooks();
+    await loadActiveLoans();
+    updateFilterSummary();
+    updateCatalog();
+}
+
+async function returnBook(bookId) {
+    const sb = getSupabase();
+    const loanId = activeLoansByBookId.get(bookId);
+    if (!sb || !currentUser || !loanId || busyBookId !== null) return;
+
+    busyBookId = bookId;
+    updateCatalog();
+
+    const { error } = await sb
+        .from("loans")
+        .update({ returned_at: new Date().toISOString() })
+        .eq("id", loanId)
+        .eq("user_id", currentUser.id);
+
+    busyBookId = null;
+
+    if (error) {
+        alert("Nie udało się oznaczyć zwrotu książki.");
+        return;
+    }
+
+    await loadBooks();
+    await loadActiveLoans();
+    updateFilterSummary();
+    updateCatalog();
 }
 
 function createFilterCheckbox(value, label, container, prefix) {
@@ -152,7 +290,11 @@ function setSelectedValues(selector, values) {
 function updateFilterSummary() {
     const methodologies = getSelectedValues(".methodology-checkbox");
     const categories = getSelectedValues(".category-checkbox");
-    const total = methodologies.length + categories.length + (favoritesOnly ? 1 : 0);
+    const total =
+        methodologies.length +
+        categories.length +
+        (favoritesOnly ? 1 : 0) +
+        (myLoansOnly ? 1 : 0);
 
     activeFiltersCount.textContent = total === 0
         ? "Nie wybrano dodatkowych filtrów"
@@ -180,6 +322,7 @@ function syncUrlQuery() {
     if (categories.length) params.set("cat", categories.join(","));
     if (sortFilter.value !== "title-asc") params.set("sort", sortFilter.value);
     if (favoritesOnly) params.set("fav", "1");
+    if (myLoansOnly) params.set("loans", "1");
 
     const query = params.toString();
     const nextUrl = query ? `${window.location.pathname}?${query}` : window.location.pathname;
@@ -204,7 +347,9 @@ function applyUrlQuery() {
     }
 
     favoritesOnly = params.get("fav") === "1" && favoriteKeys.size > 0;
+    myLoansOnly = params.get("loans") === "1" && Boolean(currentUser);
     updateFavoritesButton();
+    updateAuthUI();
 }
 
 function getPolishWord(number, singular, plural2to4, pluralOther) {
@@ -224,7 +369,6 @@ function getPolishWord(number, singular, plural2to4, pluralOther) {
     return pluralOther;
 }
 
-// Bezpieczne podświetlanie frazy z obsługą polskich znaków
 function appendHighlightedText(container, text, query) {
     const source = String(text || "");
     const cleanQuery = normalizeText(query);
@@ -307,9 +451,11 @@ function renderBooks(bookList) {
     if (bookList.length === 0) {
         noResults.hidden = false;
         paginationControls.hidden = true;
-        resultsCount.textContent = favoritesOnly
-            ? "Brak wybranych książek"
-            : "Nie znaleziono książek";
+        resultsCount.textContent = myLoansOnly
+            ? "Brak aktywnych wypożyczeń"
+            : favoritesOnly
+                ? "Brak wybranych książek"
+                : "Nie znaleziono książek";
         return;
     }
 
@@ -386,13 +532,57 @@ function renderBooks(bookList) {
             meta.appendChild(category);
         });
 
+        const totalQty = Number(book.quantity) || 0;
+        const availableQty = book.available_quantity !== undefined && book.available_quantity !== null
+            ? Number(book.available_quantity)
+            : totalQty;
+
+        const footerRow = document.createElement("div");
+        footerRow.className = "book-footer-row";
+
         const location = document.createElement("p");
         location.className = "book-location";
-        const quantity = Number(book.quantity) || 0;
-        location.textContent = `Liczba egzemplarzy: ${quantity}`;
+        location.textContent = book.available_quantity !== undefined && book.available_quantity !== null
+            ? `Dostępne: ${availableQty} / ${totalQty}`
+            : `Liczba egzemplarzy: ${totalQty}`;
+
+        footerRow.appendChild(location);
+
+        if (book.id !== undefined && book.id !== null && getSupabase()) {
+            const hasActiveLoan = activeLoansByBookId.has(book.id);
+            const isBusy = busyBookId === book.id;
+
+            if (hasActiveLoan) {
+                const returnBtn = document.createElement("button");
+                returnBtn.type = "button";
+                returnBtn.className = "loan-button loan-button-return";
+                returnBtn.disabled = isBusy;
+                returnBtn.textContent = isBusy ? "Oddawanie..." : "Oddaj";
+                returnBtn.addEventListener("click", () => returnBook(book.id));
+                footerRow.appendChild(returnBtn);
+            } else if (currentUser && availableQty > 0) {
+                const borrowBtn = document.createElement("button");
+                borrowBtn.type = "button";
+                borrowBtn.className = "loan-button loan-button-borrow";
+                borrowBtn.disabled = isBusy;
+                borrowBtn.textContent = isBusy ? "Wypożyczanie..." : "Wypożycz";
+                borrowBtn.addEventListener("click", () => borrowBook(book.id));
+                footerRow.appendChild(borrowBtn);
+            } else if (!currentUser && availableQty > 0) {
+                const loginHintBtn = document.createElement("button");
+                loginHintBtn.type = "button";
+                loginHintBtn.className = "loan-button loan-button-ghost";
+                loginHintBtn.textContent = "Zaloguj, by wypożyczyć";
+                loginHintBtn.addEventListener("click", () => {
+                    setAuthMode(false);
+                    authDialog.showModal();
+                });
+                footerRow.appendChild(loginHintBtn);
+            }
+        }
 
         card.appendChild(meta);
-        card.appendChild(location);
+        card.appendChild(footerRow);
 
         booksContainer.appendChild(card);
     });
@@ -420,7 +610,12 @@ function updateCatalog() {
         searchText,
         methodologies,
         categories,
-        { favoritesOnly, favoriteKeys }
+        {
+            favoritesOnly,
+            favoriteKeys,
+            myLoansOnly,
+            loanedBookIds: new Set(activeLoansByBookId.keys())
+        }
     );
 
     filteredBooks = sortBooks(filteredBooks, sortOption);
@@ -431,6 +626,7 @@ function updateCatalog() {
 function resetFilters() {
     searchInput.value = "";
     favoritesOnly = false;
+    myLoansOnly = false;
     visibleLimit = BOOKS_PAGE_SIZE;
 
     document.querySelectorAll(
@@ -445,9 +641,68 @@ function resetFilters() {
     categoryFilter.open = false;
 
     updateFavoritesButton();
+    updateAuthUI();
     updateFilterSummary();
     updateCatalog();
 }
+
+// Obsługa logowania i rejestracji
+openAuthButton.addEventListener("click", () => {
+    setAuthMode(false);
+    authDialog.showModal();
+});
+
+closeAuthDialogButton.addEventListener("click", () => {
+    authDialog.close();
+});
+
+toggleAuthModeButton.addEventListener("click", () => {
+    setAuthMode(!isRegisterMode);
+});
+
+authForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const sb = getSupabase();
+    if (!sb) {
+        authError.textContent = "Brak konfiguracji Supabase w js/supabase-config.js.";
+        authError.hidden = false;
+        return;
+    }
+
+    const email = authEmailInput.value.trim();
+    const password = authPasswordInput.value;
+
+    authError.hidden = true;
+    authSubmit.disabled = true;
+
+    const result = isRegisterMode
+        ? await sb.auth.signUp({ email, password })
+        : await sb.auth.signInWithPassword({ email, password });
+
+    authSubmit.disabled = false;
+
+    if (result.error) {
+        authError.textContent = result.error.message || "Błąd uwierzytelniania.";
+        authError.hidden = false;
+        return;
+    }
+
+    if (isRegisterMode && !result.data.session) {
+        authError.textContent = "Konto utworzone. Sprawdź skrzynkę e-mail i kliknij link aktywacyjny.";
+        authError.hidden = false;
+        return;
+    }
+
+    authForm.reset();
+    authDialog.close();
+});
+
+logoutButton.addEventListener("click", async () => {
+    const sb = getSupabase();
+    if (sb) {
+        await sb.auth.signOut();
+    }
+});
 
 // Zamykanie filtrów po kliknięciu poza nimi i Escape
 document.addEventListener("pointerdown", (event) => {
@@ -486,8 +741,10 @@ sortFilter.addEventListener("change", () => {
 
 favoritesOnlyButton.addEventListener("click", () => {
     favoritesOnly = !favoritesOnly;
+    if (favoritesOnly) myLoansOnly = false;
     visibleLimit = BOOKS_PAGE_SIZE;
     updateFavoritesButton();
+    updateAuthUI();
     updateFilterSummary();
     updateCatalog();
 });
@@ -498,6 +755,16 @@ clearFavoritesButton.addEventListener("click", () => {
     visibleLimit = BOOKS_PAGE_SIZE;
     saveFavorites();
     updateFavoritesButton();
+    updateFilterSummary();
+    updateCatalog();
+});
+
+myLoansButton.addEventListener("click", () => {
+    myLoansOnly = !myLoansOnly;
+    if (myLoansOnly) favoritesOnly = false;
+    visibleLimit = BOOKS_PAGE_SIZE;
+    updateFavoritesButton();
+    updateAuthUI();
     updateFilterSummary();
     updateCatalog();
 });
@@ -578,6 +845,21 @@ async function initializeApp() {
     setCatalogDate();
     updateFavoritesButton();
 
+    const sb = getSupabase();
+    if (sb) {
+        const { data } = await sb.auth.getSession();
+        currentUser = data?.session?.user || null;
+
+        sb.auth.onAuthStateChange(async (_event, session) => {
+            currentUser = session?.user || null;
+            await loadActiveLoans();
+            await loadBooks();
+            updateFilterSummary();
+            updateCatalog();
+        });
+    }
+
+    await loadActiveLoans();
     const loadedBooks = await loadBooks();
 
     if (loadedBooks.length === 0) {
