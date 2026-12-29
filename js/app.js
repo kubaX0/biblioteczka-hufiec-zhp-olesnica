@@ -15,6 +15,7 @@ let deferredInstallPrompt = null;
 let currentUser = null;
 let isAdminUser = false;
 let activeLoansByBookId = new Map();
+let myActiveLoans = [];
 let adminLoans = [];
 let isRegisterMode = false;
 let busyBookId = null;
@@ -145,6 +146,7 @@ function updateAuthUI() {
         myLoansButton.hidden = true;
         myLoansOnly = false;
         isAdminUser = false;
+        myActiveLoans = [];
         adminLoans = [];
         adminPanel.hidden = true;
     }
@@ -191,68 +193,100 @@ function closeAuthModal() {
     }
 }
 
+function formatDaysLabel(days) {
+    if (days <= 0) return "dzisiaj";
+    if (days === 1) return "1 dzień";
+    return `${days} dni`;
+}
+
+function createLoanRow(loan, isOwn) {
+    const row = document.createElement("div");
+    row.style.display = "flex";
+    row.style.flexWrap = "wrap";
+    row.style.alignItems = "center";
+    row.style.justifyContent = "space-between";
+    row.style.gap = "10px";
+    row.style.padding = "10px 12px";
+    row.style.border = "1px solid var(--border)";
+    row.style.borderRadius = "8px";
+    row.style.background = "var(--white)";
+
+    const info = document.createElement("span");
+    const dateStr = loan.borrowed_at
+        ? new Date(loan.borrowed_at).toLocaleDateString("pl-PL")
+        : "";
+    const days = Number(loan.days_borrowed ?? 0);
+    const who = isOwn ? "Ty" : (loan.borrower_email || loan.user_id);
+    info.textContent = `${loan.book_title || `Książka #${loan.book_id}`} — ${who} · od ${dateStr} (${formatDaysLabel(days)})`;
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "loan-button loan-button-return";
+    btn.textContent = "Oznacz zwrot";
+    btn.addEventListener("click", () => returnLoanById(loan.loan_id, loan.book_id));
+
+    row.append(info, btn);
+    return row;
+}
+
 function renderAdminLoansPanel() {
     if (!currentUser || !isAdminUser) {
         adminPanel.hidden = true;
         return;
     }
 
-    adminPanel.hidden = false;
+    adminPanel.hidden = !myLoansOnly && adminLoans.length === 0;
     adminPanel.innerHTML = "";
 
     const heading = document.createElement("div");
     heading.className = "section-heading";
     const h2 = document.createElement("h2");
-    h2.textContent = `Wszystkie aktywne wypożyczenia (${adminLoans.length})`;
+    h2.textContent = "Wypożyczenia (panel koordynatora)";
     const p = document.createElement("p");
-    p.textContent = "Widok widoczny tylko dla konta z rolą admin.";
+    p.textContent = "Najpierw Twoje wypożyczenia, niżej wypożyczenia pozostałych osób wraz z czasem trwania.";
     heading.append(h2, p);
     adminPanel.appendChild(heading);
 
-    if (adminLoans.length === 0) {
-        const empty = document.createElement("p");
-        empty.textContent = "Brak aktywnych wypożyczeń.";
-        adminPanel.appendChild(empty);
-        return;
+    const ownLoans = adminLoans.filter(l => l.user_id === currentUser.id);
+    const othersLoans = adminLoans.filter(l => l.user_id !== currentUser.id);
+
+    const ownTitle = document.createElement("h3");
+    ownTitle.textContent = `Moje wypożyczenia (${ownLoans.length})`;
+    adminPanel.appendChild(ownTitle);
+
+    const ownList = document.createElement("div");
+    ownList.style.display = "grid";
+    ownList.style.gap = "8px";
+    if (ownLoans.length === 0) {
+        const emptyOwn = document.createElement("p");
+        emptyOwn.textContent = "Nie masz obecnie żadnych własnych wypożyczeń.";
+        ownList.appendChild(emptyOwn);
+    } else {
+        ownLoans.forEach(loan => ownList.appendChild(createLoanRow(loan, true)));
     }
+    adminPanel.appendChild(ownList);
 
-    const list = document.createElement("div");
-    list.style.display = "grid";
-    list.style.gap = "10px";
+    const othersTitle = document.createElement("h3");
+    othersTitle.textContent = `Pozostałe wypożyczenia (${othersLoans.length})`;
+    othersTitle.style.marginTop = "16px";
+    adminPanel.appendChild(othersTitle);
 
-    adminLoans.forEach(loan => {
-        const row = document.createElement("div");
-        row.style.display = "flex";
-        row.style.flexWrap = "wrap";
-        row.style.alignItems = "center";
-        row.style.justifyContent = "space-between";
-        row.style.gap = "10px";
-        row.style.padding = "10px 12px";
-        row.style.border = "1px solid var(--border)";
-        row.style.borderRadius = "8px";
-        row.style.background = "var(--white)";
-
-        const info = document.createElement("span");
-        const dateStr = loan.borrowed_at
-            ? new Date(loan.borrowed_at).toLocaleDateString("pl-PL")
-            : "";
-        info.textContent = `${loan.book_title || `Książka #${loan.book_id}`} — ${loan.borrower_email || loan.user_id} (${dateStr})`;
-
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "loan-button loan-button-return";
-        btn.textContent = "Oznacz zwrot";
-        btn.addEventListener("click", () => returnLoanById(loan.loan_id, loan.book_id));
-
-        row.append(info, btn);
-        list.appendChild(row);
-    });
-
-    adminPanel.appendChild(list);
+    const othersList = document.createElement("div");
+    othersList.style.display = "grid";
+    othersList.style.gap = "8px";
+    if (othersLoans.length === 0) {
+        const emptyOthers = document.createElement("p");
+        emptyOthers.textContent = "Brak wypożyczeń innych użytkowników.";
+        othersList.appendChild(emptyOthers);
+    } else {
+        othersLoans.forEach(loan => othersList.appendChild(createLoanRow(loan, false)));
+    }
+    adminPanel.appendChild(othersList);
 }
 
 async function loadActiveLoans() {
     activeLoansByBookId.clear();
+    myActiveLoans = [];
     isAdminUser = false;
     adminLoans = [];
 
@@ -282,15 +316,16 @@ async function loadActiveLoans() {
         .is("returned_at", null);
 
     if (!error && Array.isArray(data)) {
+        myActiveLoans = data;
         data.forEach(loan => activeLoansByBookId.set(loan.book_id, loan.id));
     }
 
     if (isAdminUser) {
-        const { data: allLoans } = await sb
-            .from("admin_active_loans")
-            .select("*");
-        if (Array.isArray(allLoans)) {
+        const { data: allLoans, error: rpcError } = await sb.rpc("get_admin_loans");
+        if (!rpcError && Array.isArray(allLoans)) {
             adminLoans = allLoans;
+        } else {
+            console.warn("Błąd pobierania get_admin_loans:", rpcError);
         }
     }
 
@@ -700,6 +735,7 @@ function resetFilters() {
     updateAuthUI();
     updateFilterSummary();
     updateCatalog();
+    renderAdminLoansPanel();
 }
 
 openAuthButton.addEventListener("click", () => openAuthModal(false));
@@ -788,6 +824,7 @@ favoritesOnlyButton.addEventListener("click", () => {
     updateAuthUI();
     updateFilterSummary();
     updateCatalog();
+    renderAdminLoansPanel();
 });
 
 clearFavoritesButton.addEventListener("click", () => {
@@ -808,6 +845,7 @@ myLoansButton.addEventListener("click", () => {
     updateAuthUI();
     updateFilterSummary();
     updateCatalog();
+    renderAdminLoansPanel();
 });
 
 copyLinkButton.addEventListener("click", async () => {
@@ -886,6 +924,7 @@ async function initializeApp() {
     applyUrlQuery();
     updateFilterSummary();
     updateCatalog();
+    renderAdminLoansPanel();
 }
 
 initializeApp();
