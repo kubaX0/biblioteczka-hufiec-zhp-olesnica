@@ -1,6 +1,6 @@
 {
   "name": "Biblioteczka Hufca ZHP Oleśnica",
-  "short_name": "Biblioteczka ZHP",
+  "short_name": "Biblioteczka hufcowa",
   "description": "Cyfrowy katalog biblioteczki harcerskiej Hufca ZHP Oleśnica.",
   "start_url": "./",
   "scope": "./",

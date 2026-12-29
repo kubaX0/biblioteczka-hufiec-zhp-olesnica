@@ -16,7 +16,7 @@
 
 <body>
 
-    <div class="app-container">
+    <div class="app-container" id="top">
 
         <!-- NAGŁÓWEK -->
         <header class="header">
@@ -28,12 +28,21 @@
                     </div>
 
                     <div class="header-text">
-                        <p class="header-eyebrow">HUFIEC ZHP OLEŚNICA • KATALOG ZBIORÓW HUFCA</p>
+                        <p class="header-eyebrow">HUFIEC ZHP OLEŚNICA • KATALOG ZBIORÓW</p>
                         <h1>Biblioteczka harcerska</h1>
                         <p class="header-description">
                             Spis publikacji metodycznych, historycznych oraz obozowych
                         </p>
                     </div>
+
+                    <button
+                        type="button"
+                        id="install-pwa-button"
+                        class="install-pwa-button"
+                        hidden
+                    >
+                        Zainstaluj aplikację
+                    </button>
 
                 </div>
             </div>
@@ -119,21 +128,50 @@
                             <option value="author-asc">Autor A–Z</option>
                             <option value="author-desc">Autor Z–A</option>
                             <option value="methodology">Według metodyki</option>
+                            <option value="quantity-desc">Najwięcej egzemplarzy</option>
                         </select>
                     </div>
 
                 </div>
 
                 <div class="filter-actions">
-                    <p id="active-filters-count">Nie wybrano dodatkowych filtrów</p>
+                    <div class="filter-actions-left">
+                        <p id="active-filters-count">Nie wybrano dodatkowych filtrów</p>
+                        <button
+                            type="button"
+                            id="favorites-only-button"
+                            class="favorites-toggle-button"
+                            aria-pressed="false"
+                        >
+                            Wybrane (0)
+                        </button>
+                        <button
+                            type="button"
+                            id="clear-favorites-button"
+                            class="secondary-action-button"
+                            hidden
+                        >
+                            Odznacz wszystkie
+                        </button>
+                    </div>
 
-                    <button
-                        type="button"
-                        id="reset-filters"
-                        class="reset-button"
-                    >
-                        Wyczyść filtry
-                    </button>
+                    <div class="filter-actions-right">
+                        <button
+                            type="button"
+                            id="copy-link-button"
+                            class="secondary-action-button"
+                        >
+                            Kopiuj link do filtrów
+                        </button>
+
+                        <button
+                            type="button"
+                            id="reset-filters"
+                            class="reset-button"
+                        >
+                            Wyczyść filtry
+                        </button>
+                    </div>
                 </div>
 
             </section>
@@ -209,12 +247,22 @@
 
             </div>
 
-            <div class="footer-bottom">
-                Cyfrowy katalog zbiorów • ZHP
+            <div class="footer-bottom" id="catalog-date">
+                Katalog aktualny na dzień: —
             </div>
         </footer>
 
     </div>
+
+    <button
+        type="button"
+        id="scroll-top-button"
+        class="scroll-top-button"
+        aria-label="Wróć na górę strony"
+        hidden
+    >
+        ↑ Góra
+    </button>
 
 
     <!-- SKRYPTY -->
@@ -222,19 +270,19 @@
     <script src="js/app.js"></script>
     <script>
         if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    let refreshing = false;
-    navigator.serviceWorker.addEventListener("controllerchange", () => {
-      if (refreshing) return;
-      refreshing = true;
-      window.location.reload();
-    });
+            window.addEventListener("load", () => {
+                let refreshing = false;
+                navigator.serviceWorker.addEventListener("controllerchange", () => {
+                    if (refreshing) return;
+                    refreshing = true;
+                    window.location.reload();
+                });
 
-    navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" })
-      .then((reg) => reg.update())
-      .catch(() => {});
-  });
-}
+                navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" })
+                    .then((reg) => reg.update())
+                    .catch(() => {});
+            });
+        }
     </script>
 
 </body>
