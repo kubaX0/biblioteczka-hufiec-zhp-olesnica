@@ -13,7 +13,9 @@ let favoriteKeys = loadFavorites();
 let deferredInstallPrompt = null;
 
 let currentUser = null;
+let isAdminUser = false;
 let activeLoansByBookId = new Map();
+let adminLoans = [];
 let isRegisterMode = false;
 let busyBookId = null;
 
@@ -49,6 +51,7 @@ const authSubmit = document.getElementById("auth-submit");
 const toggleAuthModeButton = document.getElementById("toggle-auth-mode");
 const closeAuthDialogButton = document.getElementById("close-auth-dialog");
 
+const resultsSection = document.querySelector(".results-section");
 const resultsCount = document.getElementById("results-count");
 const booksContainer = document.getElementById("books-container");
 const noResults = document.getElementById("no-results");
@@ -61,6 +64,12 @@ const showAllButton = document.getElementById("show-all-books");
 const catalogDateElement = document.getElementById("catalog-date");
 const scrollTopButton = document.getElementById("scroll-top-button");
 const installPwaButton = document.getElementById("install-pwa-button");
+
+const adminPanel = document.createElement("section");
+adminPanel.className = "filters-section";
+adminPanel.id = "admin-loans-panel";
+adminPanel.hidden = true;
+resultsSection?.parentNode?.insertBefore(adminPanel, resultsSection);
 
 const methodologyColors = {
     "kadra-zuchowa": ["#f8c409", "#f6a11a"],
@@ -80,7 +89,8 @@ function hasSupabaseConfig() {
         SUPABASE_CONFIG.url &&
         SUPABASE_CONFIG.anonKey &&
         !SUPABASE_CONFIG.url.includes("TWOJ-PROJEKT") &&
-        !SUPABASE_CONFIG.anonKey.includes("TWOJ-PUBLICZNY-ANON-KEY")
+        !SUPABASE_CONFIG.anonKey.includes("WKLEJ_TUTAJ") &&
+        SUPABASE_CONFIG.anonKey !== "publishable"
     );
 }
 
@@ -108,9 +118,7 @@ function loadFavorites() {
 function saveFavorites() {
     try {
         localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify([...favoriteKeys]));
-    } catch {
-        // Ignoruj błędy pamięci przeglądarki
-    }
+    } catch {}
 }
 
 function updateFavoritesButton() {
@@ -122,7 +130,9 @@ function updateFavoritesButton() {
 
 function updateAuthUI() {
     if (currentUser) {
-        authStatus.textContent = `Zalogowano: ${currentUser.email}`;
+        authStatus.textContent = isAdminUser
+            ? `Admin: ${currentUser.email}`
+            : `Zalogowano: ${currentUser.email}`;
         openAuthButton.hidden = true;
         logoutButton.hidden = false;
         myLoansButton.hidden = false;
@@ -134,6 +144,9 @@ function updateAuthUI() {
         logoutButton.hidden = true;
         myLoansButton.hidden = true;
         myLoansOnly = false;
+        isAdminUser = false;
+        adminLoans = [];
+        adminPanel.hidden = true;
     }
 }
 
@@ -160,7 +173,7 @@ function setAuthMode(register) {
 function openAuthModal(register = false) {
     setAuthMode(register);
     if (!hasSupabaseConfig()) {
-        authError.textContent = "Brak konfiguracji Supabase w js/supabase-config.js (uzupełnij url i anonKey).";
+        authError.textContent = "Brak konfiguracji Supabase w js/supabase-config.js.";
         authError.hidden = false;
     }
     if (typeof authDialog.showModal === "function") {
@@ -178,8 +191,71 @@ function closeAuthModal() {
     }
 }
 
+function renderAdminLoansPanel() {
+    if (!currentUser || !isAdminUser) {
+        adminPanel.hidden = true;
+        return;
+    }
+
+    adminPanel.hidden = false;
+    adminPanel.innerHTML = "";
+
+    const heading = document.createElement("div");
+    heading.className = "section-heading";
+    const h2 = document.createElement("h2");
+    h2.textContent = `Wszystkie aktywne wypożyczenia (${adminLoans.length})`;
+    const p = document.createElement("p");
+    p.textContent = "Widok widoczny tylko dla konta z rolą admin.";
+    heading.append(h2, p);
+    adminPanel.appendChild(heading);
+
+    if (adminLoans.length === 0) {
+        const empty = document.createElement("p");
+        empty.textContent = "Brak aktywnych wypożyczeń.";
+        adminPanel.appendChild(empty);
+        return;
+    }
+
+    const list = document.createElement("div");
+    list.style.display = "grid";
+    list.style.gap = "10px";
+
+    adminLoans.forEach(loan => {
+        const row = document.createElement("div");
+        row.style.display = "flex";
+        row.style.flexWrap = "wrap";
+        row.style.alignItems = "center";
+        row.style.justifyContent = "space-between";
+        row.style.gap = "10px";
+        row.style.padding = "10px 12px";
+        row.style.border = "1px solid var(--border)";
+        row.style.borderRadius = "8px";
+        row.style.background = "var(--white)";
+
+        const info = document.createElement("span");
+        const dateStr = loan.borrowed_at
+            ? new Date(loan.borrowed_at).toLocaleDateString("pl-PL")
+            : "";
+        info.textContent = `${loan.book_title || `Książka #${loan.book_id}`} — ${loan.borrower_email || loan.user_id} (${dateStr})`;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "loan-button loan-button-return";
+        btn.textContent = "Oznacz zwrot";
+        btn.addEventListener("click", () => returnLoanById(loan.loan_id, loan.book_id));
+
+        row.append(info, btn);
+        list.appendChild(row);
+    });
+
+    adminPanel.appendChild(list);
+}
+
 async function loadActiveLoans() {
     activeLoansByBookId.clear();
+    isAdminUser = false;
+    adminLoans = [];
+
     if (!currentUser) {
         updateAuthUI();
         return;
@@ -191,6 +267,14 @@ async function loadActiveLoans() {
         return;
     }
 
+    const { data: profile } = await sb
+        .from("profiles")
+        .select("role")
+        .eq("user_id", currentUser.id)
+        .maybeSingle();
+
+    isAdminUser = profile?.role === "admin";
+
     const { data, error } = await sb
         .from("loans")
         .select("id, book_id, borrowed_at")
@@ -201,7 +285,17 @@ async function loadActiveLoans() {
         data.forEach(loan => activeLoansByBookId.set(loan.book_id, loan.id));
     }
 
+    if (isAdminUser) {
+        const { data: allLoans } = await sb
+            .from("admin_active_loans")
+            .select("*");
+        if (Array.isArray(allLoans)) {
+            adminLoans = allLoans;
+        }
+    }
+
     updateAuthUI();
+    renderAdminLoansPanel();
 }
 
 async function borrowBook(bookId) {
@@ -213,15 +307,12 @@ async function borrowBook(bookId) {
 
     const { error } = await sb
         .from("loans")
-        .insert({
-            book_id: bookId,
-            user_id: currentUser.id
-        });
+        .insert({ book_id: bookId, user_id: currentUser.id });
 
     busyBookId = null;
 
     if (error) {
-        alert("Nie udało się wypożyczyć książki. Sprawdź, czy są jeszcze wolne egzemplarze.");
+        alert("Nie udało się wypożyczyć książki. Sprawdź, czy są wolne egzemplarze.");
         return;
     }
 
@@ -231,9 +322,8 @@ async function borrowBook(bookId) {
     updateCatalog();
 }
 
-async function returnBook(bookId) {
+async function returnLoanById(loanId, bookId) {
     const sb = getSupabase();
-    const loanId = activeLoansByBookId.get(bookId);
     if (!sb || !currentUser || !loanId || busyBookId !== null) return;
 
     busyBookId = bookId;
@@ -242,8 +332,7 @@ async function returnBook(bookId) {
     const { error } = await sb
         .from("loans")
         .update({ returned_at: new Date().toISOString() })
-        .eq("id", loanId)
-        .eq("user_id", currentUser.id);
+        .eq("id", loanId);
 
     busyBookId = null;
 
@@ -258,6 +347,12 @@ async function returnBook(bookId) {
     updateCatalog();
 }
 
+async function returnBook(bookId) {
+    const loanId = activeLoansByBookId.get(bookId);
+    if (!loanId) return;
+    await returnLoanById(loanId, bookId);
+}
+
 function createFilterCheckbox(value, label, container, prefix) {
     const wrapper = document.createElement("label");
     wrapper.className = "filter-option";
@@ -270,8 +365,7 @@ function createFilterCheckbox(value, label, container, prefix) {
     const text = document.createElement("span");
     text.textContent = label;
 
-    wrapper.appendChild(checkbox);
-    wrapper.appendChild(text);
+    wrapper.append(checkbox, text);
     container.appendChild(wrapper);
 
     checkbox.addEventListener("change", () => {
@@ -283,39 +377,26 @@ function createFilterCheckbox(value, label, container, prefix) {
 
 function populateMethodologies() {
     methodologyOptions.innerHTML = "";
-
-    getMethodologies().forEach(methodology => {
-        createFilterCheckbox(
-            methodology,
-            getMethodologyName(methodology),
-            methodologyOptions,
-            "methodology"
-        );
-    });
+    getMethodologies().forEach(m =>
+        createFilterCheckbox(m, getMethodologyName(m), methodologyOptions, "methodology")
+    );
 }
 
 function populateCategories() {
     categoryOptions.innerHTML = "";
-
-    getCategories().forEach(category => {
-        createFilterCheckbox(
-            category,
-            category,
-            categoryOptions,
-            "category"
-        );
-    });
+    getCategories().forEach(c =>
+        createFilterCheckbox(c, c, categoryOptions, "category")
+    );
 }
 
 function getSelectedValues(selector) {
-    return [...document.querySelectorAll(`${selector}:checked`)]
-        .map(checkbox => checkbox.value);
+    return [...document.querySelectorAll(`${selector}:checked`)].map(cb => cb.value);
 }
 
 function setSelectedValues(selector, values) {
     const set = new Set(values);
-    document.querySelectorAll(selector).forEach(checkbox => {
-        checkbox.checked = set.has(checkbox.value);
+    document.querySelectorAll(selector).forEach(cb => {
+        cb.checked = set.has(cb.value);
     });
 }
 
@@ -333,14 +414,10 @@ function updateFilterSummary() {
         : `Wybrane filtry: ${total}`;
 
     methodologyFilter.querySelector("summary").textContent =
-        methodologies.length === 0
-            ? "Wszystkie metodyki"
-            : `Wybrano metodyki: ${methodologies.length}`;
+        methodologies.length === 0 ? "Wszystkie metodyki" : `Wybrano metodyki: ${methodologies.length}`;
 
     categoryFilter.querySelector("summary").textContent =
-        categories.length === 0
-            ? "Wszystkie kategorie"
-            : `Wybrano kategorie: ${categories.length}`;
+        categories.length === 0 ? "Wszystkie kategorie" : `Wybrano kategorie: ${categories.length}`;
 }
 
 function syncUrlQuery() {
@@ -363,7 +440,6 @@ function syncUrlQuery() {
 
 function applyUrlQuery() {
     const params = new URLSearchParams(window.location.search);
-
     const q = params.get("q");
     if (q) searchInput.value = q;
 
@@ -386,25 +462,17 @@ function applyUrlQuery() {
 
 function getPolishWord(number, singular, plural2to4, pluralOther) {
     if (number === 1) return singular;
-
     const lastDigit = number % 10;
     const lastTwoDigits = number % 100;
-
-    if (
-        lastDigit >= 2 &&
-        lastDigit <= 4 &&
-        !(lastTwoDigits >= 12 && lastTwoDigits <= 14)
-    ) {
+    if (lastDigit >= 2 && lastDigit <= 4 && !(lastTwoDigits >= 12 && lastTwoDigits <= 14)) {
         return plural2to4;
     }
-
     return pluralOther;
 }
 
 function appendHighlightedText(container, text, query) {
     const source = String(text || "");
     const cleanQuery = normalizeText(query);
-
     if (!cleanQuery) {
         container.textContent = source;
         return;
@@ -412,10 +480,8 @@ function appendHighlightedText(container, text, query) {
 
     const normalizedChars = [];
     const indexMap = [];
-
     for (let i = 0; i < source.length; i++) {
-        const ch = source[i];
-        const norm = normalizeText(ch);
+        const norm = normalizeText(source[i]);
         for (let j = 0; j < norm.length; j++) {
             normalizedChars.push(norm[j]);
             indexMap.push(i);
@@ -452,7 +518,6 @@ function appendHighlightedText(container, text, query) {
         container.textContent = source;
         return;
     }
-
     if (cursor < source.length) {
         container.appendChild(document.createTextNode(source.slice(cursor)));
     }
@@ -464,16 +529,11 @@ function createMethodologyTag(methodology) {
     tag.textContent = getMethodologyName(methodology);
 
     const colors = methodologyColors[methodology];
-
     if (colors) {
         tag.style.setProperty("--tag-color", colors[0]);
         tag.style.setProperty("--tag-color-dark", colors[1]);
-
-        if (colors[2]) {
-            tag.style.setProperty("--tag-border-color", colors[2]);
-        }
+        if (colors[2]) tag.style.setProperty("--tag-border-color", colors[2]);
     }
-
     return tag;
 }
 
@@ -520,27 +580,17 @@ function renderBooks(bookList) {
         favButton.className = `favorite-button${isFav ? " is-favorite" : ""}`;
         favButton.textContent = isFav ? "★" : "☆";
         favButton.setAttribute("aria-pressed", String(isFav));
-        favButton.setAttribute(
-            "aria-label",
-            isFav ? `Usuń „${book.title}” z wybranych` : `Dodaj „${book.title}” do wybranych`
-        );
         favButton.addEventListener("click", () => {
-            if (favoriteKeys.has(key)) {
-                favoriteKeys.delete(key);
-            } else {
-                favoriteKeys.add(key);
-            }
-            if (favoritesOnly && favoriteKeys.size === 0) {
-                favoritesOnly = false;
-            }
+            if (favoriteKeys.has(key)) favoriteKeys.delete(key);
+            else favoriteKeys.add(key);
+            if (favoritesOnly && favoriteKeys.size === 0) favoritesOnly = false;
             saveFavorites();
             updateFavoritesButton();
             updateFilterSummary();
             updateCatalog();
         });
 
-        top.appendChild(title);
-        top.appendChild(favButton);
+        top.append(title, favButton);
         card.appendChild(top);
 
         if (book.author && book.author.trim() !== "") {
@@ -552,32 +602,26 @@ function renderBooks(bookList) {
 
         const meta = document.createElement("div");
         meta.className = "book-meta";
-
-        getBookMethodologies(book).forEach(methodology => {
-            meta.appendChild(createMethodologyTag(methodology));
-        });
-
-        getBookCategories(book).forEach(categoryName => {
-            const category = document.createElement("span");
-            category.className = "book-tag category-tag";
-            category.textContent = categoryName;
-            meta.appendChild(category);
+        getBookMethodologies(book).forEach(m => meta.appendChild(createMethodologyTag(m)));
+        getBookCategories(book).forEach(c => {
+            const span = document.createElement("span");
+            span.className = "book-tag category-tag";
+            span.textContent = c;
+            meta.appendChild(span);
         });
 
         const totalQty = Number(book.quantity) || 0;
-        const availableQty = book.available_quantity !== undefined && book.available_quantity !== null
-            ? Number(book.available_quantity)
-            : totalQty;
+        const hasAvailability = book.available_quantity !== undefined && book.available_quantity !== null;
+        const availableQty = hasAvailability ? Number(book.available_quantity) : totalQty;
 
         const footerRow = document.createElement("div");
         footerRow.className = "book-footer-row";
 
         const location = document.createElement("p");
         location.className = "book-location";
-        location.textContent = book.available_quantity !== undefined && book.available_quantity !== null
+        location.textContent = hasAvailability
             ? `Dostępne: ${availableQty} / ${totalQty}`
             : `Liczba egzemplarzy: ${totalQty}`;
-
         footerRow.appendChild(location);
 
         if (book.id !== undefined && book.id !== null && hasSupabaseConfig()) {
@@ -610,19 +654,14 @@ function renderBooks(bookList) {
             }
         }
 
-        card.appendChild(meta);
-        card.appendChild(footerRow);
-
+        card.append(meta, footerRow);
         booksContainer.appendChild(card);
     });
 
     if (remaining > 0) {
         paginationControls.hidden = false;
-        paginationInfo.textContent =
-            `Wyświetlono ${booksToShow.length} z ${bookList.length} tytułów`;
-
-        const nextBatch = Math.min(BOOKS_PAGE_SIZE, remaining);
-        loadMoreButton.textContent = `Rozwiń więcej (+${nextBatch})`;
+        paginationInfo.textContent = `Wyświetlono ${booksToShow.length} z ${bookList.length} tytułów`;
+        loadMoreButton.textContent = `Rozwiń więcej (+${Math.min(BOOKS_PAGE_SIZE, remaining)})`;
         showAllButton.hidden = false;
     } else {
         paginationControls.hidden = true;
@@ -630,15 +669,10 @@ function renderBooks(bookList) {
 }
 
 function updateCatalog() {
-    const searchText = searchInput.value;
-    const methodologies = getSelectedValues(".methodology-checkbox");
-    const categories = getSelectedValues(".category-checkbox");
-    const sortOption = sortFilter.value;
-
     let filteredBooks = filterBooks(
-        searchText,
-        methodologies,
-        categories,
+        searchInput.value,
+        getSelectedValues(".methodology-checkbox"),
+        getSelectedValues(".category-checkbox"),
         {
             favoritesOnly,
             favoriteKeys,
@@ -646,8 +680,7 @@ function updateCatalog() {
             loanedBookIds: new Set(activeLoansByBookId.keys())
         }
     );
-
-    filteredBooks = sortBooks(filteredBooks, sortOption);
+    filteredBooks = sortBooks(filteredBooks, sortFilter.value);
     renderBooks(filteredBooks);
     syncUrlQuery();
 }
@@ -657,32 +690,24 @@ function resetFilters() {
     favoritesOnly = false;
     myLoansOnly = false;
     visibleLimit = BOOKS_PAGE_SIZE;
-
-    document.querySelectorAll(
-        ".methodology-checkbox, .category-checkbox"
-    ).forEach(checkbox => {
-        checkbox.checked = false;
+    document.querySelectorAll(".methodology-checkbox, .category-checkbox").forEach(cb => {
+        cb.checked = false;
     });
-
     sortFilter.value = "title-asc";
-
     methodologyFilter.open = false;
     categoryFilter.open = false;
-
     updateFavoritesButton();
     updateAuthUI();
     updateFilterSummary();
     updateCatalog();
 }
 
-// Obsługa logowania i rejestracji
 openAuthButton.addEventListener("click", () => openAuthModal(false));
 closeAuthDialogButton.addEventListener("click", closeAuthModal);
 toggleAuthModeButton.addEventListener("click", () => setAuthMode(!isRegisterMode));
 
 authForm.addEventListener("submit", async (event) => {
     event.preventDefault();
-
     const email = authEmailInput.value.trim();
     const password = authPasswordInput.value;
 
@@ -691,13 +716,11 @@ authForm.addEventListener("submit", async (event) => {
         authError.hidden = false;
         return;
     }
-
     if (password.length < 6) {
         authError.textContent = "Hasło musi mieć co najmniej 6 znaków.";
         authError.hidden = false;
         return;
     }
-
     if (!hasSupabaseConfig()) {
         authError.textContent = "Brak konfiguracji Supabase w js/supabase-config.js.";
         authError.hidden = false;
@@ -705,11 +728,7 @@ authForm.addEventListener("submit", async (event) => {
     }
 
     const sb = getSupabase();
-    if (!sb) {
-        authError.textContent = "Nie udało się zainicjować klienta Supabase.";
-        authError.hidden = false;
-        return;
-    }
+    if (!sb) return;
 
     authError.hidden = true;
     authSubmit.disabled = true;
@@ -724,9 +743,8 @@ authForm.addEventListener("submit", async (event) => {
             authError.hidden = false;
             return;
         }
-
         if (isRegisterMode && !result.data.session) {
-            authError.textContent = "Konto utworzone. Sprawdź skrzynkę e-mail i kliknij link aktywacyjny (lub wyłącz Confirm email w Supabase).";
+            authError.textContent = "Konto utworzone. Sprawdź skrzynkę e-mail i kliknij link aktywacyjny.";
             authError.hidden = false;
             return;
         }
@@ -734,7 +752,7 @@ authForm.addEventListener("submit", async (event) => {
         authForm.reset();
         closeAuthModal();
     } catch (err) {
-        authError.textContent = err?.message || "Nieoczekiwany błąd połączenia z Supabase.";
+        authError.textContent = err?.message || "Błąd połączenia z Supabase.";
         authError.hidden = false;
     } finally {
         authSubmit.disabled = false;
@@ -743,19 +761,12 @@ authForm.addEventListener("submit", async (event) => {
 
 logoutButton.addEventListener("click", async () => {
     const sb = getSupabase();
-    if (sb) {
-        await sb.auth.signOut();
-    }
+    if (sb) await sb.auth.signOut();
 });
 
-// Zamykanie filtrów po kliknięciu poza nimi i Escape
 document.addEventListener("pointerdown", (event) => {
-    if (!methodologyFilter.contains(event.target)) {
-        methodologyFilter.open = false;
-    }
-    if (!categoryFilter.contains(event.target)) {
-        categoryFilter.open = false;
-    }
+    if (!methodologyFilter.contains(event.target)) methodologyFilter.open = false;
+    if (!categoryFilter.contains(event.target)) categoryFilter.open = false;
 });
 
 document.addEventListener("keydown", (event) => {
@@ -765,23 +776,9 @@ document.addEventListener("keydown", (event) => {
     }
 });
 
-// Wyszukiwarka, filtry, sortowanie
-searchInput.addEventListener("input", () => {
-    visibleLimit = BOOKS_PAGE_SIZE;
-    updateCatalog();
-});
-
-clearSearchButton.addEventListener("click", () => {
-    searchInput.value = "";
-    visibleLimit = BOOKS_PAGE_SIZE;
-    updateCatalog();
-    searchInput.focus();
-});
-
-sortFilter.addEventListener("change", () => {
-    visibleLimit = BOOKS_PAGE_SIZE;
-    updateCatalog();
-});
+searchInput.addEventListener("input", () => { visibleLimit = BOOKS_PAGE_SIZE; updateCatalog(); });
+clearSearchButton.addEventListener("click", () => { searchInput.value = ""; visibleLimit = BOOKS_PAGE_SIZE; updateCatalog(); searchInput.focus(); });
+sortFilter.addEventListener("change", () => { visibleLimit = BOOKS_PAGE_SIZE; updateCatalog(); });
 
 favoritesOnlyButton.addEventListener("click", () => {
     favoritesOnly = !favoritesOnly;
@@ -815,63 +812,31 @@ myLoansButton.addEventListener("click", () => {
 
 copyLinkButton.addEventListener("click", async () => {
     syncUrlQuery();
-    const url = window.location.href;
     const originalText = copyLinkButton.textContent;
-
     try {
-        await navigator.clipboard.writeText(url);
+        await navigator.clipboard.writeText(window.location.href);
         copyLinkButton.textContent = "Skopiowano link!";
     } catch {
         copyLinkButton.textContent = "Link w pasku adresu";
     }
-
-    setTimeout(() => {
-        copyLinkButton.textContent = originalText;
-    }, 1800);
+    setTimeout(() => { copyLinkButton.textContent = originalText; }, 1800);
 });
 
 resetFiltersButton.addEventListener("click", resetFilters);
+loadMoreButton.addEventListener("click", () => { visibleLimit += BOOKS_PAGE_SIZE; updateCatalog(); });
+showAllButton.addEventListener("click", () => { visibleLimit = Infinity; updateCatalog(); });
 
-// Paginacja
-loadMoreButton.addEventListener("click", () => {
-    visibleLimit += BOOKS_PAGE_SIZE;
-    updateCatalog();
-});
+methodologyFilter.addEventListener("toggle", () => { if (methodologyFilter.open) categoryFilter.open = false; });
+categoryFilter.addEventListener("toggle", () => { if (categoryFilter.open) methodologyFilter.open = false; });
 
-showAllButton.addEventListener("click", () => {
-    visibleLimit = Infinity;
-    updateCatalog();
-});
+window.addEventListener("scroll", () => { scrollTopButton.hidden = window.scrollY < 450; }, { passive: true });
+scrollTopButton.addEventListener("click", () => { window.scrollTo({ top: 0, behavior: "smooth" }); });
 
-// Zamykanie drugiego <details>
-methodologyFilter.addEventListener("toggle", () => {
-    if (methodologyFilter.open) {
-        categoryFilter.open = false;
-    }
-});
-
-categoryFilter.addEventListener("toggle", () => {
-    if (categoryFilter.open) {
-        methodologyFilter.open = false;
-    }
-});
-
-// Przycisk "Wróć na górę"
-window.addEventListener("scroll", () => {
-    scrollTopButton.hidden = window.scrollY < 450;
-}, { passive: true });
-
-scrollTopButton.addEventListener("click", () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-});
-
-// Instalacja PWA
 window.addEventListener("beforeinstallprompt", (event) => {
     event.preventDefault();
     deferredInstallPrompt = event;
     installPwaButton.hidden = false;
 });
-
 installPwaButton.addEventListener("click", async () => {
     if (!deferredInstallPrompt) return;
     deferredInstallPrompt.prompt();
@@ -879,7 +844,6 @@ installPwaButton.addEventListener("click", async () => {
     deferredInstallPrompt = null;
     installPwaButton.hidden = true;
 });
-
 window.addEventListener("appinstalled", () => {
     deferredInstallPrompt = null;
     installPwaButton.hidden = true;
