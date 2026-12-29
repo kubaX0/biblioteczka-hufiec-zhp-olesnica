@@ -170,6 +170,14 @@
                         >
                             Moje wypożyczenia (0)
                         </button>
+                        <button
+                            type="button"
+                            id="open-coordinator-button"
+                            class="secondary-action-button"
+                            hidden
+                        >
+                            Panel koordynatora
+                        </button>
                     </div>
 
                     <div class="filter-actions-right">
@@ -286,6 +294,11 @@
                 <input type="password" id="auth-password" required minlength="6" autocomplete="current-password">
             </label>
 
+            <label class="auth-field" id="auth-fullname-field" hidden>
+                <span>Imię i nazwisko</span>
+                <input type="text" id="auth-fullname" autocomplete="name" placeholder="np. Jan Kowalski">
+            </label>
+
             <p id="auth-error" class="auth-error" hidden></p>
 
             <div class="auth-actions">
@@ -294,6 +307,41 @@
                 <button type="button" id="close-auth-dialog" class="reset-button">Anuluj</button>
             </div>
         </form>
+    </dialog>
+
+    <dialog id="coordinator-dialog" class="auth-dialog" style="max-width: 920px; width: min(94vw, 920px);">
+        <div class="auth-form" style="gap: 14px;">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;">
+                <div>
+                    <h2 style="margin: 0;">Panel koordynatora</h2>
+                    <p class="auth-hint" style="margin: 4px 0 0;">Podgląd własnych i cudzych wypożyczeń, czas trwania oraz szybkie zwroty.</p>
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <button type="button" id="export-loans-csv" class="show-all-button">Eksport CSV</button>
+                    <button type="button" id="close-coordinator-dialog" class="reset-button">Zamknij</button>
+                </div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+                <input
+                    type="search"
+                    id="coordinator-search"
+                    placeholder="Szukaj po imieniu, nazwisku, mailu lub tytule..."
+                    style="flex: 1 1 260px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px;"
+                >
+                <select id="coordinator-duration-filter" style="padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;">
+                    <option value="all">Wszystkie czasy</option>
+                    <option value="14">14+ dni</option>
+                    <option value="30">30+ dni (przeterminowane)</option>
+                </select>
+                <button type="button" id="coordinator-clear-person" class="secondary-action-button" hidden>
+                    Pokaż wszystkie osoby
+                </button>
+            </div>
+
+            <div id="coordinator-borrowers-summary" style="display: flex; flex-wrap: wrap; gap: 6px;"></div>
+            <div id="coordinator-content" style="display: grid; gap: 14px; max-height: 62vh; overflow-y: auto; padding-right: 4px;"></div>
+        </div>
     </dialog>
 
     <button
