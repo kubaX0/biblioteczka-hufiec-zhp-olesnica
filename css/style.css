@@ -143,6 +143,10 @@ button {
     object-fit: contain;
 }
 
+.header-text {
+    flex: 1;
+}
+
 .header-eyebrow {
     font-size: 12px;
     font-weight: 700;
@@ -163,6 +167,23 @@ button {
     font-size: 15px;
     color: rgba(255, 255, 255, 0.88);
     max-width: 62ch;
+}
+
+.install-pwa-button {
+    flex-shrink: 0;
+    padding: 11px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--accent-gold);
+    background: rgba(251, 249, 245, 0.14);
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 700;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.install-pwa-button:hover {
+    background: rgba(251, 249, 245, 0.24);
+    transform: translateY(-1px);
 }
 
 
@@ -402,10 +423,18 @@ section {
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 12px;
     margin-top: 18px;
     padding-top: 14px;
     border-top: 1px dashed var(--border);
+}
+
+.filter-actions-left,
+.filter-actions-right {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
 #active-filters-count {
@@ -414,15 +443,42 @@ section {
     font-size: 12px;
 }
 
+.favorites-toggle-button,
+.secondary-action-button,
 .reset-button {
-    padding: 9px 16px;
-    border: 1px solid var(--primary);
+    padding: 8px 14px;
     border-radius: 8px;
-    background-color: transparent;
-    color: var(--primary);
     font-size: 13px;
     font-weight: 700;
     transition: 0.2s;
+}
+
+.favorites-toggle-button {
+    border: 1px solid var(--accent-gold);
+    background-color: var(--white);
+    color: #7c5818;
+}
+
+.favorites-toggle-button[aria-pressed="true"] {
+    background-color: var(--accent-gold);
+    color: var(--white);
+}
+
+.secondary-action-button {
+    border: 1px solid var(--border-strong);
+    background-color: var(--white);
+    color: var(--ink);
+}
+
+.secondary-action-button:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.reset-button {
+    border: 1px solid var(--primary);
+    background-color: transparent;
+    color: var(--primary);
 }
 
 .reset-button:hover {
@@ -439,7 +495,8 @@ section {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    gap: 15px;
+    flex-wrap: wrap;
+    gap: 12px;
     margin-bottom: 18px;
     padding-bottom: 10px;
     border-bottom: 2px solid var(--border);
@@ -558,12 +615,50 @@ section {
     }
 }
 
+.book-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
 .book-title {
     font-family: Georgia, "Times New Roman", serif;
     font-size: 16.5px;
     line-height: 1.38;
     font-weight: 700;
     color: var(--ink);
+}
+
+.search-highlight {
+    background-color: #f6e09e;
+    color: var(--primary-deep);
+    padding: 0 2px;
+    border-radius: 3px;
+}
+
+.favorite-button {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--white);
+    color: var(--ink-muted);
+    font-size: 17px;
+    line-height: 1;
+    transition: 0.15s;
+}
+
+.favorite-button:hover {
+    border-color: var(--accent-gold);
+    color: #7c5818;
+}
+
+.favorite-button.is-favorite {
+    background: var(--accent-gold);
+    border-color: var(--accent-gold);
+    color: var(--white);
 }
 
 .book-author {
@@ -638,7 +733,7 @@ section {
 
 
 /* =========================================
-11. STOPKA
+11. STOPKA I PRZYCISK POWROTU
 ========================================= */
 
 .footer {
@@ -709,7 +804,22 @@ section {
     border-top: 1px solid rgba(255, 255, 255, 0.18);
     text-align: center;
     font-size: 12px;
-    opacity: 0.7;
+    opacity: 0.78;
+}
+
+.scroll-top-button {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 30;
+    padding: 10px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--accent-gold);
+    background: var(--primary-deep);
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgba(0, 24, 77, 0.25);
 }
 
 
@@ -722,9 +832,17 @@ section {
         padding: 16px 18px;
     }
 
+    .header-content {
+        flex-wrap: wrap;
+    }
+
     .header-logo {
         width: 84px;
         height: 84px;
+    }
+
+    .install-pwa-button {
+        width: 100%;
     }
 
     .main-content {
@@ -781,7 +899,7 @@ section {
     .results-header {
         align-items: flex-start;
         flex-direction: column;
-        gap: 4px;
+        gap: 6px;
     }
 
     .pagination-controls {
@@ -798,7 +916,7 @@ section {
     }
 
     .filter-actions {
-        align-items: flex-start;
+        align-items: stretch;
         flex-direction: column;
     }
 
