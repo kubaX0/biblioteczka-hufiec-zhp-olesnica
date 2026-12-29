@@ -73,6 +73,17 @@ const methodologyColors = {
     "nieharcerskie": ["#c7833f", "#a3521f"]
 };
 
+function hasSupabaseConfig() {
+    return Boolean(
+        window.supabase &&
+        typeof SUPABASE_CONFIG === "object" &&
+        SUPABASE_CONFIG.url &&
+        SUPABASE_CONFIG.anonKey &&
+        !SUPABASE_CONFIG.url.includes("TWOJ-PROJEKT") &&
+        !SUPABASE_CONFIG.anonKey.includes("TWOJ-PUBLICZNY-ANON-KEY")
+    );
+}
+
 function setCatalogDate() {
     if (!catalogDateElement) return;
     const formattedDate = new Intl.DateTimeFormat("pl-PL", {
@@ -143,6 +154,27 @@ function setAuthMode(register) {
         authSubmit.textContent = "Zaloguj się";
         toggleAuthModeButton.textContent = "Nie mam konta — zarejestruj";
         authPasswordInput.setAttribute("autocomplete", "current-password");
+    }
+}
+
+function openAuthModal(register = false) {
+    setAuthMode(register);
+    if (!hasSupabaseConfig()) {
+        authError.textContent = "Brak konfiguracji Supabase w js/supabase-config.js (uzupełnij url i anonKey).";
+        authError.hidden = false;
+    }
+    if (typeof authDialog.showModal === "function") {
+        authDialog.showModal();
+    } else {
+        authDialog.setAttribute("open", "");
+    }
+}
+
+function closeAuthModal() {
+    if (typeof authDialog.close === "function") {
+        authDialog.close();
+    } else {
+        authDialog.removeAttribute("open");
     }
 }
 
@@ -548,7 +580,7 @@ function renderBooks(bookList) {
 
         footerRow.appendChild(location);
 
-        if (book.id !== undefined && book.id !== null && getSupabase()) {
+        if (book.id !== undefined && book.id !== null && hasSupabaseConfig()) {
             const hasActiveLoan = activeLoansByBookId.has(book.id);
             const isBusy = busyBookId === book.id;
 
@@ -573,10 +605,7 @@ function renderBooks(bookList) {
                 loginHintBtn.type = "button";
                 loginHintBtn.className = "loan-button loan-button-ghost";
                 loginHintBtn.textContent = "Zaloguj, by wypożyczyć";
-                loginHintBtn.addEventListener("click", () => {
-                    setAuthMode(false);
-                    authDialog.showModal();
-                });
+                loginHintBtn.addEventListener("click", () => openAuthModal(false));
                 footerRow.appendChild(loginHintBtn);
             }
         }
@@ -647,54 +676,69 @@ function resetFilters() {
 }
 
 // Obsługa logowania i rejestracji
-openAuthButton.addEventListener("click", () => {
-    setAuthMode(false);
-    authDialog.showModal();
-});
-
-closeAuthDialogButton.addEventListener("click", () => {
-    authDialog.close();
-});
-
-toggleAuthModeButton.addEventListener("click", () => {
-    setAuthMode(!isRegisterMode);
-});
+openAuthButton.addEventListener("click", () => openAuthModal(false));
+closeAuthDialogButton.addEventListener("click", closeAuthModal);
+toggleAuthModeButton.addEventListener("click", () => setAuthMode(!isRegisterMode));
 
 authForm.addEventListener("submit", async (event) => {
     event.preventDefault();
-    const sb = getSupabase();
-    if (!sb) {
+
+    const email = authEmailInput.value.trim();
+    const password = authPasswordInput.value;
+
+    if (!email || !email.includes("@")) {
+        authError.textContent = "Wpisz poprawny adres e-mail.";
+        authError.hidden = false;
+        return;
+    }
+
+    if (password.length < 6) {
+        authError.textContent = "Hasło musi mieć co najmniej 6 znaków.";
+        authError.hidden = false;
+        return;
+    }
+
+    if (!hasSupabaseConfig()) {
         authError.textContent = "Brak konfiguracji Supabase w js/supabase-config.js.";
         authError.hidden = false;
         return;
     }
 
-    const email = authEmailInput.value.trim();
-    const password = authPasswordInput.value;
+    const sb = getSupabase();
+    if (!sb) {
+        authError.textContent = "Nie udało się zainicjować klienta Supabase.";
+        authError.hidden = false;
+        return;
+    }
 
     authError.hidden = true;
     authSubmit.disabled = true;
 
-    const result = isRegisterMode
-        ? await sb.auth.signUp({ email, password })
-        : await sb.auth.signInWithPassword({ email, password });
+    try {
+        const result = isRegisterMode
+            ? await sb.auth.signUp({ email, password })
+            : await sb.auth.signInWithPassword({ email, password });
 
-    authSubmit.disabled = false;
+        if (result.error) {
+            authError.textContent = result.error.message || "Błąd uwierzytelniania.";
+            authError.hidden = false;
+            return;
+        }
 
-    if (result.error) {
-        authError.textContent = result.error.message || "Błąd uwierzytelniania.";
+        if (isRegisterMode && !result.data.session) {
+            authError.textContent = "Konto utworzone. Sprawdź skrzynkę e-mail i kliknij link aktywacyjny (lub wyłącz Confirm email w Supabase).";
+            authError.hidden = false;
+            return;
+        }
+
+        authForm.reset();
+        closeAuthModal();
+    } catch (err) {
+        authError.textContent = err?.message || "Nieoczekiwany błąd połączenia z Supabase.";
         authError.hidden = false;
-        return;
+    } finally {
+        authSubmit.disabled = false;
     }
-
-    if (isRegisterMode && !result.data.session) {
-        authError.textContent = "Konto utworzone. Sprawdź skrzynkę e-mail i kliknij link aktywacyjny.";
-        authError.hidden = false;
-        return;
-    }
-
-    authForm.reset();
-    authDialog.close();
 });
 
 logoutButton.addEventListener("click", async () => {
@@ -847,16 +891,20 @@ async function initializeApp() {
 
     const sb = getSupabase();
     if (sb) {
-        const { data } = await sb.auth.getSession();
-        currentUser = data?.session?.user || null;
+        try {
+            const { data } = await sb.auth.getSession();
+            currentUser = data?.session?.user || null;
 
-        sb.auth.onAuthStateChange(async (_event, session) => {
-            currentUser = session?.user || null;
-            await loadActiveLoans();
-            await loadBooks();
-            updateFilterSummary();
-            updateCatalog();
-        });
+            sb.auth.onAuthStateChange(async (_event, session) => {
+                currentUser = session?.user || null;
+                await loadActiveLoans();
+                await loadBooks();
+                updateFilterSummary();
+                updateCatalog();
+            });
+        } catch (err) {
+            console.warn("Błąd sesji Supabase:", err);
+        }
     }
 
     await loadActiveLoans();
