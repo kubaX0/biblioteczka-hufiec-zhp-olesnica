@@ -1,8 +1,34 @@
 // ==========================================
-// KATALOG KSIĄŻEK - LOGIKA
+// KATALOG KSIĄŻEK - LOGIKA + SUPABASE
 // ==========================================
 
 let books = [];
+let supabaseClient = null;
+
+function getSupabase() {
+    if (supabaseClient) return supabaseClient;
+
+    if (
+        !window.supabase ||
+        typeof window.supabase.createClient !== "function" ||
+        typeof SUPABASE_CONFIG !== "object" ||
+        !SUPABASE_CONFIG.url ||
+        !SUPABASE_CONFIG.anonKey ||
+        SUPABASE_CONFIG.anonKey === "publishable" ||
+        SUPABASE_CONFIG.anonKey.includes("WKLEJ_TUTAJ")
+    ) {
+        return null;
+    }
+
+    const cleanUrl = SUPABASE_CONFIG.url.replace(/\/rest\/v1\/?$/, "").replace(/\/+$/, "");
+
+    supabaseClient = window.supabase.createClient(
+        cleanUrl,
+        SUPABASE_CONFIG.anonKey
+    );
+
+    return supabaseClient;
+}
 
 const methodologyNames = {
     "kadra-zuchowa": "Kadra zuchowa",
@@ -36,6 +62,9 @@ function normalizeText(value) {
 }
 
 function getBookKey(book) {
+    if (book.id !== undefined && book.id !== null) {
+        return `id:${book.id}`;
+    }
     return `${normalizeText(book.title)}||${normalizeText(book.author)}||${Number(book.quantity) || 0}`;
 }
 
@@ -78,6 +107,25 @@ function getBookCategories(book) {
 }
 
 async function loadBooks() {
+    const sb = getSupabase();
+
+    if (sb) {
+        try {
+            const { data, error } = await sb
+                .from("books_with_availability")
+                .select("*")
+                .order("title", { ascending: true });
+
+            if (!error && Array.isArray(data)) {
+                books = data;
+                return books;
+            }
+            console.warn("Supabase books fallback:", error);
+        } catch (err) {
+            console.warn("Błąd Supabase przy ładowaniu książek:", err);
+        }
+    }
+
     try {
         const response = await fetch("data/books.json");
 
@@ -103,9 +151,14 @@ function filterBooks(
     const search = normalizeText(searchText);
     const favoritesOnly = Boolean(options.favoritesOnly);
     const favoriteKeys = options.favoriteKeys || new Set();
+    const myLoansOnly = Boolean(options.myLoansOnly);
+    const loanedBookIds = options.loanedBookIds || new Set();
 
     return books.filter(book => {
         if (favoritesOnly && !favoriteKeys.has(getBookKey(book))) {
+            return false;
+        }
+        if (myLoansOnly && !loanedBookIds.has(book.id)) {
             return false;
         }
 
