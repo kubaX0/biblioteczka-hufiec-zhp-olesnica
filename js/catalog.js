@@ -111,18 +111,15 @@ async function loadBooks() {
 
     if (sb) {
         try {
-            const { data, error } = await sb
-                .from("books_with_availability")
-                .select("*")
-                .order("title", { ascending: true });
+            const { data, error } = await sb.rpc("get_books_with_availability");
 
             if (!error && Array.isArray(data)) {
                 books = data;
                 return books;
             }
-            console.warn("Supabase books fallback:", error);
+            console.warn("Supabase RPC books fallback:", error);
         } catch (err) {
-            console.warn("Błąd Supabase przy ładowaniu książek:", err);
+            console.warn("Błąd Supabase RPC przy ładowaniu książek:", err);
         }
     }
 
