@@ -26,6 +26,19 @@ const methodologyOrder = [
     "nieharcerskie"
 ];
 
+function normalizeText(value) {
+    return String(value || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/\u0142/g, "l")
+        .trim();
+}
+
+function getBookKey(book) {
+    return `${normalizeText(book.title)}||${normalizeText(book.author)}||${Number(book.quantity) || 0}`;
+}
+
 function getBookMethodologies(book) {
     let methodologies = [];
 
@@ -72,7 +85,8 @@ async function loadBooks() {
             throw new Error("Nie udało się pobrać katalogu książek.");
         }
 
-        books = await response.json();
+        const rawBooks = await response.json();
+        books = Array.isArray(rawBooks) ? rawBooks : [];
         return books;
     } catch (error) {
         console.error("Błąd podczas ładowania katalogu:", error);
@@ -83,16 +97,23 @@ async function loadBooks() {
 function filterBooks(
     searchText = "",
     selectedMethodologies = [],
-    selectedCategories = []
+    selectedCategories = [],
+    options = {}
 ) {
-    const search = searchText.toLowerCase().trim();
+    const search = normalizeText(searchText);
+    const favoritesOnly = Boolean(options.favoritesOnly);
+    const favoriteKeys = options.favoriteKeys || new Set();
 
     return books.filter(book => {
-        const title = (book.title || "").toLowerCase();
-        const author = (book.author || "").toLowerCase();
+        if (favoritesOnly && !favoriteKeys.has(getBookKey(book))) {
+            return false;
+        }
+
+        const title = normalizeText(book.title);
+        const author = normalizeText(book.author);
 
         const matchesSearch =
-            title.includes(search) || author.includes(search);
+            !search || title.includes(search) || author.includes(search);
 
         const bookMethodologies = getBookMethodologies(book);
 
@@ -153,6 +174,13 @@ function sortBooks(bookList, sortOption = "title-asc") {
         case "methodology":
             sortedBooks.sort((a, b) =>
                 getMethodologyRank(a) - getMethodologyRank(b) ||
+                (a.title || "").localeCompare(b.title || "", "pl")
+            );
+            break;
+
+        case "quantity-desc":
+            sortedBooks.sort((a, b) =>
+                (Number(b.quantity) || 0) - (Number(a.quantity) || 0) ||
                 (a.title || "").localeCompare(b.title || "", "pl")
             );
             break;
