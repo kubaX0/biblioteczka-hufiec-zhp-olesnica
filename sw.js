@@ -1,8 +1,9 @@
-const CACHE_NAME = "biblioteczka-zhp-v4";
+const CACHE_NAME = "biblioteczka-zhp-v5";
 const ASSETS = [
   "./",
   "./index.html",
   "./css/style.css",
+  "./js/supabase-config.js",
   "./js/catalog.js",
   "./js/app.js",
   "./manifest.webmanifest",
