@@ -13,12 +13,17 @@ let favoriteKeys = loadFavorites();
 let deferredInstallPrompt = null;
 
 let currentUser = null;
+let currentUserName = "";
 let isAdminUser = false;
 let activeLoansByBookId = new Map();
 let myActiveLoans = [];
 let adminLoans = [];
 let isRegisterMode = false;
 let busyBookId = null;
+
+let coordinatorSearchQuery = "";
+let coordinatorMinDays = 0;
+let coordinatorSelectedBorrowerKey = "";
 
 const searchInput = document.getElementById("search-input");
 const clearSearchButton = document.getElementById("clear-search");
@@ -36,6 +41,7 @@ const activeFiltersCount = document.getElementById("active-filters-count");
 const favoritesOnlyButton = document.getElementById("favorites-only-button");
 const clearFavoritesButton = document.getElementById("clear-favorites-button");
 const myLoansButton = document.getElementById("my-loans-button");
+const openCoordinatorButton = document.getElementById("open-coordinator-button");
 const copyLinkButton = document.getElementById("copy-link-button");
 
 const authStatus = document.getElementById("auth-status");
@@ -45,6 +51,8 @@ const authDialog = document.getElementById("auth-dialog");
 const authForm = document.getElementById("auth-form");
 const authDialogTitle = document.getElementById("auth-dialog-title");
 const authDialogHint = document.getElementById("auth-dialog-hint");
+const authFullnameField = document.getElementById("auth-fullname-field");
+const authFullnameInput = document.getElementById("auth-fullname");
 const authEmailInput = document.getElementById("auth-email");
 const authPasswordInput = document.getElementById("auth-password");
 const authError = document.getElementById("auth-error");
@@ -52,7 +60,15 @@ const authSubmit = document.getElementById("auth-submit");
 const toggleAuthModeButton = document.getElementById("toggle-auth-mode");
 const closeAuthDialogButton = document.getElementById("close-auth-dialog");
 
-const resultsSection = document.querySelector(".results-section");
+const coordinatorDialog = document.getElementById("coordinator-dialog");
+const closeCoordinatorDialogButton = document.getElementById("close-coordinator-dialog");
+const exportLoansCsvButton = document.getElementById("export-loans-csv");
+const coordinatorSearchInput = document.getElementById("coordinator-search");
+const coordinatorDurationFilter = document.getElementById("coordinator-duration-filter");
+const coordinatorClearPersonButton = document.getElementById("coordinator-clear-person");
+const coordinatorBorrowersSummary = document.getElementById("coordinator-borrowers-summary");
+const coordinatorContent = document.getElementById("coordinator-content");
+
 const resultsCount = document.getElementById("results-count");
 const booksContainer = document.getElementById("books-container");
 const noResults = document.getElementById("no-results");
@@ -65,12 +81,6 @@ const showAllButton = document.getElementById("show-all-books");
 const catalogDateElement = document.getElementById("catalog-date");
 const scrollTopButton = document.getElementById("scroll-top-button");
 const installPwaButton = document.getElementById("install-pwa-button");
-
-const adminPanel = document.createElement("section");
-adminPanel.className = "filters-section";
-adminPanel.id = "admin-loans-panel";
-adminPanel.hidden = true;
-resultsSection?.parentNode?.insertBefore(adminPanel, resultsSection);
 
 const methodologyColors = {
     "kadra-zuchowa": ["#f8c409", "#f6a11a"],
@@ -131,24 +141,32 @@ function updateFavoritesButton() {
 
 function updateAuthUI() {
     if (currentUser) {
+        const label = currentUserName || currentUser.email;
         authStatus.textContent = isAdminUser
-            ? `Admin: ${currentUser.email}`
-            : `Zalogowano: ${currentUser.email}`;
+            ? `Admin: ${label}`
+            : `Zalogowano: ${label}`;
         openAuthButton.hidden = true;
         logoutButton.hidden = false;
         myLoansButton.hidden = false;
         myLoansButton.textContent = `Moje wypożyczenia (${activeLoansByBookId.size})`;
         myLoansButton.setAttribute("aria-pressed", String(myLoansOnly));
+        if (openCoordinatorButton) {
+            openCoordinatorButton.hidden = !isAdminUser;
+            openCoordinatorButton.textContent = `Panel koordynatora (${adminLoans.length})`;
+        }
     } else {
         authStatus.textContent = "Gość (tylko przeglądanie)";
         openAuthButton.hidden = false;
         logoutButton.hidden = true;
         myLoansButton.hidden = true;
+        if (openCoordinatorButton) openCoordinatorButton.hidden = true;
         myLoansOnly = false;
         isAdminUser = false;
+        currentUserName = "";
         myActiveLoans = [];
         adminLoans = [];
-        adminPanel.hidden = true;
+        coordinatorSelectedBorrowerKey = "";
+        closeCoordinatorModal();
     }
 }
 
@@ -159,13 +177,15 @@ function setAuthMode(register) {
 
     if (register) {
         authDialogTitle.textContent = "Rejestracja";
-        authDialogHint.textContent = "Załóż konto, aby wypożyczać książki z biblioteczki hufca.";
+        authDialogHint.textContent = "Podaj imię i nazwisko, aby w biblioteczce było wiadomo, kto wypożyczył książkę.";
+        if (authFullnameField) authFullnameField.hidden = false;
         authSubmit.textContent = "Utwórz konto";
         toggleAuthModeButton.textContent = "Mam już konto — zaloguj";
         authPasswordInput.setAttribute("autocomplete", "new-password");
     } else {
         authDialogTitle.textContent = "Logowanie";
         authDialogHint.textContent = "Zaloguj się, aby wypożyczać i oddawać książki.";
+        if (authFullnameField) authFullnameField.hidden = true;
         authSubmit.textContent = "Zaloguj się";
         toggleAuthModeButton.textContent = "Nie mam konta — zarejestruj";
         authPasswordInput.setAttribute("autocomplete", "current-password");
@@ -193,13 +213,58 @@ function closeAuthModal() {
     }
 }
 
+function openCoordinatorModal() {
+    if (!coordinatorDialog || !currentUser || !isAdminUser) return;
+    renderCoordinatorModal();
+    if (typeof coordinatorDialog.showModal === "function") {
+        coordinatorDialog.showModal();
+    } else {
+        coordinatorDialog.setAttribute("open", "");
+    }
+}
+
+function closeCoordinatorModal() {
+    if (!coordinatorDialog) return;
+    if (coordinatorDialog.open) {
+        if (typeof coordinatorDialog.close === "function") {
+            coordinatorDialog.close();
+        } else {
+            coordinatorDialog.removeAttribute("open");
+        }
+    }
+}
+
 function formatDaysLabel(days) {
     if (days <= 0) return "dzisiaj";
     if (days === 1) return "1 dzień";
     return `${days} dni`;
 }
 
+function getLoanBorrowerLabel(loan) {
+    return (loan.borrower_name || loan.borrower_email || loan.user_id || "").trim();
+}
+
+function matchesCoordinatorFilters(loan) {
+    const days = Number(loan.days_borrowed ?? 0);
+    if (coordinatorMinDays > 0 && days < coordinatorMinDays) return false;
+
+    if (coordinatorSelectedBorrowerKey && loan.user_id !== coordinatorSelectedBorrowerKey) {
+        return false;
+    }
+
+    const q = normalizeText(coordinatorSearchQuery);
+    if (!q) return true;
+
+    const haystack = normalizeText(
+        `${loan.book_title || ""} ${loan.borrower_name || ""} ${loan.borrower_email || ""}`
+    );
+    return haystack.includes(q);
+}
+
 function createLoanRow(loan, isOwn) {
+    const days = Number(loan.days_borrowed ?? 0);
+    const isOverdue = days >= 30;
+
     const row = document.createElement("div");
     row.style.display = "flex";
     row.style.flexWrap = "wrap";
@@ -207,17 +272,19 @@ function createLoanRow(loan, isOwn) {
     row.style.justifyContent = "space-between";
     row.style.gap = "10px";
     row.style.padding = "10px 12px";
-    row.style.border = "1px solid var(--border)";
+    row.style.border = isOverdue ? "1px solid #b42318" : "1px solid var(--border)";
     row.style.borderRadius = "8px";
-    row.style.background = "var(--white)";
+    row.style.background = isOverdue ? "#fef3f2" : "var(--white)";
 
     const info = document.createElement("span");
     const dateStr = loan.borrowed_at
         ? new Date(loan.borrowed_at).toLocaleDateString("pl-PL")
         : "";
-    const days = Number(loan.days_borrowed ?? 0);
-    const who = isOwn ? "Ty" : (loan.borrower_email || loan.user_id);
-    info.textContent = `${loan.book_title || `Książka #${loan.book_id}`} — ${who} · od ${dateStr} (${formatDaysLabel(days)})`;
+    const who = isOwn ? `Ty (${getLoanBorrowerLabel(loan)})` : getLoanBorrowerLabel(loan);
+    const emailHint = !isOwn && loan.borrower_email && loan.borrower_name
+        ? ` <${loan.borrower_email}>`
+        : "";
+    info.textContent = `${loan.book_title || `Książka #${loan.book_id}`} — ${who}${emailHint} · od ${dateStr} (${formatDaysLabel(days)})`;
 
     const btn = document.createElement("button");
     btn.type = "button";
@@ -229,65 +296,120 @@ function createLoanRow(loan, isOwn) {
     return row;
 }
 
-function renderAdminLoansPanel() {
-    if (!currentUser || !isAdminUser) {
-        adminPanel.hidden = true;
-        return;
+function renderCoordinatorModal() {
+    if (!coordinatorContent || !coordinatorBorrowersSummary || !currentUser || !isAdminUser) return;
+
+    const filtered = adminLoans.filter(matchesCoordinatorFilters);
+    const ownLoans = filtered.filter(l => l.user_id === currentUser.id);
+    const othersLoans = filtered.filter(l => l.user_id !== currentUser.id);
+
+    // Podsumowanie wypożyczających (kto ile ma książek)
+    const countsByUser = new Map();
+    adminLoans.forEach(loan => {
+        const key = loan.user_id;
+        const current = countsByUser.get(key) || {
+            userId: key,
+            label: loan.user_id === currentUser.id ? `Ty (${getLoanBorrowerLabel(loan)})` : getLoanBorrowerLabel(loan),
+            count: 0,
+            maxDays: 0
+        };
+        current.count += 1;
+        current.maxDays = Math.max(current.maxDays, Number(loan.days_borrowed ?? 0));
+        countsByUser.set(key, current);
+    });
+
+    coordinatorBorrowersSummary.innerHTML = "";
+    [...countsByUser.values()]
+        .sort((a, b) => b.count - a.count)
+        .forEach(person => {
+            const chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "secondary-action-button";
+            const active = coordinatorSelectedBorrowerKey === person.userId;
+            if (active) {
+                chip.style.outline = "2px solid #002777";
+            }
+            chip.textContent = `${person.label}: ${person.count}${person.maxDays >= 30 ? " (!)" : ""}`;
+            chip.addEventListener("click", () => {
+                coordinatorSelectedBorrowerKey = active ? "" : person.userId;
+                renderCoordinatorModal();
+            });
+            coordinatorBorrowersSummary.appendChild(chip);
+        });
+
+    if (coordinatorClearPersonButton) {
+        coordinatorClearPersonButton.hidden = !coordinatorSelectedBorrowerKey;
     }
 
-    adminPanel.hidden = !myLoansOnly && adminLoans.length === 0;
-    adminPanel.innerHTML = "";
+    coordinatorContent.innerHTML = "";
 
-    const heading = document.createElement("div");
-    heading.className = "section-heading";
-    const h2 = document.createElement("h2");
-    h2.textContent = "Wypożyczenia (panel koordynatora)";
-    const p = document.createElement("p");
-    p.textContent = "Najpierw Twoje wypożyczenia, niżej wypożyczenia pozostałych osób wraz z czasem trwania.";
-    heading.append(h2, p);
-    adminPanel.appendChild(heading);
-
-    const ownLoans = adminLoans.filter(l => l.user_id === currentUser.id);
-    const othersLoans = adminLoans.filter(l => l.user_id !== currentUser.id);
-
+    const ownSection = document.createElement("div");
     const ownTitle = document.createElement("h3");
     ownTitle.textContent = `Moje wypożyczenia (${ownLoans.length})`;
-    adminPanel.appendChild(ownTitle);
+    ownSection.appendChild(ownTitle);
 
     const ownList = document.createElement("div");
     ownList.style.display = "grid";
     ownList.style.gap = "8px";
     if (ownLoans.length === 0) {
         const emptyOwn = document.createElement("p");
-        emptyOwn.textContent = "Nie masz obecnie żadnych własnych wypożyczeń.";
+        emptyOwn.textContent = "Brak własnych wypożyczeń pasujących do filtrów.";
         ownList.appendChild(emptyOwn);
     } else {
         ownLoans.forEach(loan => ownList.appendChild(createLoanRow(loan, true)));
     }
-    adminPanel.appendChild(ownList);
+    ownSection.appendChild(ownList);
 
+    const othersSection = document.createElement("div");
     const othersTitle = document.createElement("h3");
     othersTitle.textContent = `Pozostałe wypożyczenia (${othersLoans.length})`;
-    othersTitle.style.marginTop = "16px";
-    adminPanel.appendChild(othersTitle);
+    othersSection.appendChild(othersTitle);
 
     const othersList = document.createElement("div");
     othersList.style.display = "grid";
     othersList.style.gap = "8px";
     if (othersLoans.length === 0) {
         const emptyOthers = document.createElement("p");
-        emptyOthers.textContent = "Brak wypożyczeń innych użytkowników.";
+        emptyOthers.textContent = "Brak wypożyczeń innych osób pasujących do filtrów.";
         othersList.appendChild(emptyOthers);
     } else {
         othersLoans.forEach(loan => othersList.appendChild(createLoanRow(loan, false)));
     }
-    adminPanel.appendChild(othersList);
+    othersSection.appendChild(othersList);
+
+    coordinatorContent.append(ownSection, othersSection);
+}
+
+function exportLoansCsv() {
+    const rows = adminLoans.filter(matchesCoordinatorFilters);
+    const header = ["Książka", "Osoba", "E-mail", "Data wypożyczenia", "Dni"];
+    const escapeCsv = (val) => `"${String(val ?? "").replaceAll('"', '""')}"`;
+
+    const lines = [
+        header.map(escapeCsv).join(";"),
+        ...rows.map(loan => [
+            loan.book_title || `Książka #${loan.book_id}`,
+            loan.borrower_name || "",
+            loan.borrower_email || "",
+            loan.borrowed_at ? new Date(loan.borrowed_at).toLocaleDateString("pl-PL") : "",
+            Number(loan.days_borrowed ?? 0)
+        ].map(escapeCsv).join(";"))
+    ];
+
+    const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `wypozyczenia-zhp-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
 }
 
 async function loadActiveLoans() {
     activeLoansByBookId.clear();
     myActiveLoans = [];
     isAdminUser = false;
+    currentUserName = "";
     adminLoans = [];
 
     if (!currentUser) {
@@ -303,11 +425,12 @@ async function loadActiveLoans() {
 
     const { data: profile } = await sb
         .from("profiles")
-        .select("role")
+        .select("role, full_name")
         .eq("user_id", currentUser.id)
         .maybeSingle();
 
     isAdminUser = profile?.role === "admin";
+    currentUserName = (profile?.full_name || currentUser.user_metadata?.full_name || "").trim();
 
     const { data, error } = await sb
         .from("loans")
@@ -330,7 +453,9 @@ async function loadActiveLoans() {
     }
 
     updateAuthUI();
-    renderAdminLoansPanel();
+    if (coordinatorDialog?.open) {
+        renderCoordinatorModal();
+    }
 }
 
 async function borrowBook(bookId) {
@@ -735,18 +860,42 @@ function resetFilters() {
     updateAuthUI();
     updateFilterSummary();
     updateCatalog();
-    renderAdminLoansPanel();
 }
 
 openAuthButton.addEventListener("click", () => openAuthModal(false));
 closeAuthDialogButton.addEventListener("click", closeAuthModal);
 toggleAuthModeButton.addEventListener("click", () => setAuthMode(!isRegisterMode));
 
+openCoordinatorButton?.addEventListener("click", openCoordinatorModal);
+closeCoordinatorDialogButton?.addEventListener("click", closeCoordinatorModal);
+exportLoansCsvButton?.addEventListener("click", exportLoansCsv);
+
+coordinatorSearchInput?.addEventListener("input", () => {
+    coordinatorSearchQuery = coordinatorSearchInput.value;
+    renderCoordinatorModal();
+});
+
+coordinatorDurationFilter?.addEventListener("change", () => {
+    coordinatorMinDays = Number(coordinatorDurationFilter.value) || 0;
+    renderCoordinatorModal();
+});
+
+coordinatorClearPersonButton?.addEventListener("click", () => {
+    coordinatorSelectedBorrowerKey = "";
+    renderCoordinatorModal();
+});
+
 authForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+    const fullName = (authFullnameInput?.value || "").trim();
     const email = authEmailInput.value.trim();
     const password = authPasswordInput.value;
 
+    if (isRegisterMode && fullName.length < 3) {
+        authError.textContent = "Podaj imię i nazwisko (min. 3 znaki).";
+        authError.hidden = false;
+        return;
+    }
     if (!email || !email.includes("@")) {
         authError.textContent = "Wpisz poprawny adres e-mail.";
         authError.hidden = false;
@@ -771,7 +920,11 @@ authForm.addEventListener("submit", async (event) => {
 
     try {
         const result = isRegisterMode
-            ? await sb.auth.signUp({ email, password })
+            ? await sb.auth.signUp({
+                email,
+                password,
+                options: { data: { full_name: fullName } }
+            })
             : await sb.auth.signInWithPassword({ email, password });
 
         if (result.error) {
@@ -824,7 +977,6 @@ favoritesOnlyButton.addEventListener("click", () => {
     updateAuthUI();
     updateFilterSummary();
     updateCatalog();
-    renderAdminLoansPanel();
 });
 
 clearFavoritesButton.addEventListener("click", () => {
@@ -845,7 +997,6 @@ myLoansButton.addEventListener("click", () => {
     updateAuthUI();
     updateFilterSummary();
     updateCatalog();
-    renderAdminLoansPanel();
 });
 
 copyLinkButton.addEventListener("click", async () => {
@@ -924,7 +1075,6 @@ async function initializeApp() {
     applyUrlQuery();
     updateFilterSummary();
     updateCatalog();
-    renderAdminLoansPanel();
 }
 
 initializeApp();
