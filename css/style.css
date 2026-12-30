@@ -35,6 +35,8 @@
 html {
     scroll-behavior: smooth;
     font-size: calc(16px * var(--a11y-scale));
+    max-width: 100%;
+    overflow-x: clip;
 }
 
 body {
@@ -44,6 +46,8 @@ body {
     background-size: 22px 22px;
     color: var(--ink);
     line-height: 1.6;
+    max-width: 100%;
+    overflow-x: clip;
 }
 
 button, input, select, textarea, summary, label, .filter-option, .book-tag {
@@ -73,6 +77,8 @@ button { cursor: pointer; }
 ========================================= */
 
 .header {
+    width: 100%;
+    overflow: hidden;
     background: linear-gradient(135deg, var(--primary-deep) 0%, var(--primary) 70%, #0d47a1 100%);
     color: var(--white);
     border-bottom: 4px solid var(--accent-gold);
@@ -149,6 +155,10 @@ button { cursor: pointer; }
     min-width: 0;
 }
 
+.header-text {
+    min-width: 0;
+}
+
 .header-logo {
     flex-shrink: 0;
     width: 76px;
@@ -186,6 +196,7 @@ button { cursor: pointer; }
     font-size: clamp(1.65rem, 3.2vw, 2.3rem);
     line-height: 1.12;
     letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
 }
 
 .header-description {
@@ -384,9 +395,16 @@ section { margin-bottom: 26px; }
 4. MODALE, KOORDYNATOR, A11Y, DARK, KONTRAST
 ========================================= */
 
+dialog::backdrop {
+    background: rgba(9, 17, 34, 0.62);
+    backdrop-filter: blur(2px);
+}
+
 .auth-dialog {
     margin: auto; padding: 22px; border: 1px solid var(--border-strong); border-radius: var(--radius);
-    background: var(--paper); color: var(--ink); max-width: 440px; width: calc(100% - 28px); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    background: var(--paper); color: var(--ink); max-width: 440px; width: calc(100% - 28px);
+    max-height: calc(100dvh - 28px); overflow-y: auto;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
 }
 .coordinator-dialog { max-width: 1000px; width: min(95vw, 1000px); }
 .confirm-dialog { max-width: 460px; }
@@ -456,7 +474,7 @@ section { margin-bottom: 26px; }
 .a11y-option { width: 100%; text-align: left; padding: 9px 12px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--white); color: var(--ink); font-weight: 700; }
 .a11y-option[aria-pressed="true"] { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-/* Tryb ciemny — czytelne powierzchnie i kontrasty */
+/* Tryb ciemny */
 body.theme-dark {
     --primary: #3b82f6;
     --primary-deep: #93c5fd;
@@ -490,7 +508,17 @@ body.theme-dark .book-badge-unavailable {
     color: #fecaca;
 }
 
-/* Wysoki kontrast — realne podbicie wszystkich kontrolek */
+body.theme-dark .coord-loan-row.is-overdue {
+    border-color: #f87171;
+    background: rgba(248, 113, 113, 0.14);
+}
+
+body.theme-dark .coord-badge-returned {
+    background: rgba(34, 197, 94, 0.2);
+    color: #86efac;
+}
+
+/* Wysoki kontrast */
 body.high-contrast {
     --paper: #ffffff;
     --paper-warm: #ffffff;
@@ -578,15 +606,62 @@ body.focus-rings :focus-visible {
 
 .scroll-top-button { position: fixed; right: 18px; bottom: 18px; z-index: 30; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--accent-gold); background: #001a52; color: #ffffff; font-size: 13px; font-weight: 700; }
 
+/* Mobile */
 @media (max-width: 768px) {
     .filters-container { grid-template-columns: 1fr; }
     .books-container { grid-template-columns: 1fr; }
     .coord-form-grid-3 { grid-template-columns: 1fr; }
     .coord-span-2 { grid-column: auto; }
-    .header-main { flex-direction: column; align-items: flex-start; }
-    .header-side, .coordinator-launch-btn { width: 100%; }
+
+    .header-topbar-inner {
+        padding: 8px 14px;
+    }
+
+    .header-main {
+        padding: 14px;
+        gap: 12px;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .header-brand {
+        flex: none;
+        width: 100%;
+        gap: 12px;
+    }
+
+    .header-logo {
+        width: 56px;
+        height: 56px;
+        padding: 6px;
+        border-radius: 16px;
+    }
+
+    .header-text h1 {
+        font-size: 1.45rem;
+    }
+
+    .header-description {
+        font-size: 12.5px;
+    }
+
+    .header-side,
+    .coordinator-launch-btn {
+        width: 100%;
+    }
+
     .footer-content { grid-template-columns: 1fr; text-align: center; }
     .footer-identifiers { justify-content: center; }
     .footer-creators { text-align: center; }
     .a11y-drawer { top: auto; bottom: 72px; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
 }
