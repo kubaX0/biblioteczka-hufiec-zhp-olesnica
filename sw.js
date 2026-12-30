@@ -1,4 +1,4 @@
-const CACHE_NAME = "biblioteczka-zhp-v14";
+const CACHE_NAME = "biblioteczka-zhp-v15";
 const ASSETS = [
   "./",
   "./index.html",
