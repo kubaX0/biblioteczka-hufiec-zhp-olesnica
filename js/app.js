@@ -5,6 +5,7 @@
 
 const BOOKS_PAGE_SIZE = 24;
 const FAVORITES_STORAGE_KEY = "biblioteczka_zhp_favorites_v1";
+const A11Y_STORAGE_KEY = "biblioteczka_zhp_a11y_v1";
 
 let visibleLimit = BOOKS_PAGE_SIZE;
 let favoritesOnly = false;
@@ -20,6 +21,7 @@ let activeLoansByBookId = new Map();
 let myActiveLoans = [];
 let adminLoans = [];
 let adminHistory = [];
+let adminReports = [];
 let borrowersByBookId = new Map();
 let catalogBooksCache = [];
 let isRegisterMode = false;
@@ -31,9 +33,20 @@ let coordinatorMinDays = 0;
 let coordinatorSelectedBorrowerKey = "";
 let historySearchQuery = "";
 let historyStatusFilter = "all";
+let reportsStatusFilter = "open";
 
 let pendingConfirmResolver = null;
 
+// Ułatwienia dostępu
+const defaultA11y = {
+    fontScale: 1,
+    darkMode: false,
+    highContrast: false,
+    focusRings: false
+};
+let a11ySettings = loadA11ySettings();
+
+// Elementy DOM — filtry i katalog
 const searchInput = document.getElementById("search-input");
 const clearSearchButton = document.getElementById("clear-search");
 
@@ -46,15 +59,18 @@ const categoryOptions = document.getElementById("category-options");
 const sortFilter = document.getElementById("sort-filter");
 const availableOnlyCheckbox = document.getElementById("available-only-checkbox");
 
+const filterMoreMenu = document.getElementById("filter-more-menu");
 const resetFiltersButton = document.getElementById("reset-filters");
 const activeFiltersCount = document.getElementById("active-filters-count");
 const favoritesOnlyButton = document.getElementById("favorites-only-button");
 const clearFavoritesButton = document.getElementById("clear-favorites-button");
 const myLoansButton = document.getElementById("my-loans-button");
 const returnAllMyLoansButton = document.getElementById("return-all-my-loans-button");
+const openReportButton = document.getElementById("open-report-button");
 const openCoordinatorButton = document.getElementById("open-coordinator-button");
 const copyLinkButton = document.getElementById("copy-link-button");
 
+// Auth
 const authStatus = document.getElementById("auth-status");
 const openAuthButton = document.getElementById("open-auth-button");
 const logoutButton = document.getElementById("logout-button");
@@ -71,18 +87,34 @@ const authSubmit = document.getElementById("auth-submit");
 const toggleAuthModeButton = document.getElementById("toggle-auth-mode");
 const closeAuthDialogButton = document.getElementById("close-auth-dialog");
 
+// Zgłoszenia
+const reportDialog = document.getElementById("report-dialog");
+const reportForm = document.getElementById("report-form");
+const reportBookSearch = document.getElementById("report-book-search");
+const reportBookSelect = document.getElementById("report-book-select");
+const reportTypeSelect = document.getElementById("report-type-select");
+const reportDescription = document.getElementById("report-description");
+const reportFeedback = document.getElementById("report-feedback");
+const closeReportDialogButton = document.getElementById("close-report-dialog");
+
+// Panel koordynatora
 const coordinatorDialog = document.getElementById("coordinator-dialog");
 const closeCoordinatorDialogButton = document.getElementById("close-coordinator-dialog");
 const exportLoansCsvButton = document.getElementById("export-loans-csv");
 const exportCatalogCsvButton = document.getElementById("export-catalog-csv");
 const coordinatorStatsElement = document.getElementById("coordinator-stats");
+const coordActivityFeed = document.getElementById("coord-activity-feed");
 const coordinatorSearchInput = document.getElementById("coordinator-search");
 const coordinatorDurationFilter = document.getElementById("coordinator-duration-filter");
+const coordinatorCopyOverdueListButton = document.getElementById("coordinator-copy-overdue-list");
 const coordinatorCopyReminderButton = document.getElementById("coordinator-copy-reminder");
+const coordinatorReturnPersonButton = document.getElementById("coordinator-return-person");
 const coordinatorClearPersonButton = document.getElementById("coordinator-clear-person");
+const coordinatorReturnAllButton = document.getElementById("coordinator-return-all");
 const coordinatorBorrowersSummary = document.getElementById("coordinator-borrowers-summary");
 const coordinatorContent = document.getElementById("coordinator-content");
 
+// Wpis "na kartkę"
 const manualLoanForm = document.getElementById("manual-loan-form");
 const manualLoanBookSearch = document.getElementById("manual-loan-book-search");
 const manualLoanBookIdInput = document.getElementById("manual-loan-book-id");
@@ -92,8 +124,10 @@ const manualLoanBorrowerInput = document.getElementById("manual-loan-borrower");
 const manualLoanNoteInput = document.getElementById("manual-loan-note");
 const manualLoanFeedback = document.getElementById("manual-loan-feedback");
 
+// Książki (dodaj / edytuj)
 const coordBookFilterInput = document.getElementById("coord-book-filter");
 const coordBookSelect = document.getElementById("coord-book-select");
+const coordBookLoansPreview = document.getElementById("coord-book-loans-preview");
 const coordBookForm = document.getElementById("coord-book-form");
 const coordBookTitleInput = document.getElementById("coord-book-title");
 const coordBookAuthorInput = document.getElementById("coord-book-author");
@@ -105,11 +139,16 @@ const coordBookFeedback = document.getElementById("coord-book-feedback");
 const coordBookSubmit = document.getElementById("coord-book-submit");
 const coordBookReset = document.getElementById("coord-book-reset");
 
+// Historia i zgłoszenia w panelu koordynatora
 const historySearchInput = document.getElementById("history-search");
 const historyStatusFilterSelect = document.getElementById("history-status-filter");
 const historyRefreshButton = document.getElementById("history-refresh-button");
 const coordHistoryList = document.getElementById("coord-history-list");
+const reportsStatusFilterSelect = document.getElementById("reports-status-filter");
+const reportsRefreshButton = document.getElementById("reports-refresh-button");
+const coordReportsList = document.getElementById("coord-reports-list");
 
+// Potwierdzenia i toasty
 const confirmDialog = document.getElementById("confirm-dialog");
 const confirmDialogTitle = document.getElementById("confirm-dialog-title");
 const confirmDialogMessage = document.getElementById("confirm-dialog-message");
@@ -117,6 +156,19 @@ const confirmDialogOk = document.getElementById("confirm-dialog-ok");
 const confirmDialogCancel = document.getElementById("confirm-dialog-cancel");
 const toastContainer = document.getElementById("toast-container");
 
+// Panel ułatwień dostępu
+const a11yToggle = document.getElementById("a11y-toggle");
+const a11yPanel = document.getElementById("a11y-panel");
+const a11yClose = document.getElementById("a11y-close");
+const a11yFontDec = document.getElementById("a11y-font-dec");
+const a11yFontInc = document.getElementById("a11y-font-inc");
+const a11yFontValue = document.getElementById("a11y-font-value");
+const a11yDarkToggle = document.getElementById("a11y-dark-toggle");
+const a11yContrastToggle = document.getElementById("a11y-contrast-toggle");
+const a11yFocusToggle = document.getElementById("a11y-focus-toggle");
+const a11yReset = document.getElementById("a11y-reset");
+
+// Wyniki i nawigacja
 const resultsCount = document.getElementById("results-count");
 const booksContainer = document.getElementById("books-container");
 const noResults = document.getElementById("no-results");
@@ -140,6 +192,52 @@ const methodologyColors = {
     "inne-harcerskie": ["#80539b", "#5d2f88"],
     "nieharcerskie": ["#c7833f", "#a3521f"]
 };
+
+// ==========================================
+// UŁATWIENIA DOSTĘPU
+// ==========================================
+
+function loadA11ySettings() {
+    try {
+        const raw = localStorage.getItem(A11Y_STORAGE_KEY);
+        return { ...defaultA11y, ...(raw ? JSON.parse(raw) : {}) };
+    } catch {
+        return { ...defaultA11y };
+    }
+}
+
+function saveA11ySettings() {
+    try {
+        localStorage.setItem(A11Y_STORAGE_KEY, JSON.stringify(a11ySettings));
+    } catch {}
+}
+
+function applyA11ySettings() {
+    const scale = Math.min(1.3, Math.max(0.85, Number(a11ySettings.fontScale) || 1));
+    a11ySettings.fontScale = scale;
+    document.documentElement.style.setProperty("--a11y-scale", String(scale));
+
+    document.body.classList.toggle("theme-dark", Boolean(a11ySettings.darkMode));
+    document.body.classList.toggle("high-contrast", Boolean(a11ySettings.highContrast));
+    document.body.classList.toggle("focus-rings", Boolean(a11ySettings.focusRings));
+
+    if (a11yFontValue) a11yFontValue.textContent = `${Math.round(scale * 100)}%`;
+    if (a11yDarkToggle) a11yDarkToggle.setAttribute("aria-pressed", String(Boolean(a11ySettings.darkMode)));
+    if (a11yContrastToggle) a11yContrastToggle.setAttribute("aria-pressed", String(Boolean(a11ySettings.highContrast)));
+    if (a11yFocusToggle) a11yFocusToggle.setAttribute("aria-pressed", String(Boolean(a11ySettings.focusRings)));
+}
+
+function setA11yDrawerOpen(open) {
+    if (!a11yPanel || !a11yToggle) return;
+    a11yPanel.hidden = !open;
+    a11yToggle.setAttribute("aria-expanded", String(open));
+    const arrow = a11yToggle.querySelector(".a11y-arrow");
+    if (arrow) arrow.textContent = open ? "›" : "‹";
+}
+
+// ==========================================
+// TOASTY I POTWIERDZENIA
+// ==========================================
 
 function showToast(message, type = "info") {
     if (!toastContainer) return;
@@ -190,6 +288,10 @@ confirmDialog?.addEventListener("cancel", (event) => {
         pendingConfirmResolver = null;
     }
 });
+
+// ==========================================
+// POMOCNICZE
+// ==========================================
 
 function hasSupabaseConfig() {
     return Boolean(
@@ -274,11 +376,16 @@ function updateAuthUI() {
         myActiveLoans = [];
         adminLoans = [];
         adminHistory = [];
+        adminReports = [];
         borrowersByBookId.clear();
         coordinatorSelectedBorrowerKey = "";
         closeCoordinatorModal();
     }
 }
+
+// ==========================================
+// AUTH MODAL
+// ==========================================
 
 function setAuthMode(register) {
     isRegisterMode = register;
@@ -323,6 +430,67 @@ function closeAuthModal() {
     }
 }
 
+// ==========================================
+// MODAL ZGŁOSZEŃ
+// ==========================================
+
+function populateReportBookSelect(preselectedBookId = null) {
+    if (!reportBookSelect) return;
+    const query = normalizeText(reportBookSearch?.value || "");
+
+    const filtered = catalogBooksCache
+        .filter(b => b.id !== undefined && b.id !== null)
+        .filter(b => {
+            if (!query) return true;
+            return normalizeText(`${b.title || ""} ${b.author || ""}`).includes(query);
+        })
+        .sort((a, b) => String(a.title || "").localeCompare(String(b.title || ""), "pl"));
+
+    reportBookSelect.innerHTML = "";
+    filtered.slice(0, 120).forEach(book => {
+        const opt = document.createElement("option");
+        opt.value = String(book.id);
+        opt.textContent = book.author ? `${book.title} — ${book.author}` : book.title;
+        reportBookSelect.appendChild(opt);
+    });
+
+    if (preselectedBookId && [...reportBookSelect.options].some(o => o.value === String(preselectedBookId))) {
+        reportBookSelect.value = String(preselectedBookId);
+    }
+}
+
+function openReportModal(preselectedBookId = null) {
+    if (!reportDialog) return;
+    if (!currentUser) {
+        showToast("Zaloguj się, aby wysłać zgłoszenie.", "error");
+        openAuthModal(false);
+        return;
+    }
+    if (reportBookSearch) reportBookSearch.value = "";
+    if (reportDescription) reportDescription.value = "";
+    if (reportFeedback) reportFeedback.textContent = "";
+    populateReportBookSelect(preselectedBookId);
+
+    if (typeof reportDialog.showModal === "function") {
+        reportDialog.showModal();
+    } else {
+        reportDialog.setAttribute("open", "");
+    }
+}
+
+function closeReportModal() {
+    if (!reportDialog) return;
+    if (reportDialog.open && typeof reportDialog.close === "function") {
+        reportDialog.close();
+    } else {
+        reportDialog.removeAttribute("open");
+    }
+}
+
+// ==========================================
+// PANEL KOORDYNATORA
+// ==========================================
+
 function setCoordinatorTab(tabName) {
     document.querySelectorAll(".coord-tab").forEach(btn => {
         btn.classList.toggle("is-active", btn.dataset.coordTab === tabName);
@@ -334,18 +502,20 @@ function setCoordinatorTab(tabName) {
     if (tabName === "books") {
         populateCoordinatorBookSelect();
         renderBookFormCheckboxes();
+        updateCoordBookLoansPreview(coordBookSelect?.value || "");
     }
-    if (tabName === "history") {
-        loadAdminHistory();
-    }
+    if (tabName === "history") loadAdminHistory();
+    if (tabName === "reports") loadAdminReports();
 }
 
 function openCoordinatorModal() {
     if (!coordinatorDialog || !currentUser || !isAdminUser) return;
     renderCoordinatorStats();
+    renderActivityFeed();
     renderManualLoanBookResults();
     populateCoordinatorBookSelect();
     renderBookFormCheckboxes();
+    updateCoordBookLoansPreview(coordBookSelect?.value || "");
     renderCoordinatorModal();
     if (typeof coordinatorDialog.showModal === "function") {
         coordinatorDialog.showModal();
@@ -397,12 +567,14 @@ function renderCoordinatorStats() {
     const totalActive = adminLoans.length;
     const manualCount = adminLoans.filter(l => l.is_manual).length;
     const overdueCount = adminLoans.filter(l => Number(l.days_borrowed ?? 0) >= 30).length;
+    const openReportsCount = adminReports.filter(r => r.status !== "resolved").length;
 
     coordinatorStatsElement.innerHTML = "";
     const cards = [
         { label: "Aktywne wypożyczenia", value: totalActive, alert: false },
         { label: "Wpisy „na kartkę”", value: manualCount, alert: false },
-        { label: "30+ dni (przeterminowane)", value: overdueCount, alert: overdueCount > 0 }
+        { label: "30+ dni (przeterminowane)", value: overdueCount, alert: overdueCount > 0 },
+        { label: "Otwarte zgłoszenia", value: openReportsCount, alert: openReportsCount > 0 }
     ];
 
     cards.forEach(c => {
@@ -416,6 +588,25 @@ function renderCoordinatorStats() {
         val.textContent = String(c.value);
         card.append(label, val);
         coordinatorStatsElement.appendChild(card);
+    });
+}
+
+function renderActivityFeed() {
+    if (!coordActivityFeed) return;
+    coordActivityFeed.innerHTML = "";
+
+    const recent = [...adminLoans]
+        .sort((a, b) => new Date(b.borrowed_at || 0) - new Date(a.borrowed_at || 0))
+        .slice(0, 4);
+
+    if (recent.length === 0) return;
+
+    recent.forEach(item => {
+        const pill = document.createElement("span");
+        pill.className = "coord-activity-pill";
+        const dateStr = item.borrowed_at ? new Date(item.borrowed_at).toLocaleDateString("pl-PL") : "";
+        pill.textContent = `Ostatnio: ${getLoanBorrowerLabel(item)} → ${item.book_title || `#${item.book_id}`} (${dateStr})`;
+        coordActivityFeed.appendChild(pill);
     });
 }
 
@@ -476,6 +667,7 @@ function renderCoordinatorModal() {
     if (!coordinatorContent || !coordinatorBorrowersSummary || !currentUser || !isAdminUser) return;
 
     renderCoordinatorStats();
+    renderActivityFeed();
 
     const filtered = adminLoans.filter(matchesCoordinatorFilters);
     const ownLoans = filtered.filter(l => l.user_id && l.user_id === currentUser.id);
@@ -514,12 +706,10 @@ function renderCoordinatorModal() {
             coordinatorBorrowersSummary.appendChild(chip);
         });
 
-    if (coordinatorClearPersonButton) {
-        coordinatorClearPersonButton.hidden = !coordinatorSelectedBorrowerKey;
-    }
-    if (coordinatorCopyReminderButton) {
-        coordinatorCopyReminderButton.hidden = !coordinatorSelectedBorrowerKey;
-    }
+    if (coordinatorClearPersonButton) coordinatorClearPersonButton.hidden = !coordinatorSelectedBorrowerKey;
+    if (coordinatorCopyReminderButton) coordinatorCopyReminderButton.hidden = !coordinatorSelectedBorrowerKey;
+    if (coordinatorReturnPersonButton) coordinatorReturnPersonButton.hidden = !coordinatorSelectedBorrowerKey;
+    if (coordinatorReturnAllButton) coordinatorReturnAllButton.disabled = adminLoans.length === 0;
 
     coordinatorContent.innerHTML = "";
 
@@ -558,6 +748,64 @@ function renderCoordinatorModal() {
     othersSection.appendChild(othersList);
 
     coordinatorContent.append(ownSection, othersSection);
+}
+
+async function adminReturnSelectedPerson() {
+    if (!coordinatorSelectedBorrowerKey || !isAdminUser) return;
+    const sb = getSupabase();
+    if (!sb) return;
+
+    const targetLoans = adminLoans.filter(l => getBorrowerKey(l) === coordinatorSelectedBorrowerKey);
+    if (targetLoans.length === 0) return;
+
+    const personName = getLoanBorrowerLabel(targetLoans[0]);
+    const ok = await askConfirm(
+        "Zbiorczy zwrot osoby",
+        `Oznaczyć zwrot wszystkich aktywnych wypożyczeń (${targetLoans.length}) dla: ${personName}?`
+    );
+    if (!ok) return;
+
+    const ids = targetLoans.map(l => l.loan_id);
+    const { error } = await sb
+        .from("loans")
+        .update({ returned_at: new Date().toISOString() })
+        .in("id", ids);
+
+    if (error) {
+        showToast("Nie udało się zwrócić książek tej osoby.", "error");
+        return;
+    }
+
+    coordinatorSelectedBorrowerKey = "";
+    showToast(`Zwrócono ${ids.length} wypożyczeń (${personName}).`, "success");
+    await refreshAllData();
+}
+
+async function adminReturnAllLoans() {
+    if (!isAdminUser || adminLoans.length === 0) return;
+    const sb = getSupabase();
+    if (!sb) return;
+
+    const ok = await askConfirm(
+        "Zwrot WSZYSTKICH wypożyczeń",
+        `Czy na pewno chcesz oznaczyć zwrot wszystkich ${adminLoans.length} aktywnych wypożyczeń u wszystkich osób?`
+    );
+    if (!ok) return;
+
+    const ids = adminLoans.map(l => l.loan_id);
+    const { error } = await sb
+        .from("loans")
+        .update({ returned_at: new Date().toISOString() })
+        .in("id", ids);
+
+    if (error) {
+        showToast("Nie udało się zwrócić wszystkich wypożyczeń.", "error");
+        return;
+    }
+
+    coordinatorSelectedBorrowerKey = "";
+    showToast(`Zwrócono ${ids.length} wypożyczeń.`, "success");
+    await refreshAllData();
 }
 
 async function loadAdminHistory() {
@@ -625,6 +873,96 @@ function renderAdminHistory() {
 
         row.append(left, right);
         coordHistoryList.appendChild(row);
+    });
+}
+
+async function loadAdminReports() {
+    if (!coordReportsList || !isAdminUser) return;
+    const sb = getSupabase();
+    if (!sb) return;
+
+    coordReportsList.innerHTML = `<p class="auth-hint">Ładowanie zgłoszeń...</p>`;
+    const { data, error } = await sb
+        .from("book_reports")
+        .select("id, book_id, report_type, description, status, created_at, books(title)")
+        .order("created_at", { ascending: false })
+        .limit(200);
+
+    if (error) {
+        coordReportsList.innerHTML = `<p class="auth-hint">Brak tabeli zgłoszeń lub brak uprawnień (sprawdź SQL w Supabase).</p>`;
+        return;
+    }
+
+    adminReports = Array.isArray(data) ? data : [];
+    renderCoordinatorStats();
+    renderAdminReports();
+}
+
+function renderAdminReports() {
+    if (!coordReportsList) return;
+    coordReportsList.innerHTML = "";
+
+    const visibleReports = adminReports.filter(rep => {
+        if (reportsStatusFilter === "open") return rep.status !== "resolved";
+        if (reportsStatusFilter === "resolved") return rep.status === "resolved";
+        return true;
+    });
+
+    if (visibleReports.length === 0) {
+        const p = document.createElement("p");
+        p.className = "auth-hint";
+        p.textContent = "Brak zgłoszeń dla wybranego filtra.";
+        coordReportsList.appendChild(p);
+        return;
+    }
+
+    const typeLabels = {
+        damage: "Uszkodzenie",
+        missing: "Brak na półce",
+        lost: "Zgubienie",
+        other: "Uwaga"
+    };
+
+    visibleReports.forEach(rep => {
+        const row = document.createElement("div");
+        row.className = "coord-history-row";
+
+        const info = document.createElement("div");
+        const title = rep.books?.title || `Książka #${rep.book_id}`;
+        const dateStr = rep.created_at ? new Date(rep.created_at).toLocaleDateString("pl-PL") : "";
+        info.textContent = `[${typeLabels[rep.report_type] || rep.report_type}] ${title} — ${rep.description} (${dateStr})`;
+
+        const actions = document.createElement("div");
+        const statusBadge = document.createElement("span");
+        statusBadge.className = `coord-badge${rep.status === "resolved" ? " coord-badge-returned" : ""}`;
+        statusBadge.textContent = rep.status === "resolved" ? "rozwiązane" : "otwarte";
+        actions.appendChild(statusBadge);
+
+        if (rep.status !== "resolved") {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "loan-button loan-button-return";
+            btn.style.marginLeft = "8px";
+            btn.textContent = "Oznacz jako rozwiązane";
+            btn.addEventListener("click", async () => {
+                const sb = getSupabase();
+                if (!sb) return;
+                const { error } = await sb
+                    .from("book_reports")
+                    .update({ status: "resolved" })
+                    .eq("id", rep.id);
+                if (error) {
+                    showToast("Nie udało się zaktualizować zgłoszenia.", "error");
+                    return;
+                }
+                showToast("Zgłoszenie oznaczone jako rozwiązane.", "success");
+                await loadAdminReports();
+            });
+            actions.appendChild(btn);
+        }
+
+        row.append(info, actions);
+        coordReportsList.appendChild(row);
     });
 }
 
@@ -748,6 +1086,27 @@ function populateCoordinatorBookSelect() {
     }
 }
 
+function updateCoordBookLoansPreview(bookId) {
+    if (!coordBookLoansPreview) return;
+    if (!bookId) {
+        coordBookLoansPreview.textContent = "Tryb dodawania nowej pozycji do katalogu.";
+        return;
+    }
+    const book = catalogBooksCache.find(b => String(b.id) === String(bookId));
+    const loans = adminLoans.filter(l => String(l.book_id) === String(bookId));
+    if (!book) {
+        coordBookLoansPreview.textContent = "";
+        return;
+    }
+    const avail = getBookAvailableQuantity(book);
+    if (loans.length === 0) {
+        coordBookLoansPreview.textContent = `Dostępne: ${avail}/${book.quantity} · Brak aktywnych wypożyczeń.`;
+    } else {
+        const names = loans.map(l => `${getLoanBorrowerLabel(l)} (${formatDaysLabel(Number(l.days_borrowed ?? 0))})`).join(", ");
+        coordBookLoansPreview.textContent = `Dostępne: ${avail}/${book.quantity} · Wypożyczone przez: ${names}`;
+    }
+}
+
 function fillBookFormFromId(bookId) {
     if (!bookId) {
         coordBookTitleInput.value = "";
@@ -756,6 +1115,7 @@ function fillBookFormFromId(bookId) {
         coordBookCategoriesCustomInput.value = "";
         renderBookFormCheckboxes([], []);
         coordBookSubmit.textContent = "Dodaj książkę";
+        updateCoordBookLoansPreview("");
         return;
     }
     const book = catalogBooksCache.find(b => String(b.id) === String(bookId));
@@ -767,6 +1127,7 @@ function fillBookFormFromId(bookId) {
     coordBookCategoriesCustomInput.value = "";
     renderBookFormCheckboxes(getBookMethodologies(book), getBookCategories(book));
     coordBookSubmit.textContent = "Zapisz zmiany w książce";
+    updateCoordBookLoansPreview(bookId);
 }
 
 function downloadCsv(filename, header, rows) {
@@ -838,6 +1199,10 @@ async function copyBorrowerReminder() {
     }
 }
 
+// ==========================================
+// DANE I OPERACJE SUPABASE
+// ==========================================
+
 async function loadActiveLoans() {
     activeLoansByBookId.clear();
     myActiveLoans = [];
@@ -890,6 +1255,7 @@ async function loadActiveLoans() {
     updateAuthUI();
     if (coordinatorDialog?.open) {
         renderManualLoanBookResults();
+        updateCoordBookLoansPreview(coordBookSelect?.value || "");
         renderCoordinatorModal();
     }
 }
@@ -901,6 +1267,7 @@ async function refreshAllData() {
     await loadActiveLoans();
     renderManualLoanBookResults();
     populateCoordinatorBookSelect();
+    updateCoordBookLoansPreview(coordBookSelect?.value || "");
     updateFilterSummary();
     updateCatalog();
 }
@@ -986,6 +1353,10 @@ async function returnAllMyLoans() {
     showToast(`Zwrócono ${count} wypożyczeń.`, "success");
     await refreshAllData();
 }
+
+// ==========================================
+// FILTRY I RENDEROWANIE KATALOGU
+// ==========================================
 
 function createFilterCheckbox(value, label, container, prefix) {
     const wrapper = document.createElement("label");
@@ -1270,7 +1641,6 @@ function renderBooks(bookList) {
 
         card.appendChild(meta);
 
-        // Podgląd kto ma ten tytuł (tylko dla admina, gdy brak wolnych egzemplarzy)
         if (isAdminUser && isUnavailable && book.id) {
             const borrowers = borrowersByBookId.get(book.id) || [];
             if (borrowers.length > 0) {
@@ -1369,11 +1739,86 @@ function resetFilters() {
     sortFilter.value = "title-asc";
     methodologyFilter.open = false;
     categoryFilter.open = false;
+    if (filterMoreMenu) filterMoreMenu.open = false;
     updateFavoritesButton();
     updateAuthUI();
     updateFilterSummary();
     updateCatalog();
 }
+
+// ==========================================
+// LISTENERY ZDARZEŃ
+// ==========================================
+
+a11yToggle?.addEventListener("click", () => setA11yDrawerOpen(a11yPanel.hidden));
+a11yClose?.addEventListener("click", () => setA11yDrawerOpen(false));
+a11yFontDec?.addEventListener("click", () => {
+    a11ySettings.fontScale = Number((a11ySettings.fontScale - 0.05).toFixed(2));
+    saveA11ySettings();
+    applyA11ySettings();
+});
+a11yFontInc?.addEventListener("click", () => {
+    a11ySettings.fontScale = Number((a11ySettings.fontScale + 0.05).toFixed(2));
+    saveA11ySettings();
+    applyA11ySettings();
+});
+a11yDarkToggle?.addEventListener("click", () => {
+    a11ySettings.darkMode = !a11ySettings.darkMode;
+    saveA11ySettings();
+    applyA11ySettings();
+});
+a11yContrastToggle?.addEventListener("click", () => {
+    a11ySettings.highContrast = !a11ySettings.highContrast;
+    saveA11ySettings();
+    applyA11ySettings();
+});
+a11yFocusToggle?.addEventListener("click", () => {
+    a11ySettings.focusRings = !a11ySettings.focusRings;
+    saveA11ySettings();
+    applyA11ySettings();
+});
+a11yReset?.addEventListener("click", () => {
+    a11ySettings = { ...defaultA11y };
+    saveA11ySettings();
+    applyA11ySettings();
+});
+
+openReportButton?.addEventListener("click", () => {
+    if (filterMoreMenu) filterMoreMenu.open = false;
+    openReportModal(null);
+});
+closeReportDialogButton?.addEventListener("click", closeReportModal);
+reportBookSearch?.addEventListener("input", () => populateReportBookSelect(reportBookSelect.value));
+
+reportForm?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const sb = getSupabase();
+    if (!sb || !currentUser) return;
+
+    const bookId = Number(reportBookSelect.value);
+    const reportType = reportTypeSelect.value;
+    const description = (reportDescription.value || "").trim();
+    if (!bookId || !description) return;
+
+    reportFeedback.textContent = "Wysyłanie...";
+    const { error } = await sb.from("book_reports").insert({
+        book_id: bookId,
+        user_id: currentUser.id,
+        report_type: reportType,
+        description
+    });
+
+    if (error) {
+        reportFeedback.textContent = error.message || "Nie udało się wysłać zgłoszenia.";
+        showToast("Błąd wysyłania zgłoszenia.", "error");
+        return;
+    }
+
+    reportFeedback.textContent = "Zgłoszenie zostało wysłane.";
+    showToast("Dziękujemy za zgłoszenie.", "success");
+    reportDescription.value = "";
+    setTimeout(() => closeReportModal(), 700);
+});
 
 openAuthButton.addEventListener("click", () => openAuthModal(false));
 closeAuthDialogButton.addEventListener("click", closeAuthModal);
@@ -1384,7 +1829,26 @@ closeCoordinatorDialogButton?.addEventListener("click", closeCoordinatorModal);
 exportLoansCsvButton?.addEventListener("click", exportLoansCsv);
 exportCatalogCsvButton?.addEventListener("click", exportCatalogCsv);
 coordinatorCopyReminderButton?.addEventListener("click", copyBorrowerReminder);
+coordinatorReturnPersonButton?.addEventListener("click", adminReturnSelectedPerson);
+coordinatorReturnAllButton?.addEventListener("click", adminReturnAllLoans);
 returnAllMyLoansButton?.addEventListener("click", returnAllMyLoans);
+
+coordinatorCopyOverdueListButton?.addEventListener("click", async () => {
+    const overdue = adminLoans.filter(l => Number(l.days_borrowed ?? 0) >= 30);
+    if (overdue.length === 0) {
+        showToast("Brak wypożyczeń 30+ dni.");
+        return;
+    }
+    const text = overdue
+        .map(l => `- ${getLoanBorrowerLabel(l)}: ${l.book_title || `#${l.book_id}`} (${formatDaysLabel(Number(l.days_borrowed ?? 0))})`)
+        .join("\n");
+    try {
+        await navigator.clipboard.writeText(`Wypożyczenia 30+ dni:\n${text}`);
+        showToast(`Skopiowano ${overdue.length} pozycji 30+ dni.`, "success");
+    } catch {
+        showToast("Nie udało się skopiować listy.", "error");
+    }
+});
 
 document.querySelectorAll(".coord-tab").forEach(tab => {
     tab.addEventListener("click", () => setCoordinatorTab(tab.dataset.coordTab));
@@ -1416,6 +1880,13 @@ historyStatusFilterSelect?.addEventListener("change", () => {
 });
 
 historyRefreshButton?.addEventListener("click", loadAdminHistory);
+
+reportsStatusFilterSelect?.addEventListener("change", () => {
+    reportsStatusFilter = reportsStatusFilterSelect.value;
+    renderAdminReports();
+});
+
+reportsRefreshButton?.addEventListener("click", loadAdminReports);
 
 manualLoanBookSearch?.addEventListener("input", renderManualLoanBookResults);
 
@@ -1616,13 +2087,28 @@ logoutButton.addEventListener("click", async () => {
 document.addEventListener("pointerdown", (event) => {
     if (!methodologyFilter.contains(event.target)) methodologyFilter.open = false;
     if (!categoryFilter.contains(event.target)) categoryFilter.open = false;
+    if (filterMoreMenu && !filterMoreMenu.contains(event.target)) filterMoreMenu.open = false;
+    if (a11yPanel && !a11yPanel.hidden && !event.target.closest("#a11y-drawer")) {
+        setA11yDrawerOpen(false);
+    }
 });
 
 document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
         methodologyFilter.open = false;
         categoryFilter.open = false;
+        if (filterMoreMenu) filterMoreMenu.open = false;
+        setA11yDrawerOpen(false);
+        if (confirmDialog?.open) {
+            confirmDialog.close();
+            if (pendingConfirmResolver) {
+                pendingConfirmResolver(false);
+                pendingConfirmResolver = null;
+            }
+            return;
+        }
         closeCoordinatorModal();
+        closeReportModal();
         closeAuthModal();
     }
 });
@@ -1653,6 +2139,7 @@ clearFavoritesButton.addEventListener("click", () => {
     favoritesOnly = false;
     visibleLimit = BOOKS_PAGE_SIZE;
     saveFavorites();
+    if (filterMoreMenu) filterMoreMenu.open = false;
     updateFavoritesButton();
     updateFilterSummary();
     updateCatalog();
@@ -1670,6 +2157,7 @@ myLoansButton.addEventListener("click", () => {
 
 copyLinkButton.addEventListener("click", async () => {
     syncUrlQuery();
+    if (filterMoreMenu) filterMoreMenu.open = false;
     try {
         await navigator.clipboard.writeText(window.location.href);
         showToast("Skopiowano link do filtrów.", "success");
@@ -1706,6 +2194,7 @@ window.addEventListener("appinstalled", () => {
 });
 
 async function initializeApp() {
+    applyA11ySettings();
     setCatalogDate();
     updateFavoritesButton();
 
