@@ -37,7 +37,6 @@ let reportsStatusFilter = "open";
 
 let pendingConfirmResolver = null;
 
-// Ułatwienia dostępu
 const defaultA11y = {
     fontScale: 1,
     darkMode: false,
@@ -46,19 +45,15 @@ const defaultA11y = {
 };
 let a11ySettings = loadA11ySettings();
 
-// Elementy DOM — filtry i katalog
+// Elementy DOM
 const searchInput = document.getElementById("search-input");
 const clearSearchButton = document.getElementById("clear-search");
-
 const methodologyFilter = document.getElementById("methodology-filter");
 const methodologyOptions = document.getElementById("methodology-options");
-
 const categoryFilter = document.getElementById("category-filter");
 const categoryOptions = document.getElementById("category-options");
-
 const sortFilter = document.getElementById("sort-filter");
 const availableOnlyCheckbox = document.getElementById("available-only-checkbox");
-
 const filterMoreMenu = document.getElementById("filter-more-menu");
 const resetFiltersButton = document.getElementById("reset-filters");
 const activeFiltersCount = document.getElementById("active-filters-count");
@@ -97,7 +92,7 @@ const reportDescription = document.getElementById("report-description");
 const reportFeedback = document.getElementById("report-feedback");
 const closeReportDialogButton = document.getElementById("close-report-dialog");
 
-// Panel koordynatora
+// Koordynator
 const coordinatorDialog = document.getElementById("coordinator-dialog");
 const closeCoordinatorDialogButton = document.getElementById("close-coordinator-dialog");
 const exportLoansCsvButton = document.getElementById("export-loans-csv");
@@ -114,7 +109,6 @@ const coordinatorReturnAllButton = document.getElementById("coordinator-return-a
 const coordinatorBorrowersSummary = document.getElementById("coordinator-borrowers-summary");
 const coordinatorContent = document.getElementById("coordinator-content");
 
-// Wpis "na kartkę"
 const manualLoanForm = document.getElementById("manual-loan-form");
 const manualLoanBookSearch = document.getElementById("manual-loan-book-search");
 const manualLoanBookIdInput = document.getElementById("manual-loan-book-id");
@@ -124,7 +118,6 @@ const manualLoanBorrowerInput = document.getElementById("manual-loan-borrower");
 const manualLoanNoteInput = document.getElementById("manual-loan-note");
 const manualLoanFeedback = document.getElementById("manual-loan-feedback");
 
-// Książki (dodaj / edytuj)
 const coordBookFilterInput = document.getElementById("coord-book-filter");
 const coordBookSelect = document.getElementById("coord-book-select");
 const coordBookLoansPreview = document.getElementById("coord-book-loans-preview");
@@ -139,7 +132,6 @@ const coordBookFeedback = document.getElementById("coord-book-feedback");
 const coordBookSubmit = document.getElementById("coord-book-submit");
 const coordBookReset = document.getElementById("coord-book-reset");
 
-// Historia i zgłoszenia w panelu koordynatora
 const historySearchInput = document.getElementById("history-search");
 const historyStatusFilterSelect = document.getElementById("history-status-filter");
 const historyRefreshButton = document.getElementById("history-refresh-button");
@@ -148,7 +140,6 @@ const reportsStatusFilterSelect = document.getElementById("reports-status-filter
 const reportsRefreshButton = document.getElementById("reports-refresh-button");
 const coordReportsList = document.getElementById("coord-reports-list");
 
-// Potwierdzenia i toasty
 const confirmDialog = document.getElementById("confirm-dialog");
 const confirmDialogTitle = document.getElementById("confirm-dialog-title");
 const confirmDialogMessage = document.getElementById("confirm-dialog-message");
@@ -156,7 +147,6 @@ const confirmDialogOk = document.getElementById("confirm-dialog-ok");
 const confirmDialogCancel = document.getElementById("confirm-dialog-cancel");
 const toastContainer = document.getElementById("toast-container");
 
-// Panel ułatwień dostępu
 const a11yToggle = document.getElementById("a11y-toggle");
 const a11yPanel = document.getElementById("a11y-panel");
 const a11yClose = document.getElementById("a11y-close");
@@ -168,16 +158,13 @@ const a11yContrastToggle = document.getElementById("a11y-contrast-toggle");
 const a11yFocusToggle = document.getElementById("a11y-focus-toggle");
 const a11yReset = document.getElementById("a11y-reset");
 
-// Wyniki i nawigacja
 const resultsCount = document.getElementById("results-count");
 const booksContainer = document.getElementById("books-container");
 const noResults = document.getElementById("no-results");
-
 const paginationControls = document.getElementById("pagination-controls");
 const paginationInfo = document.getElementById("pagination-info");
 const loadMoreButton = document.getElementById("load-more-books");
 const showAllButton = document.getElementById("show-all-books");
-
 const catalogDateElement = document.getElementById("catalog-date");
 const scrollTopButton = document.getElementById("scroll-top-button");
 const installPwaButton = document.getElementById("install-pwa-button");
@@ -241,14 +228,14 @@ function setA11yDrawerOpen(open) {
 
 function showToast(message, type = "info") {
     if (!toastContainer) return;
+    while (toastContainer.children.length >= 4) {
+        toastContainer.firstElementChild.remove();
+    }
     const toast = document.createElement("div");
     toast.className = `toast-item${type === "success" ? " is-success" : type === "error" ? " is-error" : ""}`;
     toast.textContent = message;
     toastContainer.appendChild(toast);
-
-    setTimeout(() => {
-        toast.remove();
-    }, 3200);
+    setTimeout(() => toast.remove(), 3200);
 }
 
 function askConfirm(title, message) {
@@ -257,7 +244,6 @@ function askConfirm(title, message) {
     }
     confirmDialogTitle.textContent = title;
     confirmDialogMessage.textContent = message;
-
     return new Promise(resolve => {
         pendingConfirmResolver = resolve;
         confirmDialog.showModal();
@@ -266,27 +252,19 @@ function askConfirm(title, message) {
 
 confirmDialogOk?.addEventListener("click", () => {
     confirmDialog.close();
-    if (pendingConfirmResolver) {
-        pendingConfirmResolver(true);
-        pendingConfirmResolver = null;
-    }
+    pendingConfirmResolver?.(true);
+    pendingConfirmResolver = null;
 });
-
 confirmDialogCancel?.addEventListener("click", () => {
     confirmDialog.close();
-    if (pendingConfirmResolver) {
-        pendingConfirmResolver(false);
-        pendingConfirmResolver = null;
-    }
+    pendingConfirmResolver?.(false);
+    pendingConfirmResolver = null;
 });
-
 confirmDialog?.addEventListener("cancel", (event) => {
     event.preventDefault();
     confirmDialog.close();
-    if (pendingConfirmResolver) {
-        pendingConfirmResolver(false);
-        pendingConfirmResolver = null;
-    }
+    pendingConfirmResolver?.(false);
+    pendingConfirmResolver = null;
 });
 
 // ==========================================
@@ -312,7 +290,6 @@ function setCatalogDate() {
         month: "2-digit",
         year: "numeric"
     }).format(new Date());
-
     catalogDateElement.textContent = `Katalog aktualny na dzień: ${formattedDate}`;
 }
 
@@ -342,9 +319,7 @@ function updateFavoritesButton() {
 function updateAuthUI() {
     if (currentUser) {
         const label = currentUserName || currentUser.email;
-        authStatus.textContent = isAdminUser
-            ? `Admin: ${label}`
-            : `Zalogowano: ${label}`;
+        authStatus.textContent = isAdminUser ? `Admin: ${label}` : `Zalogowano: ${label}`;
         openAuthButton.hidden = true;
         logoutButton.hidden = false;
         myLoansButton.hidden = false;
@@ -415,19 +390,11 @@ function openAuthModal(register = false) {
         authError.textContent = "Brak konfiguracji Supabase w js/supabase-config.js.";
         authError.hidden = false;
     }
-    if (typeof authDialog.showModal === "function") {
-        authDialog.showModal();
-    } else {
-        authDialog.setAttribute("open", "");
-    }
+    typeof authDialog.showModal === "function" ? authDialog.showModal() : authDialog.setAttribute("open", "");
 }
 
 function closeAuthModal() {
-    if (authDialog.open && typeof authDialog.close === "function") {
-        authDialog.close();
-    } else {
-        authDialog.removeAttribute("open");
-    }
+    authDialog.open && typeof authDialog.close === "function" ? authDialog.close() : authDialog.removeAttribute("open");
 }
 
 // ==========================================
@@ -440,10 +407,7 @@ function populateReportBookSelect(preselectedBookId = null) {
 
     const filtered = catalogBooksCache
         .filter(b => b.id !== undefined && b.id !== null)
-        .filter(b => {
-            if (!query) return true;
-            return normalizeText(`${b.title || ""} ${b.author || ""}`).includes(query);
-        })
+        .filter(b => !query || normalizeText(`${b.title || ""} ${b.author || ""}`).includes(query))
         .sort((a, b) => String(a.title || "").localeCompare(String(b.title || ""), "pl"));
 
     reportBookSelect.innerHTML = "";
@@ -470,21 +434,12 @@ function openReportModal(preselectedBookId = null) {
     if (reportDescription) reportDescription.value = "";
     if (reportFeedback) reportFeedback.textContent = "";
     populateReportBookSelect(preselectedBookId);
-
-    if (typeof reportDialog.showModal === "function") {
-        reportDialog.showModal();
-    } else {
-        reportDialog.setAttribute("open", "");
-    }
+    typeof reportDialog.showModal === "function" ? reportDialog.showModal() : reportDialog.setAttribute("open", "");
 }
 
 function closeReportModal() {
     if (!reportDialog) return;
-    if (reportDialog.open && typeof reportDialog.close === "function") {
-        reportDialog.close();
-    } else {
-        reportDialog.removeAttribute("open");
-    }
+    reportDialog.open && typeof reportDialog.close === "function" ? reportDialog.close() : reportDialog.removeAttribute("open");
 }
 
 // ==========================================
@@ -517,27 +472,19 @@ function openCoordinatorModal() {
     renderBookFormCheckboxes();
     updateCoordBookLoansPreview(coordBookSelect?.value || "");
     renderCoordinatorModal();
-    if (typeof coordinatorDialog.showModal === "function") {
-        coordinatorDialog.showModal();
-    } else {
-        coordinatorDialog.setAttribute("open", "");
-    }
+    typeof coordinatorDialog.showModal === "function" ? coordinatorDialog.showModal() : coordinatorDialog.setAttribute("open", "");
 }
 
 function closeCoordinatorModal() {
-    if (!coordinatorDialog) return;
-    if (coordinatorDialog.open) {
-        if (typeof coordinatorDialog.close === "function") {
-            coordinatorDialog.close();
-        } else {
-            coordinatorDialog.removeAttribute("open");
-        }
-    }
+    if (!coordinatorDialog || !coordinatorDialog.open) return;
+    typeof coordinatorDialog.close === "function" ? coordinatorDialog.close() : coordinatorDialog.removeAttribute("open");
 }
 
 function formatDaysLabel(days) {
     if (days <= 0) return "dzisiaj";
     if (days === 1) return "1 dzień";
+    if (days >= 180) return `${days} dni (6+ mies.)`;
+    if (days >= 90) return `${days} dni (3+ mies.)`;
     return `${days} dni`;
 }
 
@@ -566,14 +513,14 @@ function renderCoordinatorStats() {
     if (!coordinatorStatsElement) return;
     const totalActive = adminLoans.length;
     const manualCount = adminLoans.filter(l => l.is_manual).length;
-    const overdueCount = adminLoans.filter(l => Number(l.days_borrowed ?? 0) >= 30).length;
+    const thirtyPlusCount = adminLoans.filter(l => Number(l.days_borrowed ?? 0) >= 30).length;
     const openReportsCount = adminReports.filter(r => r.status !== "resolved").length;
 
     coordinatorStatsElement.innerHTML = "";
     const cards = [
         { label: "Aktywne wypożyczenia", value: totalActive, alert: false },
         { label: "Wpisy „na kartkę”", value: manualCount, alert: false },
-        { label: "30+ dni (przeterminowane)", value: overdueCount, alert: overdueCount > 0 },
+        { label: "30+ dni", value: thirtyPlusCount, alert: thirtyPlusCount > 0 },
         { label: "Otwarte zgłoszenia", value: openReportsCount, alert: openReportsCount > 0 }
     ];
 
@@ -599,8 +546,6 @@ function renderActivityFeed() {
         .sort((a, b) => new Date(b.borrowed_at || 0) - new Date(a.borrowed_at || 0))
         .slice(0, 4);
 
-    if (recent.length === 0) return;
-
     recent.forEach(item => {
         const pill = document.createElement("span");
         pill.className = "coord-activity-pill";
@@ -613,10 +558,7 @@ function renderActivityFeed() {
 function matchesCoordinatorFilters(loan) {
     const days = Number(loan.days_borrowed ?? 0);
     if (coordinatorMinDays > 0 && days < coordinatorMinDays) return false;
-
-    if (coordinatorSelectedBorrowerKey && getBorrowerKey(loan) !== coordinatorSelectedBorrowerKey) {
-        return false;
-    }
+    if (coordinatorSelectedBorrowerKey && getBorrowerKey(loan) !== coordinatorSelectedBorrowerKey) return false;
 
     const q = normalizeText(coordinatorSearchQuery);
     if (!q) return true;
@@ -629,15 +571,13 @@ function matchesCoordinatorFilters(loan) {
 
 function createLoanRow(loan, isOwn) {
     const days = Number(loan.days_borrowed ?? 0);
-    const isOverdue = days >= 30;
+    const isLong = days >= 30;
 
     const row = document.createElement("div");
-    row.className = `coord-loan-row${isOverdue ? " is-overdue" : ""}`;
+    row.className = `coord-loan-row${isLong ? " is-overdue" : ""}`;
 
     const info = document.createElement("span");
-    const dateStr = loan.borrowed_at
-        ? new Date(loan.borrowed_at).toLocaleDateString("pl-PL")
-        : "";
+    const dateStr = loan.borrowed_at ? new Date(loan.borrowed_at).toLocaleDateString("pl-PL") : "";
     const who = isOwn ? `Ty (${getLoanBorrowerLabel(loan)})` : getLoanBorrowerLabel(loan);
     const emailHint = !loan.is_manual && !isOwn && loan.borrower_email && loan.borrower_name
         ? ` <${loan.borrower_email}>`
@@ -698,7 +638,7 @@ function renderCoordinatorModal() {
             chip.className = "pill-button";
             const active = coordinatorSelectedBorrowerKey === person.key;
             chip.setAttribute("aria-pressed", String(active));
-            chip.textContent = `${person.label}: ${person.count}${person.maxDays >= 30 ? " (!)" : ""}`;
+            chip.textContent = `${person.label}: ${person.count}${person.maxDays >= 30 ? " (30+)" : ""}`;
             chip.addEventListener("click", () => {
                 coordinatorSelectedBorrowerKey = active ? "" : person.key;
                 renderCoordinatorModal();
@@ -766,10 +706,7 @@ async function adminReturnSelectedPerson() {
     if (!ok) return;
 
     const ids = targetLoans.map(l => l.loan_id);
-    const { error } = await sb
-        .from("loans")
-        .update({ returned_at: new Date().toISOString() })
-        .in("id", ids);
+    const { error } = await sb.from("loans").update({ returned_at: new Date().toISOString() }).in("id", ids);
 
     if (error) {
         showToast("Nie udało się zwrócić książek tej osoby.", "error");
@@ -793,10 +730,7 @@ async function adminReturnAllLoans() {
     if (!ok) return;
 
     const ids = adminLoans.map(l => l.loan_id);
-    const { error } = await sb
-        .from("loans")
-        .update({ returned_at: new Date().toISOString() })
-        .in("id", ids);
+    const { error } = await sb.from("loans").update({ returned_at: new Date().toISOString() }).in("id", ids);
 
     if (error) {
         showToast("Nie udało się zwrócić wszystkich wypożyczeń.", "error");
@@ -884,12 +818,12 @@ async function loadAdminReports() {
     coordReportsList.innerHTML = `<p class="auth-hint">Ładowanie zgłoszeń...</p>`;
     const { data, error } = await sb
         .from("book_reports")
-        .select("id, book_id, report_type, description, status, created_at, books(title)")
+        .select("id, book_id, report_type, description, status, created_at, books(title, author)")
         .order("created_at", { ascending: false })
         .limit(200);
 
     if (error) {
-        coordReportsList.innerHTML = `<p class="auth-hint">Brak tabeli zgłoszeń lub brak uprawnień (sprawdź SQL w Supabase).</p>`;
+        coordReportsList.innerHTML = `<p class="auth-hint">Brak tabeli zgłoszeń lub brak uprawnień (${error.message}).</p>`;
         return;
     }
 
@@ -929,8 +863,9 @@ function renderAdminReports() {
 
         const info = document.createElement("div");
         const title = rep.books?.title || `Książka #${rep.book_id}`;
+        const author = rep.books?.author ? ` (${rep.books.author})` : "";
         const dateStr = rep.created_at ? new Date(rep.created_at).toLocaleDateString("pl-PL") : "";
-        info.textContent = `[${typeLabels[rep.report_type] || rep.report_type}] ${title} — ${rep.description} (${dateStr})`;
+        info.textContent = `[${typeLabels[rep.report_type] || rep.report_type}] ${title}${author} — ${rep.description} (${dateStr})`;
 
         const actions = document.createElement("div");
         const statusBadge = document.createElement("span");
@@ -947,10 +882,7 @@ function renderAdminReports() {
             btn.addEventListener("click", async () => {
                 const sb = getSupabase();
                 if (!sb) return;
-                const { error } = await sb
-                    .from("book_reports")
-                    .update({ status: "resolved" })
-                    .eq("id", rep.id);
+                const { error } = await sb.from("book_reports").update({ status: "resolved" }).eq("id", rep.id);
                 if (error) {
                     showToast("Nie udało się zaktualizować zgłoszenia.", "error");
                     return;
@@ -973,10 +905,7 @@ function renderManualLoanBookResults() {
 
     const availableBooks = catalogBooksCache
         .filter(b => getBookAvailableQuantity(b) > 0)
-        .filter(b => {
-            if (!query) return true;
-            return normalizeText(`${b.title || ""} ${b.author || ""}`).includes(query);
-        })
+        .filter(b => !query || normalizeText(`${b.title || ""} ${b.author || ""}`).includes(query))
         .sort((a, b) => String(a.title || "").localeCompare(String(b.title || ""), "pl"));
 
     const toShow = availableBooks.slice(0, 25);
@@ -1010,7 +939,6 @@ function renderManualLoanBookResults() {
             manualLoanSelectedInfo.textContent = `Wybrano: ${book.title}${author} (wolne: ${avail}/${book.quantity})`;
             renderManualLoanBookResults();
         });
-
         manualLoanBookResults.appendChild(btn);
     });
 }
@@ -1022,16 +950,13 @@ function renderBookFormCheckboxes(selectedMethodologies = [], selectedCategories
         getMethodologies().forEach(m => {
             const label = document.createElement("label");
             label.className = "coord-checkbox-item";
-
             const cb = document.createElement("input");
             cb.type = "checkbox";
             cb.value = m;
             cb.className = "coord-book-met-checkbox";
             cb.checked = metSet.has(m);
-
             const span = document.createElement("span");
             span.textContent = getMethodologyName(m);
-
             label.append(cb, span);
             coordBookMethodologiesList.appendChild(label);
         });
@@ -1043,16 +968,13 @@ function renderBookFormCheckboxes(selectedMethodologies = [], selectedCategories
         getCategories().forEach(c => {
             const label = document.createElement("label");
             label.className = "coord-checkbox-item";
-
             const cb = document.createElement("input");
             cb.type = "checkbox";
             cb.value = c;
             cb.className = "coord-book-cat-checkbox";
             cb.checked = catSet.has(c);
-
             const span = document.createElement("span");
             span.textContent = c;
-
             label.append(cb, span);
             coordBookCategoriesList.appendChild(label);
         });
@@ -1065,19 +987,13 @@ function populateCoordinatorBookSelect() {
     const filter = normalizeText(coordBookFilterInput?.value || "");
 
     coordBookSelect.innerHTML = `<option value="">+ Nowa pozycja książkowa</option>`;
-
     [...catalogBooksCache]
-        .filter(book => {
-            if (!book.id) return false;
-            if (!filter) return true;
-            return normalizeText(`${book.title || ""} ${book.author || ""}`).includes(filter);
-        })
+        .filter(book => book.id && (!filter || normalizeText(`${book.title || ""} ${book.author || ""}`).includes(filter)))
         .sort((a, b) => String(a.title || "").localeCompare(String(b.title || ""), "pl"))
         .forEach(book => {
             const opt = document.createElement("option");
             opt.value = String(book.id);
-            const authorPart = book.author ? ` — ${book.author}` : " — [brak autora]";
-            opt.textContent = `${book.title}${authorPart}`;
+            opt.textContent = `${book.title}${book.author ? ` — ${book.author}` : " — [brak autora]"}`;
             coordBookSelect.appendChild(opt);
         });
 
@@ -1132,10 +1048,7 @@ function fillBookFormFromId(bookId) {
 
 function downloadCsv(filename, header, rows) {
     const escapeCsv = (val) => `"${String(val ?? "").replaceAll('"', '""')}"`;
-    const lines = [
-        header.map(escapeCsv).join(";"),
-        ...rows.map(r => r.map(escapeCsv).join(";"))
-    ];
+    const lines = [header.map(escapeCsv).join(";"), ...rows.map(r => r.map(escapeCsv).join(";"))];
     const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -1247,8 +1160,6 @@ async function loadActiveLoans() {
         if (!rpcError && Array.isArray(allLoans)) {
             adminLoans = allLoans;
             rebuildBorrowersMap();
-        } else {
-            console.warn("Błąd pobierania get_admin_loans:", rpcError);
         }
     }
 
@@ -1278,18 +1189,13 @@ async function borrowBook(bookId) {
 
     busyBookId = bookId;
     updateCatalog();
-
-    const { error } = await sb
-        .from("loans")
-        .insert({ book_id: bookId, user_id: currentUser.id });
-
+    const { error } = await sb.from("loans").insert({ book_id: bookId, user_id: currentUser.id });
     busyBookId = null;
 
     if (error) {
         showToast("Nie udało się wypożyczyć książki.", "error");
         return;
     }
-
     showToast("Wypożyczono książkę.", "success");
     await refreshAllData();
 }
@@ -1300,19 +1206,13 @@ async function returnLoanById(loanId, bookId) {
 
     busyBookId = bookId;
     updateCatalog();
-
-    const { error } = await sb
-        .from("loans")
-        .update({ returned_at: new Date().toISOString() })
-        .eq("id", loanId);
-
+    const { error } = await sb.from("loans").update({ returned_at: new Date().toISOString() }).eq("id", loanId);
     busyBookId = null;
 
     if (error) {
         showToast("Nie udało się oznaczyć zwrotu.", "error");
         return;
     }
-
     showToast("Oznaczono zwrot książki.", "success");
     await refreshAllData();
     if (coordinatorDialog?.open && !document.getElementById("coord-tab-history")?.hidden) {
@@ -1322,8 +1222,7 @@ async function returnLoanById(loanId, bookId) {
 
 async function returnBook(bookId) {
     const loanId = activeLoansByBookId.get(bookId);
-    if (!loanId) return;
-    await returnLoanById(loanId, bookId);
+    if (loanId) await returnLoanById(loanId, bookId);
 }
 
 async function returnAllMyLoans() {
@@ -1339,9 +1238,7 @@ async function returnAllMyLoans() {
 
     bulkReturning = true;
     updateAuthUI();
-
     const { error } = await sb.rpc("return_all_my_loans");
-
     bulkReturning = false;
 
     if (error) {
@@ -1349,7 +1246,6 @@ async function returnAllMyLoans() {
         updateAuthUI();
         return;
     }
-
     showToast(`Zwrócono ${count} wypożyczeń.`, "success");
     await refreshAllData();
 }
@@ -1361,18 +1257,14 @@ async function returnAllMyLoans() {
 function createFilterCheckbox(value, label, container, prefix) {
     const wrapper = document.createElement("label");
     wrapper.className = "filter-option";
-
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
     checkbox.value = value;
     checkbox.className = `${prefix}-checkbox`;
-
     const text = document.createElement("span");
     text.textContent = label;
-
     wrapper.append(checkbox, text);
     container.appendChild(wrapper);
-
     checkbox.addEventListener("change", () => {
         visibleLimit = BOOKS_PAGE_SIZE;
         updateFilterSummary();
@@ -1382,20 +1274,14 @@ function createFilterCheckbox(value, label, container, prefix) {
 
 function populateMethodologies() {
     methodologyOptions.innerHTML = "";
-    getMethodologies().forEach(m =>
-        createFilterCheckbox(m, getMethodologyName(m), methodologyOptions, "methodology")
-    );
+    getMethodologies().forEach(m => createFilterCheckbox(m, getMethodologyName(m), methodologyOptions, "methodology"));
 }
 
 function populateCategories() {
     const selected = new Set(getSelectedValues(".category-checkbox"));
     categoryOptions.innerHTML = "";
-    getCategories().forEach(c => {
-        createFilterCheckbox(c, c, categoryOptions, "category");
-    });
-    if (selected.size > 0) {
-        setSelectedValues(".category-checkbox", [...selected]);
-    }
+    getCategories().forEach(c => createFilterCheckbox(c, c, categoryOptions, "category"));
+    if (selected.size > 0) setSelectedValues(".category-checkbox", [...selected]);
 }
 
 function getSelectedValues(selector) {
@@ -1404,30 +1290,17 @@ function getSelectedValues(selector) {
 
 function setSelectedValues(selector, values) {
     const set = new Set(values);
-    document.querySelectorAll(selector).forEach(cb => {
-        cb.checked = set.has(cb.value);
-    });
+    document.querySelectorAll(selector).forEach(cb => { cb.checked = set.has(cb.value); });
 }
 
 function updateFilterSummary() {
     const methodologies = getSelectedValues(".methodology-checkbox");
     const categories = getSelectedValues(".category-checkbox");
-    const total =
-        methodologies.length +
-        categories.length +
-        (favoritesOnly ? 1 : 0) +
-        (myLoansOnly ? 1 : 0) +
-        (availableOnly ? 1 : 0);
+    const total = methodologies.length + categories.length + (favoritesOnly ? 1 : 0) + (myLoansOnly ? 1 : 0) + (availableOnly ? 1 : 0);
 
-    activeFiltersCount.textContent = total === 0
-        ? "Brak aktywnych filtrów"
-        : `Aktywne filtry: ${total}`;
-
-    methodologyFilter.querySelector("summary").textContent =
-        methodologies.length === 0 ? "Wszystkie metodyki" : `Wybrano metodyki: ${methodologies.length}`;
-
-    categoryFilter.querySelector("summary").textContent =
-        categories.length === 0 ? "Wszystkie kategorie" : `Wybrano kategorie: ${categories.length}`;
+    activeFiltersCount.textContent = total === 0 ? "Brak aktywnych filtrów" : `Aktywne filtry: ${total}`;
+    methodologyFilter.querySelector("summary").textContent = methodologies.length === 0 ? "Wszystkie metodyki" : `Wybrano metodyki: ${methodologies.length}`;
+    categoryFilter.querySelector("summary").textContent = categories.length === 0 ? "Wszystkie kategorie" : `Wybrano kategorie: ${categories.length}`;
 }
 
 function syncUrlQuery() {
@@ -1445,25 +1318,16 @@ function syncUrlQuery() {
     if (availableOnly) params.set("avail", "1");
 
     const query = params.toString();
-    const nextUrl = query ? `${window.location.pathname}?${query}` : window.location.pathname;
-    window.history.replaceState({}, "", nextUrl);
+    window.history.replaceState({}, "", query ? `${window.location.pathname}?${query}` : window.location.pathname);
 }
 
 function applyUrlQuery() {
     const params = new URLSearchParams(window.location.search);
-    const q = params.get("q");
-    if (q) searchInput.value = q;
-
-    const met = params.get("met");
-    if (met) setSelectedValues(".methodology-checkbox", met.split(",").filter(Boolean));
-
-    const cat = params.get("cat");
-    if (cat) setSelectedValues(".category-checkbox", cat.split(",").filter(Boolean));
-
+    if (params.get("q")) searchInput.value = params.get("q");
+    if (params.get("met")) setSelectedValues(".methodology-checkbox", params.get("met").split(",").filter(Boolean));
+    if (params.get("cat")) setSelectedValues(".category-checkbox", params.get("cat").split(",").filter(Boolean));
     const sort = params.get("sort");
-    if (sort && [...sortFilter.options].some(opt => opt.value === sort)) {
-        sortFilter.value = sort;
-    }
+    if (sort && [...sortFilter.options].some(opt => opt.value === sort)) sortFilter.value = sort;
 
     favoritesOnly = params.get("fav") === "1" && favoriteKeys.size > 0;
     myLoansOnly = params.get("loans") === "1" && Boolean(currentUser);
@@ -1478,9 +1342,7 @@ function getPolishWord(number, singular, plural2to4, pluralOther) {
     if (number === 1) return singular;
     const lastDigit = number % 10;
     const lastTwoDigits = number % 100;
-    if (lastDigit >= 2 && lastDigit <= 4 && !(lastTwoDigits >= 12 && lastTwoDigits <= 14)) {
-        return plural2to4;
-    }
+    if (lastDigit >= 2 && lastDigit <= 4 && !(lastTwoDigits >= 12 && lastTwoDigits <= 14)) return plural2to4;
     return pluralOther;
 }
 
@@ -1503,45 +1365,31 @@ function appendHighlightedText(container, text, query) {
     }
 
     const normalizedHaystack = normalizedChars.join("");
-    let searchFrom = 0;
-    let cursor = 0;
-    let hasMatch = false;
+    let searchFrom = 0, cursor = 0, hasMatch = false;
 
     while (searchFrom <= normalizedHaystack.length - cleanQuery.length) {
         const matchIdx = normalizedHaystack.indexOf(cleanQuery, searchFrom);
         if (matchIdx === -1) break;
-
         const start = indexMap[matchIdx];
         const end = indexMap[matchIdx + cleanQuery.length - 1] + 1;
-
-        if (start > cursor) {
-            container.appendChild(document.createTextNode(source.slice(cursor, start)));
-        }
-
+        if (start > cursor) container.appendChild(document.createTextNode(source.slice(cursor, start)));
         const mark = document.createElement("mark");
         mark.className = "search-highlight";
         mark.textContent = source.slice(start, end);
         container.appendChild(mark);
-
         cursor = end;
         searchFrom = matchIdx + cleanQuery.length;
         hasMatch = true;
     }
 
-    if (!hasMatch) {
-        container.textContent = source;
-        return;
-    }
-    if (cursor < source.length) {
-        container.appendChild(document.createTextNode(source.slice(cursor)));
-    }
+    if (!hasMatch) { container.textContent = source; return; }
+    if (cursor < source.length) container.appendChild(document.createTextNode(source.slice(cursor)));
 }
 
 function createMethodologyTag(methodology) {
     const tag = document.createElement("span");
     tag.className = "book-tag methodology-tag";
     tag.textContent = getMethodologyName(methodology);
-
     const colors = methodologyColors[methodology];
     if (colors) {
         tag.style.setProperty("--tag-color", colors[0]);
@@ -1553,35 +1401,25 @@ function createMethodologyTag(methodology) {
 
 function renderBooks(bookList) {
     booksContainer.innerHTML = "";
-
     if (bookList.length === 0) {
         noResults.hidden = false;
         paginationControls.hidden = true;
-        resultsCount.textContent = myLoansOnly
-            ? "Brak aktywnych wypożyczeń"
-            : favoritesOnly
-                ? "Brak wybranych książek"
-                : "Nie znaleziono książek";
+        resultsCount.textContent = myLoansOnly ? "Brak aktywnych wypożyczeń" : favoritesOnly ? "Brak wybranych książek" : "Nie znaleziono książek";
         return;
     }
 
     noResults.hidden = true;
-
     const totalCopies = getTotalCopies(bookList);
-    const availableCopies = typeof getTotalAvailableCopies === "function"
-        ? getTotalAvailableCopies(bookList)
-        : totalCopies;
+    const availableCopies = typeof getTotalAvailableCopies === "function" ? getTotalAvailableCopies(bookList) : totalCopies;
     const booksToShow = bookList.slice(0, visibleLimit);
     const remaining = bookList.length - booksToShow.length;
     const query = searchInput.value;
 
-    resultsCount.textContent =
-        `Znaleziono ${bookList.length} ${getPolishWord(bookList.length, "tytuł", "tytuły", "tytułów")} (${totalCopies} ${getPolishWord(totalCopies, "egzemplarz", "egzemplarze", "egzemplarzy")}, ${availableCopies} dostępnych)`;
+    resultsCount.textContent = `Znaleziono ${bookList.length} ${getPolishWord(bookList.length, "tytuł", "tytuły", "tytułów")} (${totalCopies} ${getPolishWord(totalCopies, "egzemplarz", "egzemplarze", "egzemplarzy")}, ${availableCopies} dostępnych)`;
 
     booksToShow.forEach(book => {
         const key = getBookKey(book);
         const isFav = favoriteKeys.has(key);
-
         const totalQty = Number(book.quantity) || 0;
         const hasAvailability = book.available_quantity !== undefined && book.available_quantity !== null;
         const availableQty = getBookAvailableQuantity(book);
@@ -1592,7 +1430,6 @@ function renderBooks(bookList) {
 
         const top = document.createElement("div");
         top.className = "book-top";
-
         const title = document.createElement("h3");
         title.className = "book-title";
         appendHighlightedText(title, book.title, query);
@@ -1603,8 +1440,7 @@ function renderBooks(bookList) {
         favButton.textContent = isFav ? "★" : "☆";
         favButton.setAttribute("aria-pressed", String(isFav));
         favButton.addEventListener("click", () => {
-            if (favoriteKeys.has(key)) favoriteKeys.delete(key);
-            else favoriteKeys.add(key);
+            favoriteKeys.has(key) ? favoriteKeys.delete(key) : favoriteKeys.add(key);
             if (favoritesOnly && favoriteKeys.size === 0) favoritesOnly = false;
             saveFavorites();
             updateFavoritesButton();
@@ -1638,7 +1474,6 @@ function renderBooks(bookList) {
             span.textContent = c;
             meta.appendChild(span);
         });
-
         card.appendChild(meta);
 
         if (isAdminUser && isUnavailable && book.id) {
@@ -1646,21 +1481,16 @@ function renderBooks(bookList) {
             if (borrowers.length > 0) {
                 const info = document.createElement("p");
                 info.className = "book-borrowers-admin";
-                info.textContent = "Wypożyczone przez: " + borrowers
-                    .map(b => `${b.name}${b.isManual ? " [kartka]" : ""} (${formatDaysLabel(b.days)})`)
-                    .join(", ");
+                info.textContent = "Wypożyczone przez: " + borrowers.map(b => `${b.name}${b.isManual ? " [kartka]" : ""} (${formatDaysLabel(b.days)})`).join(", ");
                 card.appendChild(info);
             }
         }
 
         const footerRow = document.createElement("div");
         footerRow.className = "book-footer-row";
-
         const location = document.createElement("p");
         location.className = "book-location";
-        location.textContent = hasAvailability
-            ? `Dostępne: ${availableQty} / ${totalQty}`
-            : `Liczba egzemplarzy: ${totalQty}`;
+        location.textContent = hasAvailability ? `Dostępne: ${availableQty} / ${totalQty}` : `Liczba egzemplarzy: ${totalQty}`;
         footerRow.appendChild(location);
 
         if (book.id !== undefined && book.id !== null && hasSupabaseConfig()) {
@@ -1712,15 +1542,8 @@ function updateCatalog() {
         searchInput.value,
         getSelectedValues(".methodology-checkbox"),
         getSelectedValues(".category-checkbox"),
-        {
-            favoritesOnly,
-            favoriteKeys,
-            myLoansOnly,
-            availableOnly,
-            loanedBookIds: new Set(activeLoansByBookId.keys())
-        }
+        { favoritesOnly, favoriteKeys, myLoansOnly, availableOnly, loanedBookIds: new Set(activeLoansByBookId.keys()) }
     );
-
     filteredBooks = sortBooks(filteredBooks, sortFilter.value);
     renderBooks(filteredBooks);
     syncUrlQuery();
@@ -1733,9 +1556,7 @@ function resetFilters() {
     availableOnly = false;
     if (availableOnlyCheckbox) availableOnlyCheckbox.checked = false;
     visibleLimit = BOOKS_PAGE_SIZE;
-    document.querySelectorAll(".methodology-checkbox, .category-checkbox").forEach(cb => {
-        cb.checked = false;
-    });
+    document.querySelectorAll(".methodology-checkbox, .category-checkbox").forEach(cb => { cb.checked = false; });
     sortFilter.value = "title-asc";
     methodologyFilter.open = false;
     categoryFilter.open = false;
@@ -1752,41 +1573,14 @@ function resetFilters() {
 
 a11yToggle?.addEventListener("click", () => setA11yDrawerOpen(a11yPanel.hidden));
 a11yClose?.addEventListener("click", () => setA11yDrawerOpen(false));
-a11yFontDec?.addEventListener("click", () => {
-    a11ySettings.fontScale = Number((a11ySettings.fontScale - 0.05).toFixed(2));
-    saveA11ySettings();
-    applyA11ySettings();
-});
-a11yFontInc?.addEventListener("click", () => {
-    a11ySettings.fontScale = Number((a11ySettings.fontScale + 0.05).toFixed(2));
-    saveA11ySettings();
-    applyA11ySettings();
-});
-a11yDarkToggle?.addEventListener("click", () => {
-    a11ySettings.darkMode = !a11ySettings.darkMode;
-    saveA11ySettings();
-    applyA11ySettings();
-});
-a11yContrastToggle?.addEventListener("click", () => {
-    a11ySettings.highContrast = !a11ySettings.highContrast;
-    saveA11ySettings();
-    applyA11ySettings();
-});
-a11yFocusToggle?.addEventListener("click", () => {
-    a11ySettings.focusRings = !a11ySettings.focusRings;
-    saveA11ySettings();
-    applyA11ySettings();
-});
-a11yReset?.addEventListener("click", () => {
-    a11ySettings = { ...defaultA11y };
-    saveA11ySettings();
-    applyA11ySettings();
-});
+a11yFontDec?.addEventListener("click", () => { a11ySettings.fontScale = Number((a11ySettings.fontScale - 0.05).toFixed(2)); saveA11ySettings(); applyA11ySettings(); });
+a11yFontInc?.addEventListener("click", () => { a11ySettings.fontScale = Number((a11ySettings.fontScale + 0.05).toFixed(2)); saveA11ySettings(); applyA11ySettings(); });
+a11yDarkToggle?.addEventListener("click", () => { a11ySettings.darkMode = !a11ySettings.darkMode; saveA11ySettings(); applyA11ySettings(); });
+a11yContrastToggle?.addEventListener("click", () => { a11ySettings.highContrast = !a11ySettings.highContrast; saveA11ySettings(); applyA11ySettings(); });
+a11yFocusToggle?.addEventListener("click", () => { a11ySettings.focusRings = !a11ySettings.focusRings; saveA11ySettings(); applyA11ySettings(); });
+a11yReset?.addEventListener("click", () => { a11ySettings = { ...defaultA11y }; saveA11ySettings(); applyA11ySettings(); });
 
-openReportButton?.addEventListener("click", () => {
-    if (filterMoreMenu) filterMoreMenu.open = false;
-    openReportModal(null);
-});
+openReportButton?.addEventListener("click", () => { if (filterMoreMenu) filterMoreMenu.open = false; openReportModal(null); });
 closeReportDialogButton?.addEventListener("click", closeReportModal);
 reportBookSearch?.addEventListener("input", () => populateReportBookSelect(reportBookSelect.value));
 
@@ -1809,8 +1603,8 @@ reportForm?.addEventListener("submit", async (event) => {
     });
 
     if (error) {
-        reportFeedback.textContent = error.message || "Nie udało się wysłać zgłoszenia.";
-        showToast("Błąd wysyłania zgłoszenia.", "error");
+        reportFeedback.textContent = `Błąd: ${error.message || "brak uprawnień do tabeli book_reports"}`;
+        showToast("Nie udało się wysłać zgłoszenia.", "error");
         return;
     }
 
@@ -1824,6 +1618,15 @@ openAuthButton.addEventListener("click", () => openAuthModal(false));
 closeAuthDialogButton.addEventListener("click", closeAuthModal);
 toggleAuthModeButton.addEventListener("click", () => setAuthMode(!isRegisterMode));
 
+[authDialog, reportDialog, coordinatorDialog].forEach(dlg => {
+    dlg?.addEventListener("click", (event) => {
+        if (event.target !== dlg) return;
+        if (dlg === authDialog) closeAuthModal();
+        if (dlg === reportDialog) closeReportModal();
+        if (dlg === coordinatorDialog) closeCoordinatorModal();
+    });
+});
+
 openCoordinatorButton?.addEventListener("click", openCoordinatorModal);
 closeCoordinatorDialogButton?.addEventListener("click", closeCoordinatorModal);
 exportLoansCsvButton?.addEventListener("click", exportLoansCsv);
@@ -1834,58 +1637,30 @@ coordinatorReturnAllButton?.addEventListener("click", adminReturnAllLoans);
 returnAllMyLoansButton?.addEventListener("click", returnAllMyLoans);
 
 coordinatorCopyOverdueListButton?.addEventListener("click", async () => {
-    const overdue = adminLoans.filter(l => Number(l.days_borrowed ?? 0) >= 30);
-    if (overdue.length === 0) {
+    const thirtyPlus = adminLoans.filter(l => Number(l.days_borrowed ?? 0) >= 30);
+    if (thirtyPlus.length === 0) {
         showToast("Brak wypożyczeń 30+ dni.");
         return;
     }
-    const text = overdue
-        .map(l => `- ${getLoanBorrowerLabel(l)}: ${l.book_title || `#${l.book_id}`} (${formatDaysLabel(Number(l.days_borrowed ?? 0))})`)
-        .join("\n");
+    const text = thirtyPlus.map(l => `- ${getLoanBorrowerLabel(l)}: ${l.book_title || `#${l.book_id}`} (${formatDaysLabel(Number(l.days_borrowed ?? 0))})`).join("\n");
     try {
         await navigator.clipboard.writeText(`Wypożyczenia 30+ dni:\n${text}`);
-        showToast(`Skopiowano ${overdue.length} pozycji 30+ dni.`, "success");
+        showToast(`Skopiowano ${thirtyPlus.length} pozycji 30+ dni.`, "success");
     } catch {
         showToast("Nie udało się skopiować listy.", "error");
     }
 });
 
-document.querySelectorAll(".coord-tab").forEach(tab => {
-    tab.addEventListener("click", () => setCoordinatorTab(tab.dataset.coordTab));
-});
+document.querySelectorAll(".coord-tab").forEach(tab => tab.addEventListener("click", () => setCoordinatorTab(tab.dataset.coordTab)));
+coordinatorSearchInput?.addEventListener("input", () => { coordinatorSearchQuery = coordinatorSearchInput.value; renderCoordinatorModal(); });
+coordinatorDurationFilter?.addEventListener("change", () => { coordinatorMinDays = Number(coordinatorDurationFilter.value) || 0; renderCoordinatorModal(); });
+coordinatorClearPersonButton?.addEventListener("click", () => { coordinatorSelectedBorrowerKey = ""; renderCoordinatorModal(); });
 
-coordinatorSearchInput?.addEventListener("input", () => {
-    coordinatorSearchQuery = coordinatorSearchInput.value;
-    renderCoordinatorModal();
-});
-
-coordinatorDurationFilter?.addEventListener("change", () => {
-    coordinatorMinDays = Number(coordinatorDurationFilter.value) || 0;
-    renderCoordinatorModal();
-});
-
-coordinatorClearPersonButton?.addEventListener("click", () => {
-    coordinatorSelectedBorrowerKey = "";
-    renderCoordinatorModal();
-});
-
-historySearchInput?.addEventListener("input", () => {
-    historySearchQuery = historySearchInput.value;
-    renderAdminHistory();
-});
-
-historyStatusFilterSelect?.addEventListener("change", () => {
-    historyStatusFilter = historyStatusFilterSelect.value;
-    renderAdminHistory();
-});
-
+historySearchInput?.addEventListener("input", () => { historySearchQuery = historySearchInput.value; renderAdminHistory(); });
+historyStatusFilterSelect?.addEventListener("change", () => { historyStatusFilter = historyStatusFilterSelect.value; renderAdminHistory(); });
 historyRefreshButton?.addEventListener("click", loadAdminHistory);
 
-reportsStatusFilterSelect?.addEventListener("change", () => {
-    reportsStatusFilter = reportsStatusFilterSelect.value;
-    renderAdminReports();
-});
-
+reportsStatusFilterSelect?.addEventListener("change", () => { reportsStatusFilter = reportsStatusFilterSelect.value; renderAdminReports(); });
 reportsRefreshButton?.addEventListener("click", loadAdminReports);
 
 manualLoanBookSearch?.addEventListener("input", renderManualLoanBookResults);
@@ -1898,25 +1673,12 @@ manualLoanForm?.addEventListener("submit", async (event) => {
     const bookId = Number(manualLoanBookIdInput?.value);
     const borrowerName = (manualLoanBorrowerInput?.value || "").trim();
     const note = (manualLoanNoteInput?.value || "").trim();
-
-    if (!bookId) {
-        manualLoanFeedback.textContent = "Najpierw wyszukaj i kliknij książkę z listy.";
-        return;
-    }
+    if (!bookId) { manualLoanFeedback.textContent = "Najpierw wyszukaj i kliknij książkę z listy."; return; }
     if (!borrowerName) return;
 
     manualLoanFeedback.textContent = "Zapisywanie...";
-    const { error } = await sb.rpc("add_manual_loan", {
-        p_book_id: bookId,
-        p_borrower_name: borrowerName,
-        p_note: note || null
-    });
-
-    if (error) {
-        manualLoanFeedback.textContent = error.message || "Nie udało się zapisać wpisu.";
-        showToast("Błąd zapisu wpisu na kartkę.", "error");
-        return;
-    }
+    const { error } = await sb.rpc("add_manual_loan", { p_book_id: bookId, p_borrower_name: borrowerName, p_note: note || null });
+    if (error) { manualLoanFeedback.textContent = error.message || "Nie udało się zapisać wpisu."; showToast("Błąd zapisu wpisu na kartkę.", "error"); return; }
 
     manualLoanBookIdInput.value = "";
     manualLoanBookSearch.value = "";
@@ -1929,21 +1691,12 @@ manualLoanForm?.addEventListener("submit", async (event) => {
 });
 
 coordBookFilterInput?.addEventListener("input", populateCoordinatorBookSelect);
-
-coordBookSelect?.addEventListener("change", () => {
-    fillBookFormFromId(coordBookSelect.value);
-});
-
-coordBookReset?.addEventListener("click", () => {
-    coordBookSelect.value = "";
-    fillBookFormFromId("");
-    coordBookFeedback.textContent = "";
-});
+coordBookSelect?.addEventListener("change", () => fillBookFormFromId(coordBookSelect.value));
+coordBookReset?.addEventListener("click", () => { coordBookSelect.value = ""; fillBookFormFromId(""); coordBookFeedback.textContent = ""; });
 
 function formatCategoryLabel(raw) {
     const clean = String(raw || "").trim().replace(/\s+/g, " ");
-    if (!clean) return "";
-    return clean.charAt(0).toUpperCase() + clean.slice(1);
+    return clean ? clean.charAt(0).toUpperCase() + clean.slice(1) : "";
 }
 
 coordBookForm?.addEventListener("submit", async (event) => {
@@ -1954,8 +1707,8 @@ coordBookForm?.addEventListener("submit", async (event) => {
     const title = (coordBookTitleInput?.value || "").trim();
     const author = (coordBookAuthorInput?.value || "").trim() || null;
     const quantity = Math.max(1, Number(coordBookQuantityInput?.value) || 1);
-
     const editingId = coordBookSelect?.value;
+
     if (editingId) {
         const existingBook = catalogBooksCache.find(b => String(b.id) === String(editingId));
         if (existingBook) {
@@ -1968,31 +1721,14 @@ coordBookForm?.addEventListener("submit", async (event) => {
         }
     }
 
-    const methodologies = [...document.querySelectorAll(".coord-book-met-checkbox:checked")]
-        .map(cb => cb.value);
-
-    const checkedCategories = [...document.querySelectorAll(".coord-book-cat-checkbox:checked")]
-        .map(cb => cb.value);
-
-    const customCategories = (coordBookCategoriesCustomInput?.value || "")
-        .split(",")
-        .map(formatCategoryLabel)
-        .filter(Boolean);
-
+    const methodologies = [...document.querySelectorAll(".coord-book-met-checkbox:checked")].map(cb => cb.value);
+    const checkedCategories = [...document.querySelectorAll(".coord-book-cat-checkbox:checked")].map(cb => cb.value);
+    const customCategories = (coordBookCategoriesCustomInput?.value || "").split(",").map(formatCategoryLabel).filter(Boolean);
     const categories = [...new Set([...checkedCategories, ...customCategories])];
-
     if (!title) return;
 
-    const payload = {
-        title,
-        author,
-        quantity,
-        methodologies,
-        categories
-    };
-
+    const payload = { title, author, quantity, methodologies, categories };
     coordBookFeedback.textContent = "Zapisywanie...";
-
     const result = editingId
         ? await sb.from("books").update(payload).eq("id", Number(editingId))
         : await sb.from("books").insert(payload);
@@ -2003,14 +1739,9 @@ coordBookForm?.addEventListener("submit", async (event) => {
         return;
     }
 
-    coordBookFeedback.textContent = editingId
-        ? "Zaktualizowano pozycję w katalogu."
-        : "Dodano nową książkę do katalogu.";
+    coordBookFeedback.textContent = editingId ? "Zaktualizowano pozycję w katalogu." : "Dodano nową książkę do katalogu.";
     showToast(editingId ? "Zaktualizowano książkę." : "Dodano nową książkę.", "success");
-
-    if (!editingId) {
-        fillBookFormFromId("");
-    }
+    if (!editingId) fillBookFormFromId("");
     await refreshAllData();
 });
 
@@ -2020,52 +1751,23 @@ authForm.addEventListener("submit", async (event) => {
     const email = authEmailInput.value.trim();
     const password = authPasswordInput.value;
 
-    if (isRegisterMode && fullName.length < 3) {
-        authError.textContent = "Podaj imię i nazwisko (min. 3 znaki).";
-        authError.hidden = false;
-        return;
-    }
-    if (!email || !email.includes("@")) {
-        authError.textContent = "Wpisz poprawny adres e-mail.";
-        authError.hidden = false;
-        return;
-    }
-    if (password.length < 6) {
-        authError.textContent = "Hasło musi mieć co najmniej 6 znaków.";
-        authError.hidden = false;
-        return;
-    }
-    if (!hasSupabaseConfig()) {
-        authError.textContent = "Brak konfiguracji Supabase w js/supabase-config.js.";
-        authError.hidden = false;
-        return;
-    }
+    if (isRegisterMode && fullName.length < 3) { authError.textContent = "Podaj imię i nazwisko (min. 3 znaki)."; authError.hidden = false; return; }
+    if (!email || !email.includes("@")) { authError.textContent = "Wpisz poprawny adres e-mail."; authError.hidden = false; return; }
+    if (password.length < 6) { authError.textContent = "Hasło musi mieć co najmniej 6 znaków."; authError.hidden = false; return; }
+    if (!hasSupabaseConfig()) { authError.textContent = "Brak konfiguracji Supabase w js/supabase-config.js."; authError.hidden = false; return; }
 
     const sb = getSupabase();
     if (!sb) return;
-
     authError.hidden = true;
     authSubmit.disabled = true;
 
     try {
         const result = isRegisterMode
-            ? await sb.auth.signUp({
-                email,
-                password,
-                options: { data: { full_name: fullName } }
-            })
+            ? await sb.auth.signUp({ email, password, options: { data: { full_name: fullName } } })
             : await sb.auth.signInWithPassword({ email, password });
 
-        if (result.error) {
-            authError.textContent = result.error.message || "Błąd uwierzytelniania.";
-            authError.hidden = false;
-            return;
-        }
-        if (isRegisterMode && !result.data.session) {
-            authError.textContent = "Konto utworzone. Sprawdź skrzynkę e-mail i kliknij link aktywacyjny.";
-            authError.hidden = false;
-            return;
-        }
+        if (result.error) { authError.textContent = result.error.message || "Błąd uwierzytelniania."; authError.hidden = false; return; }
+        if (isRegisterMode && !result.data.session) { authError.textContent = "Konto utworzone. Sprawdź skrzynkę e-mail i kliknij link aktywacyjny."; authError.hidden = false; return; }
 
         authForm.reset();
         closeAuthModal();
@@ -2088,9 +1790,7 @@ document.addEventListener("pointerdown", (event) => {
     if (!methodologyFilter.contains(event.target)) methodologyFilter.open = false;
     if (!categoryFilter.contains(event.target)) categoryFilter.open = false;
     if (filterMoreMenu && !filterMoreMenu.contains(event.target)) filterMoreMenu.open = false;
-    if (a11yPanel && !a11yPanel.hidden && !event.target.closest("#a11y-drawer")) {
-        setA11yDrawerOpen(false);
-    }
+    if (a11yPanel && !a11yPanel.hidden && !event.target.closest("#a11y-drawer")) setA11yDrawerOpen(false);
 });
 
 document.addEventListener("keydown", (event) => {
@@ -2101,10 +1801,8 @@ document.addEventListener("keydown", (event) => {
         setA11yDrawerOpen(false);
         if (confirmDialog?.open) {
             confirmDialog.close();
-            if (pendingConfirmResolver) {
-                pendingConfirmResolver(false);
-                pendingConfirmResolver = null;
-            }
+            pendingConfirmResolver?.(false);
+            pendingConfirmResolver = null;
             return;
         }
         closeCoordinatorModal();
@@ -2116,54 +1814,30 @@ document.addEventListener("keydown", (event) => {
 searchInput.addEventListener("input", () => { visibleLimit = BOOKS_PAGE_SIZE; updateCatalog(); });
 clearSearchButton.addEventListener("click", () => { searchInput.value = ""; visibleLimit = BOOKS_PAGE_SIZE; updateCatalog(); searchInput.focus(); });
 sortFilter.addEventListener("change", () => { visibleLimit = BOOKS_PAGE_SIZE; updateCatalog(); });
-
-availableOnlyCheckbox?.addEventListener("change", () => {
-    availableOnly = availableOnlyCheckbox.checked;
-    visibleLimit = BOOKS_PAGE_SIZE;
-    updateFilterSummary();
-    updateCatalog();
-});
+availableOnlyCheckbox?.addEventListener("change", () => { availableOnly = availableOnlyCheckbox.checked; visibleLimit = BOOKS_PAGE_SIZE; updateFilterSummary(); updateCatalog(); });
 
 favoritesOnlyButton.addEventListener("click", () => {
     favoritesOnly = !favoritesOnly;
     if (favoritesOnly) myLoansOnly = false;
     visibleLimit = BOOKS_PAGE_SIZE;
-    updateFavoritesButton();
-    updateAuthUI();
-    updateFilterSummary();
-    updateCatalog();
+    updateFavoritesButton(); updateAuthUI(); updateFilterSummary(); updateCatalog();
 });
-
 clearFavoritesButton.addEventListener("click", () => {
-    favoriteKeys.clear();
-    favoritesOnly = false;
-    visibleLimit = BOOKS_PAGE_SIZE;
-    saveFavorites();
-    if (filterMoreMenu) filterMoreMenu.open = false;
-    updateFavoritesButton();
-    updateFilterSummary();
-    updateCatalog();
+    favoriteKeys.clear(); favoritesOnly = false; visibleLimit = BOOKS_PAGE_SIZE;
+    saveFavorites(); if (filterMoreMenu) filterMoreMenu.open = false;
+    updateFavoritesButton(); updateFilterSummary(); updateCatalog();
 });
-
 myLoansButton.addEventListener("click", () => {
     myLoansOnly = !myLoansOnly;
     if (myLoansOnly) favoritesOnly = false;
     visibleLimit = BOOKS_PAGE_SIZE;
-    updateFavoritesButton();
-    updateAuthUI();
-    updateFilterSummary();
-    updateCatalog();
+    updateFavoritesButton(); updateAuthUI(); updateFilterSummary(); updateCatalog();
 });
-
 copyLinkButton.addEventListener("click", async () => {
     syncUrlQuery();
     if (filterMoreMenu) filterMoreMenu.open = false;
-    try {
-        await navigator.clipboard.writeText(window.location.href);
-        showToast("Skopiowano link do filtrów.", "success");
-    } catch {
-        showToast("Link jest w pasku adresu.");
-    }
+    try { await navigator.clipboard.writeText(window.location.href); showToast("Skopiowano link do filtrów.", "success"); }
+    catch { showToast("Link jest w pasku adresu."); }
 });
 
 resetFiltersButton.addEventListener("click", resetFilters);
@@ -2176,11 +1850,7 @@ categoryFilter.addEventListener("toggle", () => { if (categoryFilter.open) metho
 window.addEventListener("scroll", () => { scrollTopButton.hidden = window.scrollY < 450; }, { passive: true });
 scrollTopButton.addEventListener("click", () => { window.scrollTo({ top: 0, behavior: "smooth" }); });
 
-window.addEventListener("beforeinstallprompt", (event) => {
-    event.preventDefault();
-    deferredInstallPrompt = event;
-    installPwaButton.hidden = false;
-});
+window.addEventListener("beforeinstallprompt", (event) => { event.preventDefault(); deferredInstallPrompt = event; installPwaButton.hidden = false; });
 installPwaButton.addEventListener("click", async () => {
     if (!deferredInstallPrompt) return;
     deferredInstallPrompt.prompt();
@@ -2188,10 +1858,7 @@ installPwaButton.addEventListener("click", async () => {
     deferredInstallPrompt = null;
     installPwaButton.hidden = true;
 });
-window.addEventListener("appinstalled", () => {
-    deferredInstallPrompt = null;
-    installPwaButton.hidden = true;
-});
+window.addEventListener("appinstalled", () => { deferredInstallPrompt = null; installPwaButton.hidden = true; });
 
 async function initializeApp() {
     applyA11ySettings();
@@ -2203,9 +1870,9 @@ async function initializeApp() {
         try {
             const { data } = await sb.auth.getSession();
             currentUser = data?.session?.user || null;
-
             sb.auth.onAuthStateChange(async (_event, session) => {
                 currentUser = session?.user || null;
+                if (!currentUser) myLoansOnly = false;
                 await loadActiveLoans();
                 const books = await loadBooks();
                 catalogBooksCache = Array.isArray(books) ? books : [];
