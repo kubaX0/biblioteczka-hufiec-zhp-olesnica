@@ -17,11 +17,14 @@ let deferredInstallPrompt = null;
 let currentUser = null;
 let currentUserName = "";
 let isAdminUser = false;
+let userDefaultMethodologies = [];
+let hasAppliedDefaultMethodologies = false;
 let activeLoansByBookId = new Map();
 let myActiveLoans = [];
 let adminLoans = [];
 let adminHistory = [];
 let adminReports = [];
+let adminUsers = [];
 let borrowersByBookId = new Map();
 let catalogBooksCache = [];
 let isRegisterMode = false;
@@ -34,6 +37,7 @@ let coordinatorSelectedBorrowerKey = "";
 let historySearchQuery = "";
 let historyStatusFilter = "all";
 let reportsStatusFilter = "open";
+let coordUsersSearchQuery = "";
 
 let pendingConfirmResolver = null;
 
@@ -81,6 +85,15 @@ const authError = document.getElementById("auth-error");
 const authSubmit = document.getElementById("auth-submit");
 const toggleAuthModeButton = document.getElementById("toggle-auth-mode");
 const closeAuthDialogButton = document.getElementById("close-auth-dialog");
+
+// Reset hasła (recovery)
+const recoveryDialog = document.getElementById("recovery-dialog");
+const recoveryForm = document.getElementById("recovery-form");
+const recoveryPasswordInput = document.getElementById("recovery-password");
+const recoveryPasswordConfirmInput = document.getElementById("recovery-password-confirm");
+const recoveryError = document.getElementById("recovery-error");
+const recoverySubmit = document.getElementById("recovery-submit");
+const closeRecoveryDialogButton = document.getElementById("close-recovery-dialog");
 
 // Zgłoszenia
 const reportDialog = document.getElementById("report-dialog");
@@ -139,6 +152,10 @@ const coordHistoryList = document.getElementById("coord-history-list");
 const reportsStatusFilterSelect = document.getElementById("reports-status-filter");
 const reportsRefreshButton = document.getElementById("reports-refresh-button");
 const coordReportsList = document.getElementById("coord-reports-list");
+
+const coordUsersSearchInput = document.getElementById("coord-users-search");
+const coordUsersRefreshButton = document.getElementById("coord-users-refresh");
+const coordUsersList = document.getElementById("coord-users-list");
 
 const confirmDialog = document.getElementById("confirm-dialog");
 const confirmDialogTitle = document.getElementById("confirm-dialog-title");
@@ -348,18 +365,34 @@ function updateAuthUI() {
         myLoansOnly = false;
         isAdminUser = false;
         currentUserName = "";
+        userDefaultMethodologies = [];
+        hasAppliedDefaultMethodologies = false;
         myActiveLoans = [];
         adminLoans = [];
         adminHistory = [];
         adminReports = [];
+        adminUsers = [];
         borrowersByBookId.clear();
         coordinatorSelectedBorrowerKey = "";
         closeCoordinatorModal();
     }
 }
 
+function applyDefaultMethodologiesIfNeeded() {
+    const urlParams = new URLSearchParams(window.location.search);
+    if (
+        !urlParams.has("met") &&
+        currentUser &&
+        userDefaultMethodologies.length > 0 &&
+        !hasAppliedDefaultMethodologies
+    ) {
+        setSelectedValues(".methodology-checkbox", userDefaultMethodologies);
+        hasAppliedDefaultMethodologies = true;
+    }
+}
+
 // ==========================================
-// AUTH MODAL
+// AUTH MODAL + RECOVERY
 // ==========================================
 
 function setAuthMode(register) {
@@ -395,6 +428,20 @@ function openAuthModal(register = false) {
 
 function closeAuthModal() {
     authDialog.open && typeof authDialog.close === "function" ? authDialog.close() : authDialog.removeAttribute("open");
+}
+
+function openRecoveryModal() {
+    if (!recoveryDialog) return;
+    recoveryError.hidden = true;
+    recoveryError.textContent = "";
+    recoveryPasswordInput.value = "";
+    recoveryPasswordConfirmInput.value = "";
+    typeof recoveryDialog.showModal === "function" ? recoveryDialog.showModal() : recoveryDialog.setAttribute("open", "");
+}
+
+function closeRecoveryModal() {
+    if (!recoveryDialog) return;
+    recoveryDialog.open && typeof recoveryDialog.close === "function" ? recoveryDialog.close() : recoveryDialog.removeAttribute("open");
 }
 
 // ==========================================
@@ -461,6 +508,7 @@ function setCoordinatorTab(tabName) {
     }
     if (tabName === "history") loadAdminHistory();
     if (tabName === "reports") loadAdminReports();
+    if (tabName === "users") loadAdminUsers();
 }
 
 function openCoordinatorModal() {
@@ -898,6 +946,170 @@ function renderAdminReports() {
     });
 }
 
+// ==========================================
+// ZAKŁADKA: UŻYTKOWNICY (IMIĘ/NAZWISKO + METODYKI)
+// ==========================================
+
+async function loadAdminUsers() {
+    if (!coordUsersList || !isAdminUser) return;
+    const sb = getSupabase();
+    if (!sb) return;
+
+    coordUsersList.innerHTML = `<p class="auth-hint">Ładowanie użytkowników...</p>`;
+    const { data, error } = await sb.rpc("get_admin_profiles");
+
+    if (error) {
+        coordUsersList.innerHTML = `<p class="auth-hint">Nie udało się pobrać listy użytkowników (${error.message}).</p>`;
+        return;
+    }
+
+    adminUsers = Array.isArray(data) ? data : [];
+    renderAdminUsers();
+}
+
+function renderAdminUsers() {
+    if (!coordUsersList) return;
+    const q = normalizeText(coordUsersSearchQuery);
+
+    const filtered = adminUsers.filter(u => {
+        if (!q) return true;
+        return normalizeText(`${u.full_name || ""} ${u.email || ""} ${u.role || ""}`).includes(q);
+    });
+
+    coordUsersList.innerHTML = "";
+    if (filtered.length === 0) {
+        const p = document.createElement("p");
+        p.className = "auth-hint";
+        p.textContent = "Brak użytkowników pasujących do wyszukiwania.";
+        coordUsersList.appendChild(p);
+        return;
+    }
+
+    const allMets = getMethodologies();
+
+    filtered.forEach(user => {
+        const card = document.createElement("div");
+        card.className = "coord-history-row";
+        card.style.flexDirection = "column";
+        card.style.alignItems = "stretch";
+        card.style.gap = "10px";
+
+        const header = document.createElement("div");
+        header.style.display = "flex";
+        header.style.justifyContent = "space-between";
+        header.style.alignItems = "center";
+        header.style.gap = "8px";
+        header.style.flexWrap = "wrap";
+
+        const title = document.createElement("div");
+        const strong = document.createElement("strong");
+        strong.textContent = user.full_name || user.email || user.user_id;
+        title.appendChild(strong);
+        if (user.email) {
+            const mail = document.createElement("span");
+            mail.className = "auth-hint";
+            mail.textContent = ` (${user.email})`;
+            title.appendChild(mail);
+        }
+
+        const roleBadge = document.createElement("span");
+        roleBadge.className = "coord-badge";
+        roleBadge.textContent = user.role === "admin" ? "admin" : "member";
+
+        header.append(title, roleBadge);
+
+        const nameField = document.createElement("label");
+        nameField.className = "auth-field";
+        const nameLabel = document.createElement("span");
+        nameLabel.textContent = "Imię i nazwisko";
+        const nameInput = document.createElement("input");
+        nameInput.type = "text";
+        nameInput.value = user.full_name || "";
+        nameInput.placeholder = "np. Jan Kowalski";
+        nameField.append(nameLabel, nameInput);
+
+        const grid = document.createElement("div");
+        grid.className = "coord-checkbox-grid";
+
+        const activeSet = new Set((user.default_methodologies || []).map(normalizeMethodology));
+        const checkboxes = [];
+
+        allMets.forEach(m => {
+            const label = document.createElement("label");
+            label.className = "coord-checkbox-item";
+            const cb = document.createElement("input");
+            cb.type = "checkbox";
+            cb.value = m;
+            cb.checked = activeSet.has(m);
+            checkboxes.push(cb);
+            const span = document.createElement("span");
+            span.textContent = getMethodologyName(m);
+            label.append(cb, span);
+            grid.appendChild(label);
+        });
+
+        const footer = document.createElement("div");
+        footer.style.display = "flex";
+        footer.style.alignItems = "center";
+        footer.style.gap = "10px";
+
+        const saveBtn = document.createElement("button");
+        saveBtn.type = "button";
+        saveBtn.className = "load-more-button";
+        saveBtn.textContent = "Zapisz zmiany";
+
+        const feedback = document.createElement("span");
+        feedback.className = "auth-hint";
+
+        saveBtn.addEventListener("click", async () => {
+            const sb = getSupabase();
+            if (!sb || !isAdminUser) return;
+
+            const nextName = nameInput.value.trim();
+            const selected = checkboxes.filter(cb => cb.checked).map(cb => cb.value);
+            saveBtn.disabled = true;
+            feedback.textContent = "Zapisywanie...";
+
+            const { data, error } = await sb.rpc("admin_update_user_profile", {
+                p_user_id: user.user_id,
+                p_full_name: nextName,
+                p_methodologies: selected
+            });
+
+            saveBtn.disabled = false;
+            if (error) {
+                feedback.textContent = error.message || "Błąd zapisu.";
+                showToast("Nie udało się zapisać danych użytkownika.", "error");
+                return;
+            }
+
+            const updated = Array.isArray(data) ? data[0] : data;
+            user.full_name = updated?.full_name ?? nextName;
+            user.default_methodologies = Array.isArray(updated?.default_methodologies)
+                ? updated.default_methodologies
+                : selected;
+            strong.textContent = user.full_name || user.email || user.user_id;
+            feedback.textContent = "Zapisano.";
+            showToast(`Zapisano profil: ${strong.textContent}`, "success");
+
+            if (currentUser && user.user_id === currentUser.id) {
+                currentUserName = user.full_name;
+                userDefaultMethodologies = user.default_methodologies.map(normalizeMethodology);
+                hasAppliedDefaultMethodologies = true;
+                setSelectedValues(".methodology-checkbox", userDefaultMethodologies);
+                visibleLimit = BOOKS_PAGE_SIZE;
+                updateAuthUI();
+                updateFilterSummary();
+                updateCatalog();
+            }
+        });
+
+        footer.append(saveBtn, feedback);
+        card.append(header, nameField, grid, footer);
+        coordUsersList.appendChild(card);
+    });
+}
+
 function renderManualLoanBookResults() {
     if (!manualLoanBookResults) return;
     const query = normalizeText(manualLoanBookSearch?.value || "");
@@ -1121,6 +1333,7 @@ async function loadActiveLoans() {
     myActiveLoans = [];
     isAdminUser = false;
     currentUserName = "";
+    userDefaultMethodologies = [];
     adminLoans = [];
     borrowersByBookId.clear();
 
@@ -1137,12 +1350,15 @@ async function loadActiveLoans() {
 
     const { data: profile } = await sb
         .from("profiles")
-        .select("role, full_name")
+        .select("role, full_name, default_methodologies")
         .eq("user_id", currentUser.id)
         .maybeSingle();
 
     isAdminUser = profile?.role === "admin";
     currentUserName = (profile?.full_name || currentUser.user_metadata?.full_name || "").trim();
+    userDefaultMethodologies = Array.isArray(profile?.default_methodologies)
+        ? profile.default_methodologies.map(normalizeMethodology)
+        : [];
 
     const { data, error } = await sb
         .from("loans")
@@ -1617,11 +1833,45 @@ reportForm?.addEventListener("submit", async (event) => {
 openAuthButton.addEventListener("click", () => openAuthModal(false));
 closeAuthDialogButton.addEventListener("click", closeAuthModal);
 toggleAuthModeButton.addEventListener("click", () => setAuthMode(!isRegisterMode));
+closeRecoveryDialogButton?.addEventListener("click", closeRecoveryModal);
 
-[authDialog, reportDialog, coordinatorDialog].forEach(dlg => {
+recoveryForm?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const pwd = recoveryPasswordInput.value;
+    const confirmPwd = recoveryPasswordConfirmInput.value;
+    if (pwd.length < 6) {
+        recoveryError.textContent = "Hasło musi mieć co najmniej 6 znaków.";
+        recoveryError.hidden = false;
+        return;
+    }
+    if (pwd !== confirmPwd) {
+        recoveryError.textContent = "Hasła nie są takie same.";
+        recoveryError.hidden = false;
+        return;
+    }
+    const sb = getSupabase();
+    if (!sb) return;
+
+    recoverySubmit.disabled = true;
+    recoveryError.hidden = true;
+    const { error } = await sb.auth.updateUser({ password: pwd });
+    recoverySubmit.disabled = false;
+
+    if (error) {
+        recoveryError.textContent = error.message || "Nie udało się zmienić hasła.";
+        recoveryError.hidden = false;
+        return;
+    }
+
+    closeRecoveryModal();
+    showToast("Hasło zostało zmienione.", "success");
+});
+
+[authDialog, recoveryDialog, reportDialog, coordinatorDialog].forEach(dlg => {
     dlg?.addEventListener("click", (event) => {
         if (event.target !== dlg) return;
         if (dlg === authDialog) closeAuthModal();
+        if (dlg === recoveryDialog) closeRecoveryModal();
         if (dlg === reportDialog) closeReportModal();
         if (dlg === coordinatorDialog) closeCoordinatorModal();
     });
@@ -1662,6 +1912,9 @@ historyRefreshButton?.addEventListener("click", loadAdminHistory);
 
 reportsStatusFilterSelect?.addEventListener("change", () => { reportsStatusFilter = reportsStatusFilterSelect.value; renderAdminReports(); });
 reportsRefreshButton?.addEventListener("click", loadAdminReports);
+
+coordUsersSearchInput?.addEventListener("input", () => { coordUsersSearchQuery = coordUsersSearchInput.value; renderAdminUsers(); });
+coordUsersRefreshButton?.addEventListener("click", loadAdminUsers);
 
 manualLoanBookSearch?.addEventListener("input", renderManualLoanBookResults);
 
@@ -1807,6 +2060,7 @@ document.addEventListener("keydown", (event) => {
         }
         closeCoordinatorModal();
         closeReportModal();
+        closeRecoveryModal();
         closeAuthModal();
     }
 });
@@ -1870,10 +2124,14 @@ async function initializeApp() {
         try {
             const { data } = await sb.auth.getSession();
             currentUser = data?.session?.user || null;
-            sb.auth.onAuthStateChange(async (_event, session) => {
+            sb.auth.onAuthStateChange(async (event, session) => {
                 currentUser = session?.user || null;
+                if (event === "PASSWORD_RECOVERY") {
+                    openRecoveryModal();
+                }
                 if (!currentUser) myLoansOnly = false;
                 await loadActiveLoans();
+                applyDefaultMethodologiesIfNeeded();
                 const books = await loadBooks();
                 catalogBooksCache = Array.isArray(books) ? books : [];
                 updateFilterSummary();
@@ -1898,6 +2156,7 @@ async function initializeApp() {
     populateMethodologies();
     populateCategories();
     applyUrlQuery();
+    applyDefaultMethodologiesIfNeeded();
     updateFilterSummary();
     updateCatalog();
 }
