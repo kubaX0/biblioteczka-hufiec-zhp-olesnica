@@ -106,6 +106,14 @@ function getBookCategories(book) {
     return book.category ? [book.category] : [];
 }
 
+function getBookAvailableQuantity(book) {
+    const total = Number(book.quantity) || 0;
+    if (book.available_quantity !== undefined && book.available_quantity !== null) {
+        return Math.max(0, Number(book.available_quantity) || 0);
+    }
+    return total;
+}
+
 async function loadBooks() {
     const sb = getSupabase();
 
@@ -150,12 +158,16 @@ function filterBooks(
     const favoriteKeys = options.favoriteKeys || new Set();
     const myLoansOnly = Boolean(options.myLoansOnly);
     const loanedBookIds = options.loanedBookIds || new Set();
+    const availableOnly = Boolean(options.availableOnly);
 
     return books.filter(book => {
         if (favoritesOnly && !favoriteKeys.has(getBookKey(book))) {
             return false;
         }
         if (myLoansOnly && !loanedBookIds.has(book.id)) {
+            return false;
+        }
+        if (availableOnly && getBookAvailableQuantity(book) <= 0) {
             return false;
         }
 
