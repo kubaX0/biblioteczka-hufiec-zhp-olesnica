@@ -23,23 +23,39 @@
             <div class="header-inner">
                 <div class="header-content">
 
-                    <div class="header-logo">
-                        <img src="img/logo.png" alt="Logo Hufca ZHP Oleśnica">
-                    </div>
+                    <div class="header-brand">
+                        <div class="header-logo">
+                            <img src="img/logo.png" alt="Logo Hufca ZHP Oleśnica">
+                        </div>
 
-                    <div class="header-text">
-                        <p class="header-eyebrow">HUFIEC ZHP OLEŚNICA • KATALOG ZBIORÓW</p>
-                        <h1>Biblioteczka harcerska</h1>
-                        <p class="header-description">
-                            Spis publikacji metodycznych, historycznych oraz obozowych
-                        </p>
+                        <div class="header-text">
+                            <p class="header-eyebrow">Hufiec ZHP Oleśnica &bull; Katalog zbiorów</p>
+                            <h1>Biblioteczka harcerska</h1>
+                            <p class="header-description">
+                                Publikacje metodyczne, historyczne oraz obozowe
+                            </p>
+                        </div>
                     </div>
 
                     <div class="header-actions">
                         <div class="auth-panel" id="auth-panel">
                             <span id="auth-status" class="auth-status">Gość (tylko przeglądanie)</span>
-                            <button type="button" id="open-auth-button" class="auth-button">Zaloguj / Załóż konto</button>
-                            <button type="button" id="logout-button" class="auth-button auth-button-ghost" hidden>Wyloguj</button>
+                            <div class="auth-panel-buttons">
+                                <button
+                                    type="button"
+                                    id="open-coordinator-button"
+                                    class="auth-button auth-button-coordinator"
+                                    hidden
+                                >
+                                    Panel koordynatora
+                                </button>
+                                <button type="button" id="open-auth-button" class="auth-button auth-button-primary">
+                                    Zaloguj / Załóż konto
+                                </button>
+                                <button type="button" id="logout-button" class="auth-button auth-button-ghost" hidden>
+                                    Wyloguj
+                                </button>
+                            </div>
                         </div>
 
                         <button
@@ -64,7 +80,7 @@
             <section class="search-section">
                 <div class="section-heading">
                     <h2>Znajdź książkę</h2>
-                    <p>Wyszukaj interesującą Cię pozycję po tytule lub autorze.</p>
+                    <p>Wyszukaj pozycję po tytule lub autorze.</p>
                 </div>
 
                 <div class="search-container">
@@ -93,9 +109,16 @@
             <!-- FILTROWANIE -->
             <section class="filters-section">
 
-                <div class="section-heading">
-                    <h2>Filtruj katalog</h2>
-                    <p>Możesz zaznaczyć kilka opcji jednocześnie.</p>
+                <div class="filters-top-bar">
+                    <div class="section-heading">
+                        <h2>Filtruj katalog</h2>
+                        <p id="active-filters-count" class="filters-status-pill">Brak aktywnych filtrów</p>
+                    </div>
+
+                    <label class="checkbox-inline available-toggle" for="available-only-checkbox">
+                        <input type="checkbox" id="available-only-checkbox">
+                        <span>Tylko dostępne teraz</span>
+                    </label>
                 </div>
 
                 <div class="filters-container">
@@ -103,29 +126,24 @@
                     <!-- METODYKI -->
                     <div class="filter-group">
                         <label>Metodyka</label>
-
                         <details class="multi-filter" id="methodology-filter">
                             <summary>Wszystkie metodyki</summary>
                             <div class="multi-filter-options" id="methodology-options"></div>
                         </details>
                     </div>
 
-
                     <!-- KATEGORIE -->
                     <div class="filter-group">
                         <label>Kategoria</label>
-
                         <details class="multi-filter" id="category-filter">
                             <summary>Wszystkie kategorie</summary>
                             <div class="multi-filter-options" id="category-options"></div>
                         </details>
                     </div>
 
-
                     <!-- SORTOWANIE -->
                     <div class="filter-group">
                         <label for="sort-filter">Sortowanie</label>
-
                         <select id="sort-filter">
                             <option value="title-asc">Tytuł A–Z</option>
                             <option value="title-desc">Tytuł Z–A</option>
@@ -138,20 +156,12 @@
 
                 </div>
 
-                <div class="filter-extra-row">
-                    <label class="checkbox-inline" for="available-only-checkbox">
-                        <input type="checkbox" id="available-only-checkbox">
-                        <span>Wyświetlaj tylko dostępne tytuły</span>
-                    </label>
-                </div>
-
-                <div class="filter-actions">
-                    <div class="filter-actions-left">
-                        <p id="active-filters-count">Nie wybrano dodatkowych filtrów</p>
+                <div class="filter-actions-grid">
+                    <div class="filter-actions-group" aria-label="Szybkie widoki">
                         <button
                             type="button"
                             id="favorites-only-button"
-                            class="favorites-toggle-button"
+                            class="pill-button favorites-toggle-button"
                             aria-pressed="false"
                         >
                             Wybrane (0)
@@ -159,15 +169,15 @@
                         <button
                             type="button"
                             id="clear-favorites-button"
-                            class="secondary-action-button"
+                            class="pill-button"
                             hidden
                         >
-                            Odznacz wszystkie
+                            Odznacz wybrane
                         </button>
                         <button
                             type="button"
                             id="my-loans-button"
-                            class="secondary-action-button"
+                            class="pill-button"
                             aria-pressed="false"
                             hidden
                         >
@@ -176,30 +186,21 @@
                         <button
                             type="button"
                             id="return-all-my-loans-button"
-                            class="secondary-action-button secondary-action-danger"
+                            class="pill-button pill-button-danger"
                             hidden
                         >
                             Zwróć wszystkie na raz
                         </button>
-                        <button
-                            type="button"
-                            id="open-coordinator-button"
-                            class="secondary-action-button secondary-action-accent"
-                            hidden
-                        >
-                            Panel koordynatora
-                        </button>
                     </div>
 
-                    <div class="filter-actions-right">
+                    <div class="filter-actions-group filter-actions-right" aria-label="Narzędzia filtrów">
                         <button
                             type="button"
                             id="copy-link-button"
-                            class="secondary-action-button"
+                            class="pill-button"
                         >
                             Kopiuj link do filtrów
                         </button>
-
                         <button
                             type="button"
                             id="reset-filters"
@@ -218,10 +219,7 @@
 
                 <div class="results-header">
                     <h2>Katalog książek</h2>
-
-                    <p id="results-count" aria-live="polite">
-                        Ładowanie katalogu...
-                    </p>
+                    <p id="results-count" aria-live="polite">Ładowanie katalogu...</p>
                 </div>
 
                 <div
@@ -244,10 +242,7 @@
 
                 <div id="no-results" class="no-results" hidden>
                     <h3>Nie znaleziono książek</h3>
-                    <p>
-                        Spróbuj zmienić wyszukiwaną frazę
-                        lub wybrane filtry.
-                    </p>
+                    <p>Spróbuj zmienić wyszukiwaną frazę lub wybrane filtry.</p>
                 </div>
 
             </section>
@@ -319,24 +314,28 @@
         </form>
     </dialog>
 
-    <!-- PANEL KOORDYNATORA -->
+    <!-- PANEL KOORDYNATORA (WSPÓLNY NAGŁÓWEK + ZAMKNIJ ZAWSZE WIDOCZNY) -->
     <dialog id="coordinator-dialog" class="auth-dialog coordinator-dialog">
         <div class="coordinator-shell">
             <div class="coordinator-header">
                 <div>
                     <h2>Panel koordynatora</h2>
-                    <p class="auth-hint">Wypożyczenia, wpisy „na kartkę” oraz zarządzanie katalogiem.</p>
+                    <p class="auth-hint">Wypożyczenia, wpisy „na kartkę”, historia oraz zarządzanie katalogiem.</p>
                 </div>
                 <div class="coordinator-header-actions">
-                    <button type="button" id="export-loans-csv" class="show-all-button">Eksport CSV</button>
+                    <button type="button" id="export-loans-csv" class="show-all-button">Eksport wypożyczeń CSV</button>
+                    <button type="button" id="export-catalog-csv" class="pill-button">Eksport katalogu CSV</button>
                     <button type="button" id="close-coordinator-dialog" class="reset-button">Zamknij</button>
                 </div>
             </div>
+
+            <div class="coordinator-stats" id="coordinator-stats"></div>
 
             <div class="coordinator-tabs" role="tablist">
                 <button type="button" class="coord-tab is-active" data-coord-tab="loans">Wypożyczenia</button>
                 <button type="button" class="coord-tab" data-coord-tab="manual">Wpis „na kartkę”</button>
                 <button type="button" class="coord-tab" data-coord-tab="books">Książki (dodaj / edytuj)</button>
+                <button type="button" class="coord-tab" data-coord-tab="history">Historia wypożyczeń</button>
             </div>
 
             <!-- ZAKŁADKA 1: WYPOŻYCZENIA -->
@@ -352,7 +351,10 @@
                         <option value="14">14+ dni</option>
                         <option value="30">30+ dni (przeterminowane)</option>
                     </select>
-                    <button type="button" id="coordinator-clear-person" class="secondary-action-button" hidden>
+                    <button type="button" id="coordinator-copy-reminder" class="pill-button" hidden>
+                        Kopiuj przypomnienie
+                    </button>
+                    <button type="button" id="coordinator-clear-person" class="pill-button" hidden>
                         Pokaż wszystkie osoby
                     </button>
                 </div>
@@ -364,19 +366,31 @@
             <!-- ZAKŁADKA 2: WPIS "NA KARTKĘ" -->
             <div id="coord-tab-manual" class="coord-tabpanel" hidden>
                 <form id="manual-loan-form" class="coord-form">
-                    <label class="auth-field">
-                        <span>Książka (tylko z wolnymi egzemplarzami)</span>
-                        <select id="manual-loan-book" required></select>
-                    </label>
-                    <label class="auth-field">
-                        <span>Imię i nazwisko wypożyczającego (z listy papierowej)</span>
-                        <input type="text" id="manual-loan-borrower" required placeholder="np. dh. Anna Nowak">
-                    </label>
-                    <label class="auth-field">
-                        <span>Notatka / kontakt (opcjonalnie)</span>
-                        <input type="text" id="manual-loan-note" placeholder="np. kurs drużynowych, tel. 600...">
-                    </label>
-                    <p id="manual-loan-feedback" class="auth-hint" aria-live="polite"></p>
+                    <div class="auth-field">
+                        <span>Wyszukaj i wybierz książkę (z wolnymi egzemplarzami)</span>
+                        <input
+                            type="search"
+                            id="manual-loan-book-search"
+                            placeholder="Wpisz fragment tytułu lub autora..."
+                            autocomplete="off"
+                        >
+                        <input type="hidden" id="manual-loan-book-id">
+                        <p id="manual-loan-selected-info" class="coord-selected-hint">Nie wybrano jeszcze książki.</p>
+                        <div id="manual-loan-book-results" class="coord-search-results"></div>
+                    </div>
+
+                    <div class="coord-form-grid">
+                        <label class="auth-field">
+                            <span>Imię i nazwisko wypożyczającego</span>
+                            <input type="text" id="manual-loan-borrower" required placeholder="np. dh. Anna Nowak">
+                        </label>
+                        <label class="auth-field">
+                            <span>Notatka / kontakt (opcjonalnie)</span>
+                            <input type="text" id="manual-loan-note" placeholder="np. kurs drużynowych, tel. 600...">
+                        </label>
+                    </div>
+
+                    <p id="manual-loan-feedback" class="coord-feedback" aria-live="polite"></p>
                     <div class="auth-actions">
                         <button type="submit" class="load-more-button">Zapisz wypożyczenie na kartkę</button>
                     </div>
@@ -387,45 +401,94 @@
             <div id="coord-tab-books" class="coord-tabpanel" hidden>
                 <div class="coord-book-picker">
                     <label class="auth-field">
-                        <span>Wybierz istniejącą książkę do edycji (lub zostaw „Nowa pozycja”)</span>
-                        <select id="coord-book-select">
-                            <option value="">+ Nowa pozycja książkowa</option>
-                        </select>
+                        <span>Znajdź książkę do edycji (lub zostaw „Nowa pozycja”)</span>
+                        <input
+                            type="search"
+                            id="coord-book-filter"
+                            placeholder="Filtruj listę książek po tytule lub autorze..."
+                            autocomplete="off"
+                        >
                     </label>
+                    <select id="coord-book-select" aria-label="Wybierz książkę do edycji">
+                        <option value="">+ Nowa pozycja książkowa</option>
+                    </select>
                 </div>
 
                 <form id="coord-book-form" class="coord-form">
-                    <label class="auth-field">
-                        <span>Tytuł</span>
-                        <input type="text" id="coord-book-title" required placeholder="Pełny tytuł publikacji">
-                    </label>
-                    <label class="auth-field">
-                        <span>Autor (opcjonalnie, można dopisać później)</span>
-                        <input type="text" id="coord-book-author" placeholder="np. Aleksander Kamiński">
-                    </label>
                     <div class="coord-form-grid">
                         <label class="auth-field">
-                            <span>Liczba egzemplarzy</span>
-                            <input type="number" id="coord-book-quantity" min="1" value="1" required>
+                            <span>Tytuł</span>
+                            <input type="text" id="coord-book-title" required placeholder="Pełny tytuł publikacji">
                         </label>
                         <label class="auth-field">
-                            <span>Metodyki (oddzielone przecinkiem, np. harcerze-starsi)</span>
-                            <input type="text" id="coord-book-methodologies" placeholder="np. kadra-harcerska, wedrownicy">
+                            <span>Autor (opcjonalnie)</span>
+                            <input type="text" id="coord-book-author" placeholder="np. Aleksander Kamiński">
                         </label>
                     </div>
-                    <label class="auth-field">
-                        <span>Kategorie (oddzielone przecinkiem)</span>
-                        <input type="text" id="coord-book-categories" placeholder="np. Obóz, Metodyka, Musztra">
+
+                    <label class="auth-field" style="max-width: 220px;">
+                        <span>Liczba egzemplarzy</span>
+                        <input type="number" id="coord-book-quantity" min="1" value="1" required>
                     </label>
-                    <p id="coord-book-feedback" class="auth-hint" aria-live="polite"></p>
+
+                    <div class="auth-field">
+                        <span>Metodyki (zaznacz z listy)</span>
+                        <div id="coord-book-methodologies-list" class="coord-checkbox-grid"></div>
+                    </div>
+
+                    <div class="auth-field">
+                        <span>Kategorie (zaznacz istniejące)</span>
+                        <div id="coord-book-categories-list" class="coord-checkbox-grid"></div>
+                    </div>
+
+                    <label class="auth-field">
+                        <span>Inna / nowa kategoria (opcjonalnie, oddziel przecinkiem)</span>
+                        <input type="text" id="coord-book-categories-custom" placeholder="np. Historia hufca, Gry terenowe">
+                    </label>
+
+                    <p id="coord-book-feedback" class="coord-feedback" aria-live="polite"></p>
                     <div class="auth-actions">
                         <button type="submit" id="coord-book-submit" class="load-more-button">Dodaj książkę</button>
                         <button type="button" id="coord-book-reset" class="reset-button">Wyczyść formularz</button>
                     </div>
                 </form>
             </div>
+
+            <!-- ZAKŁADKA 4: HISTORIA WYPOŻYCZEŃ -->
+            <div id="coord-tab-history" class="coord-tabpanel" hidden>
+                <div class="coord-toolbar">
+                    <input
+                        type="search"
+                        id="history-search"
+                        placeholder="Filtruj historię po osobie, tytule lub notatce..."
+                    >
+                    <select id="history-status-filter">
+                        <option value="all">Wszystkie wpisy</option>
+                        <option value="active">Tylko aktywne</option>
+                        <option value="returned">Tylko zwrócone</option>
+                        <option value="manual">Tylko „na kartkę”</option>
+                    </select>
+                    <button type="button" id="history-refresh-button" class="pill-button">Odśwież</button>
+                </div>
+                <div id="coord-history-list" class="coord-scroll-area"></div>
+            </div>
         </div>
     </dialog>
+
+    <!-- MODAL POTWIERDZENIA AKCJI (zamiast confirm()) -->
+    <dialog id="confirm-dialog" class="auth-dialog confirm-dialog">
+        <div class="auth-form">
+            <h2 id="confirm-dialog-title">Potwierdź akcję</h2>
+            <p id="confirm-dialog-message" class="auth-hint"></p>
+            <div class="auth-actions">
+                <button type="button" id="confirm-dialog-ok" class="load-more-button">Potwierdź</button>
+                <button type="button" id="confirm-dialog-cancel" class="reset-button">Anuluj</button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- TOASTY POWIADOMIEŃ -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
     <button
         type="button"
@@ -434,7 +497,7 @@
         aria-label="Wróć na górę strony"
         hidden
     >
-        ↑ Góra
+        &uarr; Góra
     </button>
 
 
