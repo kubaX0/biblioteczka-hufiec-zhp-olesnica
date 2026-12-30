@@ -106,9 +106,7 @@
 
                         <details class="multi-filter" id="methodology-filter">
                             <summary>Wszystkie metodyki</summary>
-                            <div class="multi-filter-options" id="methodology-options">
-                                <!-- Opcje generowane przez JavaScript -->
-                            </div>
+                            <div class="multi-filter-options" id="methodology-options"></div>
                         </details>
                     </div>
 
@@ -119,9 +117,7 @@
 
                         <details class="multi-filter" id="category-filter">
                             <summary>Wszystkie kategorie</summary>
-                            <div class="multi-filter-options" id="category-options">
-                                <!-- Opcje generowane przez JavaScript -->
-                            </div>
+                            <div class="multi-filter-options" id="category-options"></div>
                         </details>
                     </div>
 
@@ -140,6 +136,13 @@
                         </select>
                     </div>
 
+                </div>
+
+                <div class="filter-extra-row">
+                    <label class="checkbox-inline" for="available-only-checkbox">
+                        <input type="checkbox" id="available-only-checkbox">
+                        <span>Wyświetlaj tylko dostępne tytuły</span>
+                    </label>
                 </div>
 
                 <div class="filter-actions">
@@ -172,8 +175,16 @@
                         </button>
                         <button
                             type="button"
+                            id="return-all-my-loans-button"
+                            class="secondary-action-button secondary-action-danger"
+                            hidden
+                        >
+                            Zwróć wszystkie na raz
+                        </button>
+                        <button
+                            type="button"
                             id="open-coordinator-button"
-                            class="secondary-action-button"
+                            class="secondary-action-button secondary-action-accent"
                             hidden
                         >
                             Panel koordynatora
@@ -217,9 +228,7 @@
                     id="books-container"
                     class="books-container"
                     aria-live="polite"
-                >
-                    <!-- Książki generowane przez JavaScript -->
-                </div>
+                ></div>
 
                 <div id="pagination-controls" class="pagination-controls" hidden>
                     <p id="pagination-info" class="pagination-info"></p>
@@ -279,6 +288,7 @@
 
     </div>
 
+    <!-- LOGOWANIE / REJESTRACJA -->
     <dialog id="auth-dialog" class="auth-dialog">
         <form id="auth-form" class="auth-form" novalidate>
             <h2 id="auth-dialog-title">Logowanie</h2>
@@ -309,38 +319,111 @@
         </form>
     </dialog>
 
-    <dialog id="coordinator-dialog" class="auth-dialog" style="max-width: 920px; width: min(94vw, 920px);">
-        <div class="auth-form" style="gap: 14px;">
-            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;">
+    <!-- PANEL KOORDYNATORA -->
+    <dialog id="coordinator-dialog" class="auth-dialog coordinator-dialog">
+        <div class="coordinator-shell">
+            <div class="coordinator-header">
                 <div>
-                    <h2 style="margin: 0;">Panel koordynatora</h2>
-                    <p class="auth-hint" style="margin: 4px 0 0;">Podgląd własnych i cudzych wypożyczeń, czas trwania oraz szybkie zwroty.</p>
+                    <h2>Panel koordynatora</h2>
+                    <p class="auth-hint">Wypożyczenia, wpisy „na kartkę” oraz zarządzanie katalogiem.</p>
                 </div>
-                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <div class="coordinator-header-actions">
                     <button type="button" id="export-loans-csv" class="show-all-button">Eksport CSV</button>
                     <button type="button" id="close-coordinator-dialog" class="reset-button">Zamknij</button>
                 </div>
             </div>
 
-            <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
-                <input
-                    type="search"
-                    id="coordinator-search"
-                    placeholder="Szukaj po imieniu, nazwisku, mailu lub tytule..."
-                    style="flex: 1 1 260px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px;"
-                >
-                <select id="coordinator-duration-filter" style="padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;">
-                    <option value="all">Wszystkie czasy</option>
-                    <option value="14">14+ dni</option>
-                    <option value="30">30+ dni (przeterminowane)</option>
-                </select>
-                <button type="button" id="coordinator-clear-person" class="secondary-action-button" hidden>
-                    Pokaż wszystkie osoby
-                </button>
+            <div class="coordinator-tabs" role="tablist">
+                <button type="button" class="coord-tab is-active" data-coord-tab="loans">Wypożyczenia</button>
+                <button type="button" class="coord-tab" data-coord-tab="manual">Wpis „na kartkę”</button>
+                <button type="button" class="coord-tab" data-coord-tab="books">Książki (dodaj / edytuj)</button>
             </div>
 
-            <div id="coordinator-borrowers-summary" style="display: flex; flex-wrap: wrap; gap: 6px;"></div>
-            <div id="coordinator-content" style="display: grid; gap: 14px; max-height: 62vh; overflow-y: auto; padding-right: 4px;"></div>
+            <!-- ZAKŁADKA 1: WYPOŻYCZENIA -->
+            <div id="coord-tab-loans" class="coord-tabpanel">
+                <div class="coord-toolbar">
+                    <input
+                        type="search"
+                        id="coordinator-search"
+                        placeholder="Szukaj po osobie, notatce, mailu lub tytule..."
+                    >
+                    <select id="coordinator-duration-filter">
+                        <option value="all">Wszystkie czasy</option>
+                        <option value="14">14+ dni</option>
+                        <option value="30">30+ dni (przeterminowane)</option>
+                    </select>
+                    <button type="button" id="coordinator-clear-person" class="secondary-action-button" hidden>
+                        Pokaż wszystkie osoby
+                    </button>
+                </div>
+
+                <div id="coordinator-borrowers-summary" class="coord-chips"></div>
+                <div id="coordinator-content" class="coord-scroll-area"></div>
+            </div>
+
+            <!-- ZAKŁADKA 2: WPIS "NA KARTKĘ" -->
+            <div id="coord-tab-manual" class="coord-tabpanel" hidden>
+                <form id="manual-loan-form" class="coord-form">
+                    <label class="auth-field">
+                        <span>Książka (tylko z wolnymi egzemplarzami)</span>
+                        <select id="manual-loan-book" required></select>
+                    </label>
+                    <label class="auth-field">
+                        <span>Imię i nazwisko wypożyczającego (z listy papierowej)</span>
+                        <input type="text" id="manual-loan-borrower" required placeholder="np. dh. Anna Nowak">
+                    </label>
+                    <label class="auth-field">
+                        <span>Notatka / kontakt (opcjonalnie)</span>
+                        <input type="text" id="manual-loan-note" placeholder="np. kurs drużynowych, tel. 600...">
+                    </label>
+                    <p id="manual-loan-feedback" class="auth-hint" aria-live="polite"></p>
+                    <div class="auth-actions">
+                        <button type="submit" class="load-more-button">Zapisz wypożyczenie na kartkę</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- ZAKŁADKA 3: KSIĄŻKI (DODAWANIE / EDYCJA) -->
+            <div id="coord-tab-books" class="coord-tabpanel" hidden>
+                <div class="coord-book-picker">
+                    <label class="auth-field">
+                        <span>Wybierz istniejącą książkę do edycji (lub zostaw „Nowa pozycja”)</span>
+                        <select id="coord-book-select">
+                            <option value="">+ Nowa pozycja książkowa</option>
+                        </select>
+                    </label>
+                </div>
+
+                <form id="coord-book-form" class="coord-form">
+                    <label class="auth-field">
+                        <span>Tytuł</span>
+                        <input type="text" id="coord-book-title" required placeholder="Pełny tytuł publikacji">
+                    </label>
+                    <label class="auth-field">
+                        <span>Autor (opcjonalnie, można dopisać później)</span>
+                        <input type="text" id="coord-book-author" placeholder="np. Aleksander Kamiński">
+                    </label>
+                    <div class="coord-form-grid">
+                        <label class="auth-field">
+                            <span>Liczba egzemplarzy</span>
+                            <input type="number" id="coord-book-quantity" min="1" value="1" required>
+                        </label>
+                        <label class="auth-field">
+                            <span>Metodyki (oddzielone przecinkiem, np. harcerze-starsi)</span>
+                            <input type="text" id="coord-book-methodologies" placeholder="np. kadra-harcerska, wedrownicy">
+                        </label>
+                    </div>
+                    <label class="auth-field">
+                        <span>Kategorie (oddzielone przecinkiem)</span>
+                        <input type="text" id="coord-book-categories" placeholder="np. Obóz, Metodyka, Musztra">
+                    </label>
+                    <p id="coord-book-feedback" class="auth-hint" aria-live="polite"></p>
+                    <div class="auth-actions">
+                        <button type="submit" id="coord-book-submit" class="load-more-button">Dodaj książkę</button>
+                        <button type="button" id="coord-book-reset" class="reset-button">Wyczyść formularz</button>
+                    </div>
+                </form>
+            </div>
         </div>
     </dialog>
 
