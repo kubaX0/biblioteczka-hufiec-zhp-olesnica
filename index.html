@@ -65,7 +65,7 @@
 
     <div class="app-container" id="top">
 
-        <!-- NOWY NAGŁÓWEK (DWUPASMOWY SZTANDAR) -->
+        <!-- NAGŁÓWEK -->
         <header class="header">
             <div class="header-topbar">
                 <div class="header-topbar-inner">
@@ -116,7 +116,6 @@
             </div>
         </header>
 
-
         <!-- GŁÓWNA TREŚĆ -->
         <main class="main-content">
 
@@ -148,7 +147,6 @@
                     </button>
                 </div>
             </section>
-
 
             <!-- FILTROWANIE -->
             <section class="filters-section">
@@ -253,7 +251,6 @@
 
             </section>
 
-
             <!-- WYNIKI -->
             <section class="results-section">
 
@@ -288,7 +285,6 @@
             </section>
 
         </main>
-
 
         <!-- STOPKA -->
         <footer class="footer">
@@ -354,6 +350,31 @@
         </form>
     </dialog>
 
+    <!-- USTAWIENIE NOWEGO HASŁA PO LINKU RESETUJĄCYM -->
+    <dialog id="recovery-dialog" class="auth-dialog">
+        <form id="recovery-form" class="auth-form" novalidate>
+            <h2>Ustaw nowe hasło</h2>
+            <p class="auth-hint">Wpisz nowe hasło dla swojego konta (min. 6 znaków).</p>
+
+            <label class="auth-field">
+                <span>Nowe hasło</span>
+                <input type="password" id="recovery-password" required minlength="6" autocomplete="new-password">
+            </label>
+
+            <label class="auth-field">
+                <span>Powtórz nowe hasło</span>
+                <input type="password" id="recovery-password-confirm" required minlength="6" autocomplete="new-password">
+            </label>
+
+            <p id="recovery-error" class="auth-error" hidden></p>
+
+            <div class="auth-actions">
+                <button type="submit" id="recovery-submit" class="load-more-button">Zapisz nowe hasło</button>
+                <button type="button" id="close-recovery-dialog" class="reset-button">Anuluj</button>
+            </div>
+        </form>
+    </dialog>
+
     <!-- ZGŁOSZENIE UWAGI / USZKODZENIA -->
     <dialog id="report-dialog" class="auth-dialog">
         <form id="report-form" class="auth-form">
@@ -400,7 +421,7 @@
             <div class="coordinator-header">
                 <div>
                     <h2>Panel koordynatora</h2>
-                    <p class="auth-hint">Wypożyczenia, wpisy „na kartkę”, historia, zgłoszenia i katalog.</p>
+                    <p class="auth-hint">Wypożyczenia, wpisy „na kartkę”, historia, zgłoszenia, katalog i użytkownicy.</p>
                 </div>
                 <div class="coordinator-header-actions">
                     <button type="button" id="export-loans-csv" class="show-all-button">Eksport wypożyczeń CSV</button>
@@ -418,6 +439,7 @@
                 <button type="button" class="coord-tab" data-coord-tab="books">Książki (dodaj / edytuj)</button>
                 <button type="button" class="coord-tab" data-coord-tab="history">Historia</button>
                 <button type="button" class="coord-tab" data-coord-tab="reports">Zgłoszenia</button>
+                <button type="button" class="coord-tab" data-coord-tab="users">Użytkownicy</button>
             </div>
 
             <!-- ZAKŁADKA 1: WYPOŻYCZENIA -->
@@ -585,6 +607,19 @@
                 </div>
                 <div id="coord-reports-list" class="coord-scroll-area"></div>
             </div>
+
+            <!-- ZAKŁADKA 6: UŻYTKOWNICY -->
+            <div id="coord-tab-users" class="coord-tabpanel" hidden>
+                <div class="coord-toolbar">
+                    <input
+                        type="search"
+                        id="coord-users-search"
+                        placeholder="Szukaj użytkownika po imieniu, nazwisku lub mailu..."
+                    >
+                    <button type="button" id="coord-users-refresh" class="pill-button">Odśwież</button>
+                </div>
+                <div id="coord-users-list" class="coord-scroll-area"></div>
+            </div>
         </div>
     </dialog>
 
@@ -612,7 +647,6 @@
     >
         &uarr; Góra
     </button>
-
 
     <!-- SKRYPTY -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
