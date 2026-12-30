@@ -276,6 +276,13 @@ function getTotalCopies(bookList = books) {
     );
 }
 
+function getTotalAvailableCopies(bookList = books) {
+    return bookList.reduce(
+        (total, book) => total + getBookAvailableQuantity(book),
+        0
+    );
+}
+
 function getTotalTitles(bookList = books) {
     return bookList.length;
 }

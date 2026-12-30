@@ -19,6 +19,8 @@ let isAdminUser = false;
 let activeLoansByBookId = new Map();
 let myActiveLoans = [];
 let adminLoans = [];
+let adminHistory = [];
+let borrowersByBookId = new Map();
 let catalogBooksCache = [];
 let isRegisterMode = false;
 let busyBookId = null;
@@ -27,6 +29,10 @@ let bulkReturning = false;
 let coordinatorSearchQuery = "";
 let coordinatorMinDays = 0;
 let coordinatorSelectedBorrowerKey = "";
+let historySearchQuery = "";
+let historyStatusFilter = "all";
+
+let pendingConfirmResolver = null;
 
 const searchInput = document.getElementById("search-input");
 const clearSearchButton = document.getElementById("clear-search");
@@ -68,28 +74,48 @@ const closeAuthDialogButton = document.getElementById("close-auth-dialog");
 const coordinatorDialog = document.getElementById("coordinator-dialog");
 const closeCoordinatorDialogButton = document.getElementById("close-coordinator-dialog");
 const exportLoansCsvButton = document.getElementById("export-loans-csv");
+const exportCatalogCsvButton = document.getElementById("export-catalog-csv");
+const coordinatorStatsElement = document.getElementById("coordinator-stats");
 const coordinatorSearchInput = document.getElementById("coordinator-search");
 const coordinatorDurationFilter = document.getElementById("coordinator-duration-filter");
+const coordinatorCopyReminderButton = document.getElementById("coordinator-copy-reminder");
 const coordinatorClearPersonButton = document.getElementById("coordinator-clear-person");
 const coordinatorBorrowersSummary = document.getElementById("coordinator-borrowers-summary");
 const coordinatorContent = document.getElementById("coordinator-content");
 
 const manualLoanForm = document.getElementById("manual-loan-form");
-const manualLoanBookSelect = document.getElementById("manual-loan-book");
+const manualLoanBookSearch = document.getElementById("manual-loan-book-search");
+const manualLoanBookIdInput = document.getElementById("manual-loan-book-id");
+const manualLoanSelectedInfo = document.getElementById("manual-loan-selected-info");
+const manualLoanBookResults = document.getElementById("manual-loan-book-results");
 const manualLoanBorrowerInput = document.getElementById("manual-loan-borrower");
 const manualLoanNoteInput = document.getElementById("manual-loan-note");
 const manualLoanFeedback = document.getElementById("manual-loan-feedback");
 
+const coordBookFilterInput = document.getElementById("coord-book-filter");
 const coordBookSelect = document.getElementById("coord-book-select");
 const coordBookForm = document.getElementById("coord-book-form");
 const coordBookTitleInput = document.getElementById("coord-book-title");
 const coordBookAuthorInput = document.getElementById("coord-book-author");
 const coordBookQuantityInput = document.getElementById("coord-book-quantity");
-const coordBookMethodologiesInput = document.getElementById("coord-book-methodologies");
-const coordBookCategoriesInput = document.getElementById("coord-book-categories");
+const coordBookMethodologiesList = document.getElementById("coord-book-methodologies-list");
+const coordBookCategoriesList = document.getElementById("coord-book-categories-list");
+const coordBookCategoriesCustomInput = document.getElementById("coord-book-categories-custom");
 const coordBookFeedback = document.getElementById("coord-book-feedback");
 const coordBookSubmit = document.getElementById("coord-book-submit");
 const coordBookReset = document.getElementById("coord-book-reset");
+
+const historySearchInput = document.getElementById("history-search");
+const historyStatusFilterSelect = document.getElementById("history-status-filter");
+const historyRefreshButton = document.getElementById("history-refresh-button");
+const coordHistoryList = document.getElementById("coord-history-list");
+
+const confirmDialog = document.getElementById("confirm-dialog");
+const confirmDialogTitle = document.getElementById("confirm-dialog-title");
+const confirmDialogMessage = document.getElementById("confirm-dialog-message");
+const confirmDialogOk = document.getElementById("confirm-dialog-ok");
+const confirmDialogCancel = document.getElementById("confirm-dialog-cancel");
+const toastContainer = document.getElementById("toast-container");
 
 const resultsCount = document.getElementById("results-count");
 const booksContainer = document.getElementById("books-container");
@@ -114,6 +140,56 @@ const methodologyColors = {
     "inne-harcerskie": ["#80539b", "#5d2f88"],
     "nieharcerskie": ["#c7833f", "#a3521f"]
 };
+
+function showToast(message, type = "info") {
+    if (!toastContainer) return;
+    const toast = document.createElement("div");
+    toast.className = `toast-item${type === "success" ? " is-success" : type === "error" ? " is-error" : ""}`;
+    toast.textContent = message;
+    toastContainer.appendChild(toast);
+
+    setTimeout(() => {
+        toast.remove();
+    }, 3200);
+}
+
+function askConfirm(title, message) {
+    if (!confirmDialog || typeof confirmDialog.showModal !== "function") {
+        return Promise.resolve(window.confirm(message));
+    }
+    confirmDialogTitle.textContent = title;
+    confirmDialogMessage.textContent = message;
+
+    return new Promise(resolve => {
+        pendingConfirmResolver = resolve;
+        confirmDialog.showModal();
+    });
+}
+
+confirmDialogOk?.addEventListener("click", () => {
+    confirmDialog.close();
+    if (pendingConfirmResolver) {
+        pendingConfirmResolver(true);
+        pendingConfirmResolver = null;
+    }
+});
+
+confirmDialogCancel?.addEventListener("click", () => {
+    confirmDialog.close();
+    if (pendingConfirmResolver) {
+        pendingConfirmResolver(false);
+        pendingConfirmResolver = null;
+    }
+});
+
+confirmDialog?.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    confirmDialog.close();
+    if (pendingConfirmResolver) {
+        pendingConfirmResolver(false);
+        pendingConfirmResolver = null;
+    }
+});
 
 function hasSupabaseConfig() {
     return Boolean(
@@ -197,6 +273,8 @@ function updateAuthUI() {
         currentUserName = "";
         myActiveLoans = [];
         adminLoans = [];
+        adminHistory = [];
+        borrowersByBookId.clear();
         coordinatorSelectedBorrowerKey = "";
         closeCoordinatorModal();
     }
@@ -238,7 +316,7 @@ function openAuthModal(register = false) {
 }
 
 function closeAuthModal() {
-    if (typeof authDialog.close === "function") {
+    if (authDialog.open && typeof authDialog.close === "function") {
         authDialog.close();
     } else {
         authDialog.removeAttribute("open");
@@ -252,14 +330,22 @@ function setCoordinatorTab(tabName) {
     document.querySelectorAll(".coord-tabpanel").forEach(panel => {
         panel.hidden = panel.id !== `coord-tab-${tabName}`;
     });
-    if (tabName === "manual") populateManualLoanBooks();
-    if (tabName === "books") populateCoordinatorBookSelect();
+    if (tabName === "manual") renderManualLoanBookResults();
+    if (tabName === "books") {
+        populateCoordinatorBookSelect();
+        renderBookFormCheckboxes();
+    }
+    if (tabName === "history") {
+        loadAdminHistory();
+    }
 }
 
 function openCoordinatorModal() {
     if (!coordinatorDialog || !currentUser || !isAdminUser) return;
-    populateManualLoanBooks();
+    renderCoordinatorStats();
+    renderManualLoanBookResults();
     populateCoordinatorBookSelect();
+    renderBookFormCheckboxes();
     renderCoordinatorModal();
     if (typeof coordinatorDialog.showModal === "function") {
         coordinatorDialog.showModal();
@@ -289,13 +375,56 @@ function getLoanBorrowerLabel(loan) {
     return (loan.borrower_name || loan.borrower_email || loan.user_id || "").trim();
 }
 
+function getBorrowerKey(loan) {
+    return loan.user_id || `manual:${getLoanBorrowerLabel(loan)}`;
+}
+
+function rebuildBorrowersMap() {
+    borrowersByBookId.clear();
+    adminLoans.forEach(loan => {
+        const list = borrowersByBookId.get(loan.book_id) || [];
+        list.push({
+            name: getLoanBorrowerLabel(loan),
+            isManual: Boolean(loan.is_manual),
+            days: Number(loan.days_borrowed ?? 0)
+        });
+        borrowersByBookId.set(loan.book_id, list);
+    });
+}
+
+function renderCoordinatorStats() {
+    if (!coordinatorStatsElement) return;
+    const totalActive = adminLoans.length;
+    const manualCount = adminLoans.filter(l => l.is_manual).length;
+    const overdueCount = adminLoans.filter(l => Number(l.days_borrowed ?? 0) >= 30).length;
+
+    coordinatorStatsElement.innerHTML = "";
+    const cards = [
+        { label: "Aktywne wypożyczenia", value: totalActive, alert: false },
+        { label: "Wpisy „na kartkę”", value: manualCount, alert: false },
+        { label: "30+ dni (przeterminowane)", value: overdueCount, alert: overdueCount > 0 }
+    ];
+
+    cards.forEach(c => {
+        const card = document.createElement("div");
+        card.className = `coord-stat-card${c.alert ? " is-alert" : ""}`;
+        const label = document.createElement("div");
+        label.className = "coord-stat-label";
+        label.textContent = c.label;
+        const val = document.createElement("div");
+        val.className = "coord-stat-value";
+        val.textContent = String(c.value);
+        card.append(label, val);
+        coordinatorStatsElement.appendChild(card);
+    });
+}
+
 function matchesCoordinatorFilters(loan) {
     const days = Number(loan.days_borrowed ?? 0);
     if (coordinatorMinDays > 0 && days < coordinatorMinDays) return false;
 
-    if (coordinatorSelectedBorrowerKey) {
-        const key = loan.user_id || `manual:${getLoanBorrowerLabel(loan)}`;
-        if (key !== coordinatorSelectedBorrowerKey) return false;
+    if (coordinatorSelectedBorrowerKey && getBorrowerKey(loan) !== coordinatorSelectedBorrowerKey) {
+        return false;
     }
 
     const q = normalizeText(coordinatorSearchQuery);
@@ -346,13 +475,15 @@ function createLoanRow(loan, isOwn) {
 function renderCoordinatorModal() {
     if (!coordinatorContent || !coordinatorBorrowersSummary || !currentUser || !isAdminUser) return;
 
+    renderCoordinatorStats();
+
     const filtered = adminLoans.filter(matchesCoordinatorFilters);
     const ownLoans = filtered.filter(l => l.user_id && l.user_id === currentUser.id);
     const othersLoans = filtered.filter(l => !l.user_id || l.user_id !== currentUser.id);
 
     const countsByBorrower = new Map();
     adminLoans.forEach(loan => {
-        const key = loan.user_id || `manual:${getLoanBorrowerLabel(loan)}`;
+        const key = getBorrowerKey(loan);
         const current = countsByBorrower.get(key) || {
             key,
             label: loan.user_id === currentUser.id
@@ -372,9 +503,9 @@ function renderCoordinatorModal() {
         .forEach(person => {
             const chip = document.createElement("button");
             chip.type = "button";
-            chip.className = "secondary-action-button";
+            chip.className = "pill-button";
             const active = coordinatorSelectedBorrowerKey === person.key;
-            if (active) chip.classList.add("secondary-action-accent");
+            chip.setAttribute("aria-pressed", String(active));
             chip.textContent = `${person.label}: ${person.count}${person.maxDays >= 30 ? " (!)" : ""}`;
             chip.addEventListener("click", () => {
                 coordinatorSelectedBorrowerKey = active ? "" : person.key;
@@ -385,6 +516,9 @@ function renderCoordinatorModal() {
 
     if (coordinatorClearPersonButton) {
         coordinatorClearPersonButton.hidden = !coordinatorSelectedBorrowerKey;
+    }
+    if (coordinatorCopyReminderButton) {
+        coordinatorCopyReminderButton.hidden = !coordinatorSelectedBorrowerKey;
     }
 
     coordinatorContent.innerHTML = "";
@@ -426,38 +560,182 @@ function renderCoordinatorModal() {
     coordinatorContent.append(ownSection, othersSection);
 }
 
-function populateManualLoanBooks() {
-    if (!manualLoanBookSelect) return;
-    manualLoanBookSelect.innerHTML = "";
+async function loadAdminHistory() {
+    if (!coordHistoryList || !isAdminUser) return;
+    const sb = getSupabase();
+    if (!sb) return;
 
-    const availableBooks = catalogBooksCache.filter(b => getBookAvailableQuantity(b) > 0);
-
-    if (availableBooks.length === 0) {
-        const opt = document.createElement("option");
-        opt.value = "";
-        opt.textContent = "Brak książek z wolnymi egzemplarzami";
-        manualLoanBookSelect.appendChild(opt);
+    coordHistoryList.innerHTML = `<p class="auth-hint">Ładowanie historii...</p>`;
+    const { data, error } = await sb.rpc("get_admin_loan_history", { p_limit: 300 });
+    if (error) {
+        coordHistoryList.innerHTML = `<p class="auth-hint">Nie udało się pobrać historii wypożyczeń.</p>`;
         return;
     }
 
-    availableBooks.forEach(book => {
-        const opt = document.createElement("option");
-        opt.value = String(book.id);
-        const avail = getBookAvailableQuantity(book);
-        opt.textContent = `${book.title} (wolne: ${avail}/${book.quantity})`;
-        manualLoanBookSelect.appendChild(opt);
+    adminHistory = Array.isArray(data) ? data : [];
+    renderAdminHistory();
+}
+
+function renderAdminHistory() {
+    if (!coordHistoryList) return;
+    const q = normalizeText(historySearchQuery);
+    const mode = historyStatusFilter;
+
+    const filtered = adminHistory.filter(item => {
+        const isReturned = Boolean(item.returned_at);
+        if (mode === "active" && isReturned) return false;
+        if (mode === "returned" && !isReturned) return false;
+        if (mode === "manual" && !item.is_manual) return false;
+        if (!q) return true;
+        return normalizeText(
+            `${item.book_title || ""} ${item.borrower_name || ""} ${item.borrower_email || ""} ${item.manual_note || ""}`
+        ).includes(q);
     });
+
+    coordHistoryList.innerHTML = "";
+    if (filtered.length === 0) {
+        const p = document.createElement("p");
+        p.textContent = "Brak wpisów w historii pasujących do filtrów.";
+        coordHistoryList.appendChild(p);
+        return;
+    }
+
+    filtered.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "coord-history-row";
+
+        const left = document.createElement("span");
+        const borrowedDate = item.borrowed_at ? new Date(item.borrowed_at).toLocaleDateString("pl-PL") : "—";
+        const returnedDate = item.returned_at ? new Date(item.returned_at).toLocaleDateString("pl-PL") : null;
+        const note = item.manual_note ? ` [${item.manual_note}]` : "";
+        left.textContent = `${item.book_title} — ${item.borrower_name}${note} · wyp.: ${borrowedDate}${returnedDate ? ` · zwr.: ${returnedDate}` : ""} (${formatDaysLabel(Number(item.days_total ?? 0))})`;
+
+        const right = document.createElement("div");
+        const statusBadge = document.createElement("span");
+        statusBadge.className = `coord-badge${item.returned_at ? " coord-badge-returned" : ""}`;
+        statusBadge.textContent = item.returned_at ? "zwrócone" : "aktywne";
+        right.appendChild(statusBadge);
+
+        if (item.is_manual) {
+            const manualBadge = document.createElement("span");
+            manualBadge.className = "coord-badge";
+            manualBadge.textContent = "na kartkę";
+            right.appendChild(manualBadge);
+        }
+
+        row.append(left, right);
+        coordHistoryList.appendChild(row);
+    });
+}
+
+function renderManualLoanBookResults() {
+    if (!manualLoanBookResults) return;
+    const query = normalizeText(manualLoanBookSearch?.value || "");
+    const selectedId = manualLoanBookIdInput?.value || "";
+
+    const availableBooks = catalogBooksCache
+        .filter(b => getBookAvailableQuantity(b) > 0)
+        .filter(b => {
+            if (!query) return true;
+            return normalizeText(`${b.title || ""} ${b.author || ""}`).includes(query);
+        })
+        .sort((a, b) => String(a.title || "").localeCompare(String(b.title || ""), "pl"));
+
+    const toShow = availableBooks.slice(0, 25);
+    manualLoanBookResults.innerHTML = "";
+
+    if (toShow.length === 0) {
+        const p = document.createElement("p");
+        p.className = "auth-hint";
+        p.textContent = "Brak dostępnych książek pasujących do wyszukiwania.";
+        manualLoanBookResults.appendChild(p);
+        return;
+    }
+
+    toShow.forEach(book => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `coord-search-item${String(book.id) === selectedId ? " is-selected" : ""}`;
+        const avail = getBookAvailableQuantity(book);
+        const author = book.author ? ` — ${book.author}` : "";
+
+        const left = document.createElement("span");
+        left.textContent = `${book.title}${author}`;
+
+        const right = document.createElement("span");
+        right.className = "coord-badge";
+        right.textContent = `wolne: ${avail}/${book.quantity}`;
+
+        btn.append(left, right);
+        btn.addEventListener("click", () => {
+            manualLoanBookIdInput.value = String(book.id);
+            manualLoanSelectedInfo.textContent = `Wybrano: ${book.title}${author} (wolne: ${avail}/${book.quantity})`;
+            renderManualLoanBookResults();
+        });
+
+        manualLoanBookResults.appendChild(btn);
+    });
+}
+
+function renderBookFormCheckboxes(selectedMethodologies = [], selectedCategories = []) {
+    if (coordBookMethodologiesList) {
+        const metSet = new Set(selectedMethodologies.map(normalizeMethodology));
+        coordBookMethodologiesList.innerHTML = "";
+        getMethodologies().forEach(m => {
+            const label = document.createElement("label");
+            label.className = "coord-checkbox-item";
+
+            const cb = document.createElement("input");
+            cb.type = "checkbox";
+            cb.value = m;
+            cb.className = "coord-book-met-checkbox";
+            cb.checked = metSet.has(m);
+
+            const span = document.createElement("span");
+            span.textContent = getMethodologyName(m);
+
+            label.append(cb, span);
+            coordBookMethodologiesList.appendChild(label);
+        });
+    }
+
+    if (coordBookCategoriesList) {
+        const catSet = new Set(selectedCategories);
+        coordBookCategoriesList.innerHTML = "";
+        getCategories().forEach(c => {
+            const label = document.createElement("label");
+            label.className = "coord-checkbox-item";
+
+            const cb = document.createElement("input");
+            cb.type = "checkbox";
+            cb.value = c;
+            cb.className = "coord-book-cat-checkbox";
+            cb.checked = catSet.has(c);
+
+            const span = document.createElement("span");
+            span.textContent = c;
+
+            label.append(cb, span);
+            coordBookCategoriesList.appendChild(label);
+        });
+    }
 }
 
 function populateCoordinatorBookSelect() {
     if (!coordBookSelect) return;
     const prev = coordBookSelect.value;
+    const filter = normalizeText(coordBookFilterInput?.value || "");
+
     coordBookSelect.innerHTML = `<option value="">+ Nowa pozycja książkowa</option>`;
 
     [...catalogBooksCache]
+        .filter(book => {
+            if (!book.id) return false;
+            if (!filter) return true;
+            return normalizeText(`${book.title || ""} ${book.author || ""}`).includes(filter);
+        })
         .sort((a, b) => String(a.title || "").localeCompare(String(b.title || ""), "pl"))
         .forEach(book => {
-            if (!book.id) return;
             const opt = document.createElement("option");
             opt.value = String(book.id);
             const authorPart = book.author ? ` — ${book.author}` : " — [brak autora]";
@@ -465,7 +743,9 @@ function populateCoordinatorBookSelect() {
             coordBookSelect.appendChild(opt);
         });
 
-    if (prev) coordBookSelect.value = prev;
+    if (prev && [...coordBookSelect.options].some(o => o.value === prev)) {
+        coordBookSelect.value = prev;
+    }
 }
 
 function fillBookFormFromId(bookId) {
@@ -473,8 +753,8 @@ function fillBookFormFromId(bookId) {
         coordBookTitleInput.value = "";
         coordBookAuthorInput.value = "";
         coordBookQuantityInput.value = "1";
-        coordBookMethodologiesInput.value = "";
-        coordBookCategoriesInput.value = "";
+        coordBookCategoriesCustomInput.value = "";
+        renderBookFormCheckboxes([], []);
         coordBookSubmit.textContent = "Dodaj książkę";
         return;
     }
@@ -484,19 +764,32 @@ function fillBookFormFromId(bookId) {
     coordBookTitleInput.value = book.title || "";
     coordBookAuthorInput.value = book.author || "";
     coordBookQuantityInput.value = String(book.quantity || 1);
-    coordBookMethodologiesInput.value = getBookMethodologies(book).join(", ");
-    coordBookCategoriesInput.value = getBookCategories(book).join(", ");
+    coordBookCategoriesCustomInput.value = "";
+    renderBookFormCheckboxes(getBookMethodologies(book), getBookCategories(book));
     coordBookSubmit.textContent = "Zapisz zmiany w książce";
+}
+
+function downloadCsv(filename, header, rows) {
+    const escapeCsv = (val) => `"${String(val ?? "").replaceAll('"', '""')}"`;
+    const lines = [
+        header.map(escapeCsv).join(";"),
+        ...rows.map(r => r.map(escapeCsv).join(";"))
+    ];
+    const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
 }
 
 function exportLoansCsv() {
     const rows = adminLoans.filter(matchesCoordinatorFilters);
-    const header = ["Książka", "Typ", "Osoba", "E-mail", "Notatka", "Data wypożyczenia", "Dni"];
-    const escapeCsv = (val) => `"${String(val ?? "").replaceAll('"', '""')}"`;
-
-    const lines = [
-        header.map(escapeCsv).join(";"),
-        ...rows.map(loan => [
+    downloadCsv(
+        `wypozyczenia-zhp-${new Date().toISOString().slice(0, 10)}.csv`,
+        ["Książka", "Typ", "Osoba", "E-mail", "Notatka", "Data wypożyczenia", "Dni"],
+        rows.map(loan => [
             loan.book_title || `Książka #${loan.book_id}`,
             loan.is_manual ? "na kartkę" : "konto",
             loan.borrower_name || "",
@@ -504,16 +797,45 @@ function exportLoansCsv() {
             loan.manual_note || "",
             loan.borrowed_at ? new Date(loan.borrowed_at).toLocaleDateString("pl-PL") : "",
             Number(loan.days_borrowed ?? 0)
-        ].map(escapeCsv).join(";"))
-    ];
+        ])
+    );
+    showToast("Wyeksportowano aktywne wypożyczenia do CSV.", "success");
+}
 
-    const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `wypozyczenia-zhp-${new Date().toISOString().slice(0, 10)}.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
+function exportCatalogCsv() {
+    downloadCsv(
+        `katalog-zhp-${new Date().toISOString().slice(0, 10)}.csv`,
+        ["ID", "Tytuł", "Autor", "Razem", "Dostępne", "Metodyki", "Kategorie"],
+        catalogBooksCache.map(book => [
+            book.id ?? "",
+            book.title || "",
+            book.author || "",
+            Number(book.quantity) || 0,
+            getBookAvailableQuantity(book),
+            getBookMethodologies(book).map(getMethodologyName).join(" | "),
+            getBookCategories(book).join(" | ")
+        ])
+    );
+    showToast("Wyeksportowano katalog do CSV.", "success");
+}
+
+async function copyBorrowerReminder() {
+    if (!coordinatorSelectedBorrowerKey) return;
+    const loans = adminLoans.filter(l => getBorrowerKey(l) === coordinatorSelectedBorrowerKey);
+    if (loans.length === 0) return;
+
+    const person = getLoanBorrowerLabel(loans[0]);
+    const listText = loans
+        .map(l => `- ${l.book_title || `Książka #${l.book_id}`} (${formatDaysLabel(Number(l.days_borrowed ?? 0))})`)
+        .join("\n");
+    const msg = `Czuwaj ${person}! Przypominam o zwrocie książek z biblioteczki Hufca:\n${listText}\nDaj znać, kiedy będziesz mógł/mogła je oddać.`;
+
+    try {
+        await navigator.clipboard.writeText(msg);
+        showToast("Skopiowano treść przypomnienia.", "success");
+    } catch {
+        showToast("Nie udało się skopiować do schowka.", "error");
+    }
 }
 
 async function loadActiveLoans() {
@@ -522,6 +844,7 @@ async function loadActiveLoans() {
     isAdminUser = false;
     currentUserName = "";
     adminLoans = [];
+    borrowersByBookId.clear();
 
     if (!currentUser) {
         updateAuthUI();
@@ -558,6 +881,7 @@ async function loadActiveLoans() {
         const { data: allLoans, error: rpcError } = await sb.rpc("get_admin_loans");
         if (!rpcError && Array.isArray(allLoans)) {
             adminLoans = allLoans;
+            rebuildBorrowersMap();
         } else {
             console.warn("Błąd pobierania get_admin_loans:", rpcError);
         }
@@ -565,7 +889,7 @@ async function loadActiveLoans() {
 
     updateAuthUI();
     if (coordinatorDialog?.open) {
-        populateManualLoanBooks();
+        renderManualLoanBookResults();
         renderCoordinatorModal();
     }
 }
@@ -573,8 +897,9 @@ async function loadActiveLoans() {
 async function refreshAllData() {
     const books = await loadBooks();
     catalogBooksCache = Array.isArray(books) ? books : [];
+    populateCategories();
     await loadActiveLoans();
-    populateManualLoanBooks();
+    renderManualLoanBookResults();
     populateCoordinatorBookSelect();
     updateFilterSummary();
     updateCatalog();
@@ -594,10 +919,11 @@ async function borrowBook(bookId) {
     busyBookId = null;
 
     if (error) {
-        alert("Nie udało się wypożyczyć książki. Sprawdź, czy są wolne egzemplarze.");
+        showToast("Nie udało się wypożyczyć książki.", "error");
         return;
     }
 
+    showToast("Wypożyczono książkę.", "success");
     await refreshAllData();
 }
 
@@ -616,11 +942,15 @@ async function returnLoanById(loanId, bookId) {
     busyBookId = null;
 
     if (error) {
-        alert("Nie udało się oznaczyć zwrotu książki.");
+        showToast("Nie udało się oznaczyć zwrotu.", "error");
         return;
     }
 
+    showToast("Oznaczono zwrot książki.", "success");
     await refreshAllData();
+    if (coordinatorDialog?.open && !document.getElementById("coord-tab-history")?.hidden) {
+        await loadAdminHistory();
+    }
 }
 
 async function returnBook(bookId) {
@@ -634,7 +964,11 @@ async function returnAllMyLoans() {
     if (!sb || !currentUser || activeLoansByBookId.size === 0 || bulkReturning) return;
 
     const count = activeLoansByBookId.size;
-    if (!confirm(`Oznaczyć zwrot wszystkich swoich wypożyczeń (${count}) na raz?`)) return;
+    const confirmed = await askConfirm(
+        "Zwrot wszystkich wypożyczeń",
+        `Czy na pewno chcesz zwrócić wszystkie swoje aktywne wypożyczenia (${count}) naraz?`
+    );
+    if (!confirmed) return;
 
     bulkReturning = true;
     updateAuthUI();
@@ -644,11 +978,12 @@ async function returnAllMyLoans() {
     bulkReturning = false;
 
     if (error) {
-        alert("Nie udało się zwrócić wszystkich książek naraz.");
+        showToast("Nie udało się zwrócić wszystkich książek naraz.", "error");
         updateAuthUI();
         return;
     }
 
+    showToast(`Zwrócono ${count} wypożyczeń.`, "success");
     await refreshAllData();
 }
 
@@ -682,10 +1017,14 @@ function populateMethodologies() {
 }
 
 function populateCategories() {
+    const selected = new Set(getSelectedValues(".category-checkbox"));
     categoryOptions.innerHTML = "";
-    getCategories().forEach(c =>
-        createFilterCheckbox(c, c, categoryOptions, "category")
-    );
+    getCategories().forEach(c => {
+        createFilterCheckbox(c, c, categoryOptions, "category");
+    });
+    if (selected.size > 0) {
+        setSelectedValues(".category-checkbox", [...selected]);
+    }
 }
 
 function getSelectedValues(selector) {
@@ -710,8 +1049,8 @@ function updateFilterSummary() {
         (availableOnly ? 1 : 0);
 
     activeFiltersCount.textContent = total === 0
-        ? "Nie wybrano dodatkowych filtrów"
-        : `Wybrane filtry: ${total}`;
+        ? "Brak aktywnych filtrów"
+        : `Aktywne filtry: ${total}`;
 
     methodologyFilter.querySelector("summary").textContent =
         methodologies.length === 0 ? "Wszystkie metodyki" : `Wybrano metodyki: ${methodologies.length}`;
@@ -858,12 +1197,15 @@ function renderBooks(bookList) {
     noResults.hidden = true;
 
     const totalCopies = getTotalCopies(bookList);
+    const availableCopies = typeof getTotalAvailableCopies === "function"
+        ? getTotalAvailableCopies(bookList)
+        : totalCopies;
     const booksToShow = bookList.slice(0, visibleLimit);
     const remaining = bookList.length - booksToShow.length;
     const query = searchInput.value;
 
     resultsCount.textContent =
-        `Znaleziono ${bookList.length} ${getPolishWord(bookList.length, "tytuł", "tytuły", "tytułów")} (${totalCopies} ${getPolishWord(totalCopies, "egzemplarz", "egzemplarze", "egzemplarzy")})`;
+        `Znaleziono ${bookList.length} ${getPolishWord(bookList.length, "tytuł", "tytuły", "tytułów")} (${totalCopies} ${getPolishWord(totalCopies, "egzemplarz", "egzemplarze", "egzemplarzy")}, ${availableCopies} dostępnych)`;
 
     booksToShow.forEach(book => {
         const key = getBookKey(book);
@@ -871,9 +1213,7 @@ function renderBooks(bookList) {
 
         const totalQty = Number(book.quantity) || 0;
         const hasAvailability = book.available_quantity !== undefined && book.available_quantity !== null;
-        const availableQty = typeof getBookAvailableQuantity === "function"
-            ? getBookAvailableQuantity(book)
-            : (hasAvailability ? Number(book.available_quantity) : totalQty);
+        const availableQty = getBookAvailableQuantity(book);
         const isUnavailable = hasAvailability && availableQty <= 0;
 
         const card = document.createElement("article");
@@ -928,6 +1268,21 @@ function renderBooks(bookList) {
             meta.appendChild(span);
         });
 
+        card.appendChild(meta);
+
+        // Podgląd kto ma ten tytuł (tylko dla admina, gdy brak wolnych egzemplarzy)
+        if (isAdminUser && isUnavailable && book.id) {
+            const borrowers = borrowersByBookId.get(book.id) || [];
+            if (borrowers.length > 0) {
+                const info = document.createElement("p");
+                info.className = "book-borrowers-admin";
+                info.textContent = "Wypożyczone przez: " + borrowers
+                    .map(b => `${b.name}${b.isManual ? " [kartka]" : ""} (${formatDaysLabel(b.days)})`)
+                    .join(", ");
+                card.appendChild(info);
+            }
+        }
+
         const footerRow = document.createElement("div");
         footerRow.className = "book-footer-row";
 
@@ -968,7 +1323,7 @@ function renderBooks(bookList) {
             }
         }
 
-        card.append(meta, footerRow);
+        card.appendChild(footerRow);
         booksContainer.appendChild(card);
     });
 
@@ -1027,6 +1382,8 @@ toggleAuthModeButton.addEventListener("click", () => setAuthMode(!isRegisterMode
 openCoordinatorButton?.addEventListener("click", openCoordinatorModal);
 closeCoordinatorDialogButton?.addEventListener("click", closeCoordinatorModal);
 exportLoansCsvButton?.addEventListener("click", exportLoansCsv);
+exportCatalogCsvButton?.addEventListener("click", exportCatalogCsv);
+coordinatorCopyReminderButton?.addEventListener("click", copyBorrowerReminder);
 returnAllMyLoansButton?.addEventListener("click", returnAllMyLoans);
 
 document.querySelectorAll(".coord-tab").forEach(tab => {
@@ -1048,16 +1405,34 @@ coordinatorClearPersonButton?.addEventListener("click", () => {
     renderCoordinatorModal();
 });
 
+historySearchInput?.addEventListener("input", () => {
+    historySearchQuery = historySearchInput.value;
+    renderAdminHistory();
+});
+
+historyStatusFilterSelect?.addEventListener("change", () => {
+    historyStatusFilter = historyStatusFilterSelect.value;
+    renderAdminHistory();
+});
+
+historyRefreshButton?.addEventListener("click", loadAdminHistory);
+
+manualLoanBookSearch?.addEventListener("input", renderManualLoanBookResults);
+
 manualLoanForm?.addEventListener("submit", async (event) => {
     event.preventDefault();
     const sb = getSupabase();
     if (!sb || !isAdminUser) return;
 
-    const bookId = Number(manualLoanBookSelect?.value);
+    const bookId = Number(manualLoanBookIdInput?.value);
     const borrowerName = (manualLoanBorrowerInput?.value || "").trim();
     const note = (manualLoanNoteInput?.value || "").trim();
 
-    if (!bookId || !borrowerName) return;
+    if (!bookId) {
+        manualLoanFeedback.textContent = "Najpierw wyszukaj i kliknij książkę z listy.";
+        return;
+    }
+    if (!borrowerName) return;
 
     manualLoanFeedback.textContent = "Zapisywanie...";
     const { error } = await sb.rpc("add_manual_loan", {
@@ -1068,14 +1443,21 @@ manualLoanForm?.addEventListener("submit", async (event) => {
 
     if (error) {
         manualLoanFeedback.textContent = error.message || "Nie udało się zapisać wpisu.";
+        showToast("Błąd zapisu wpisu na kartkę.", "error");
         return;
     }
 
+    manualLoanBookIdInput.value = "";
+    manualLoanBookSearch.value = "";
+    manualLoanSelectedInfo.textContent = "Nie wybrano jeszcze książki.";
     manualLoanBorrowerInput.value = "";
     manualLoanNoteInput.value = "";
     manualLoanFeedback.textContent = "Dodano wypożyczenie na kartkę.";
+    showToast("Dodano wpis na kartkę.", "success");
     await refreshAllData();
 });
+
+coordBookFilterInput?.addEventListener("input", populateCoordinatorBookSelect);
 
 coordBookSelect?.addEventListener("change", () => {
     fillBookFormFromId(coordBookSelect.value);
@@ -1087,6 +1469,12 @@ coordBookReset?.addEventListener("click", () => {
     coordBookFeedback.textContent = "";
 });
 
+function formatCategoryLabel(raw) {
+    const clean = String(raw || "").trim().replace(/\s+/g, " ");
+    if (!clean) return "";
+    return clean.charAt(0).toUpperCase() + clean.slice(1);
+}
+
 coordBookForm?.addEventListener("submit", async (event) => {
     event.preventDefault();
     const sb = getSupabase();
@@ -1095,14 +1483,32 @@ coordBookForm?.addEventListener("submit", async (event) => {
     const title = (coordBookTitleInput?.value || "").trim();
     const author = (coordBookAuthorInput?.value || "").trim() || null;
     const quantity = Math.max(1, Number(coordBookQuantityInput?.value) || 1);
-    const methodologies = (coordBookMethodologiesInput?.value || "")
+
+    const editingId = coordBookSelect?.value;
+    if (editingId) {
+        const existingBook = catalogBooksCache.find(b => String(b.id) === String(editingId));
+        if (existingBook) {
+            const activeLoansCount = Math.max(0, (Number(existingBook.quantity) || 0) - getBookAvailableQuantity(existingBook));
+            if (quantity < activeLoansCount) {
+                coordBookFeedback.textContent = `Nie można zmniejszyć liczby egzemplarzy poniżej aktywnie wypożyczonych (${activeLoansCount}).`;
+                showToast("Zbyt mała liczba egzemplarzy względem wypożyczeń.", "error");
+                return;
+            }
+        }
+    }
+
+    const methodologies = [...document.querySelectorAll(".coord-book-met-checkbox:checked")]
+        .map(cb => cb.value);
+
+    const checkedCategories = [...document.querySelectorAll(".coord-book-cat-checkbox:checked")]
+        .map(cb => cb.value);
+
+    const customCategories = (coordBookCategoriesCustomInput?.value || "")
         .split(",")
-        .map(s => s.trim())
+        .map(formatCategoryLabel)
         .filter(Boolean);
-    const categories = (coordBookCategoriesInput?.value || "")
-        .split(",")
-        .map(s => s.trim())
-        .filter(Boolean);
+
+    const categories = [...new Set([...checkedCategories, ...customCategories])];
 
     if (!title) return;
 
@@ -1114,7 +1520,6 @@ coordBookForm?.addEventListener("submit", async (event) => {
         categories
     };
 
-    const editingId = coordBookSelect?.value;
     coordBookFeedback.textContent = "Zapisywanie...";
 
     const result = editingId
@@ -1123,12 +1528,14 @@ coordBookForm?.addEventListener("submit", async (event) => {
 
     if (result.error) {
         coordBookFeedback.textContent = result.error.message || "Nie udało się zapisać książki.";
+        showToast("Nie udało się zapisać książki.", "error");
         return;
     }
 
     coordBookFeedback.textContent = editingId
         ? "Zaktualizowano pozycję w katalogu."
         : "Dodano nową książkę do katalogu.";
+    showToast(editingId ? "Zaktualizowano książkę." : "Dodano nową książkę.", "success");
 
     if (!editingId) {
         fillBookFormFromId("");
@@ -1191,6 +1598,7 @@ authForm.addEventListener("submit", async (event) => {
 
         authForm.reset();
         closeAuthModal();
+        showToast(isRegisterMode ? "Utworzono konto." : "Zalogowano pomyślnie.", "success");
     } catch (err) {
         authError.textContent = err?.message || "Błąd połączenia z Supabase.";
         authError.hidden = false;
@@ -1202,6 +1610,7 @@ authForm.addEventListener("submit", async (event) => {
 logoutButton.addEventListener("click", async () => {
     const sb = getSupabase();
     if (sb) await sb.auth.signOut();
+    showToast("Wylogowano.");
 });
 
 document.addEventListener("pointerdown", (event) => {
@@ -1213,6 +1622,8 @@ document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
         methodologyFilter.open = false;
         categoryFilter.open = false;
+        closeCoordinatorModal();
+        closeAuthModal();
     }
 });
 
@@ -1259,14 +1670,12 @@ myLoansButton.addEventListener("click", () => {
 
 copyLinkButton.addEventListener("click", async () => {
     syncUrlQuery();
-    const originalText = copyLinkButton.textContent;
     try {
         await navigator.clipboard.writeText(window.location.href);
-        copyLinkButton.textContent = "Skopiowano link!";
+        showToast("Skopiowano link do filtrów.", "success");
     } catch {
-        copyLinkButton.textContent = "Link w pasku adresu";
+        showToast("Link jest w pasku adresu.");
     }
-    setTimeout(() => { copyLinkButton.textContent = originalText; }, 1800);
 });
 
 resetFiltersButton.addEventListener("click", resetFilters);
