@@ -236,7 +236,7 @@ function setA11yDrawerOpen(open) {
     a11yPanel.hidden = !open;
     a11yToggle.setAttribute("aria-expanded", String(open));
     const arrow = a11yToggle.querySelector(".a11y-arrow");
-    if (arrow) arrow.textContent = open ? "›" : "‹";
+    if (arrow) arrow.textContent = open ? "▼" : "▲";
 }
 
 // ==========================================
@@ -493,6 +493,17 @@ function closeReportModal() {
 // PANEL KOORDYNATORA
 // ==========================================
 
+function setCoordinatorSubtab(subtabName) {
+    document.querySelectorAll("[data-coord-subtab]").forEach(btn => {
+        btn.classList.toggle("is-active", btn.dataset.coordSubtab === subtabName);
+    });
+    const booksBox = document.getElementById("coord-subtab-books");
+    const reportsBox = document.getElementById("coord-subtab-reports");
+    if (booksBox) booksBox.hidden = subtabName !== "books";
+    if (reportsBox) reportsBox.hidden = subtabName !== "reports";
+    if (subtabName === "reports") loadAdminReports();
+}
+
 function setCoordinatorTab(tabName) {
     document.querySelectorAll(".coord-tab").forEach(btn => {
         btn.classList.toggle("is-active", btn.dataset.coordTab === tabName);
@@ -500,14 +511,14 @@ function setCoordinatorTab(tabName) {
     document.querySelectorAll(".coord-tabpanel").forEach(panel => {
         panel.hidden = panel.id !== `coord-tab-${tabName}`;
     });
-    if (tabName === "manual") renderManualLoanBookResults();
-    if (tabName === "books") {
+    if (tabName === "loans") renderManualLoanBookResults();
+    if (tabName === "catalog") {
         populateCoordinatorBookSelect();
         renderBookFormCheckboxes();
         updateCoordBookLoansPreview(coordBookSelect?.value || "");
+        setCoordinatorSubtab("books");
     }
     if (tabName === "history") loadAdminHistory();
-    if (tabName === "reports") loadAdminReports();
     if (tabName === "users") loadAdminUsers();
 }
 
@@ -711,6 +722,7 @@ function renderCoordinatorModal() {
     ownList.style.gap = "8px";
     if (ownLoans.length === 0) {
         const emptyOwn = document.createElement("p");
+        emptyOwn.className = "auth-hint";
         emptyOwn.textContent = "Brak własnych wypożyczeń pasujących do filtrów.";
         ownList.appendChild(emptyOwn);
     } else {
@@ -728,6 +740,7 @@ function renderCoordinatorModal() {
     othersList.style.gap = "8px";
     if (othersLoans.length === 0) {
         const emptyOthers = document.createElement("p");
+        emptyOthers.className = "auth-hint";
         emptyOthers.textContent = "Brak wypożyczeń innych osób pasujących do filtrów.";
         othersList.appendChild(emptyOthers);
     } else {
@@ -825,6 +838,7 @@ function renderAdminHistory() {
     coordHistoryList.innerHTML = "";
     if (filtered.length === 0) {
         const p = document.createElement("p");
+        p.className = "auth-hint";
         p.textContent = "Brak wpisów w historii pasujących do filtrów.";
         coordHistoryList.appendChild(p);
         return;
@@ -1902,6 +1916,7 @@ coordinatorCopyOverdueListButton?.addEventListener("click", async () => {
 });
 
 document.querySelectorAll(".coord-tab").forEach(tab => tab.addEventListener("click", () => setCoordinatorTab(tab.dataset.coordTab)));
+document.querySelectorAll("[data-coord-subtab]").forEach(btn => btn.addEventListener("click", () => setCoordinatorSubtab(btn.dataset.coordSubtab)));
 coordinatorSearchInput?.addEventListener("input", () => { coordinatorSearchQuery = coordinatorSearchInput.value; renderCoordinatorModal(); });
 coordinatorDurationFilter?.addEventListener("change", () => { coordinatorMinDays = Number(coordinatorDurationFilter.value) || 0; renderCoordinatorModal(); });
 coordinatorClearPersonButton?.addEventListener("click", () => { coordinatorSelectedBorrowerKey = ""; renderCoordinatorModal(); });
@@ -2047,6 +2062,23 @@ document.addEventListener("pointerdown", (event) => {
 });
 
 document.addEventListener("keydown", (event) => {
+    if (
+        event.key === "/" &&
+        !event.ctrlKey &&
+        !event.metaKey &&
+        !event.altKey &&
+        !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName) &&
+        !authDialog?.open &&
+        !recoveryDialog?.open &&
+        !reportDialog?.open &&
+        !coordinatorDialog?.open &&
+        !confirmDialog?.open
+    ) {
+        event.preventDefault();
+        searchInput?.focus();
+        return;
+    }
+
     if (event.key === "Escape") {
         methodologyFilter.open = false;
         categoryFilter.open = false;
